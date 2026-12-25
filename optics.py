@@ -110,6 +110,7 @@ from setup_params import (
     equivalent_wavelength_nm,
     idler_lens_equivalent_propagation_um,
     resolved_far_field_focal_mm,
+    setup_selection_info,
 )
 from latents import LatentState
 
@@ -1103,9 +1104,15 @@ def spdc_michelson_return_moments(
     ``N2=n2(1+|a_i|^2 n1)``
     ``C12=a_s a_i sqrt[n1(1+n1)n2(1+n2)]``.
 
-    If the selected topology bypasses signal seeding, the ``(1+n2)`` factors
-    are absent from N1 and C12.  Loss vacua preserve commutators and contribute
-    no normally ordered photons.
+    ``signal_seeds_second_interaction=True`` (χ_s=1) is the physically appropriate
+    setting for the standard double-pass topology.  ``False`` is a legacy
+    mixed-order diagnostic switch: it removes ``(1+n2)`` from N1/C12 but is
+    **not** the consistent low-gain DP approximation (see
+    ``spdc_michelson_return_moments_low_gain``).  Passive loss beam splitters
+    preserve bosonic commutators; environmental vacuum modes have zero mean
+    input occupation yet their creation-operator contributions are required in
+    the operator-level second interaction to recover the spontaneous ``N2`` term
+    ``n2(1+T_i n1)`` (including idler loss vacua).
     """
     n1 = float(nbar1)
     n2 = float(nbar2)
@@ -1161,6 +1168,35 @@ def spdc_michelson_return_moments(
             "undepleted pump; one matched spatiotemporal mode per pixel; "
             "passive loss represented by vacuum ports"
         ),
+    }
+
+
+def spdc_michelson_return_moments_low_gain(
+    nbar1,
+    nbar2,
+    idler_return_amplitude,
+    signal_return_amplitude,
+):
+    """Consistent low-gain double-pass moments (verification / asymptotics).
+
+    N1 = |a_s|² n1, N2 = n2, C12 = a_s a_i √(n1 n2).  Does not replace the exact
+    finite-gain production branch used in physical-mode simulation.
+    """
+    n1 = float(nbar1)
+    n2 = float(nbar2)
+    ai = np.asarray(idler_return_amplitude, dtype=np.complex128)
+    a_s = complex(signal_return_amplitude)
+    T_i = np.clip(np.real(ai * np.conjugate(ai)), 0.0, 1.0)
+    Ts = float(abs(a_s) ** 2)
+    N1_src = np.full_like(T_i, Ts * n1)
+    N2_src = np.full_like(T_i, n2)
+    amp = _stable_sqrt_positive_product(n1, n2)
+    C12_src = a_s * ai * amp
+    return {
+        "N1_source": N1_src,
+        "N2_source": N2_src,
+        "C12_source": C12_src,
+        "moment_model": "michelson_consistent_low_gain",
     }
 
 
@@ -1268,12 +1304,11 @@ def spdc_observables_from_moments(N1, N2, C12):
     }
 
 
-def _interfere_from_moments(N1, N2, C12, theta=0.0, delta_phi=0.0):
-    """Combiner intensities from final N1, N2, C12 (report eq. 21 / §7.19).
+def _interfere_balanced_combiner_from_moments(N1, N2, C12, theta=0.0, delta_phi=0.0):
+    """Physical 50:50 beam-splitter outputs for two-crystal detection (report §7.19).
 
-    I± = (N1+N2)/2 ± Re[ C12 exp(i(θ+Δφ)) ]
-    Object phase already lives in tseed/C12. Stimulated emission is not
-    rebuilt here.
+    I_TC± = (N1+N2)/2 ± Re[ C12 exp(i(θ+Δφ)) ].
+    Object phase already lives in tseed/C12.
     """
     n1 = np.asarray(N1, dtype=np.float64)
     n2 = np.asarray(N2, dtype=np.float64)
@@ -1295,6 +1330,63 @@ def _interfere_from_moments(N1, N2, C12, theta=0.0, delta_phi=0.0):
     return (
         np.maximum(plus, 0.0).astype(np.float32),
         np.maximum(minus, 0.0).astype(np.float32),
+    )
+
+
+def _interfere_double_pass_physical_from_moments(
+    N1, N2, C12, theta=0.0, delta_phi=0.0
+):
+    """Physical mean signal photon number for single-crystal double-pass (REV-01.2).
+
+    I_DP±(θ) = N1+N2 ± 2 Re[ C12 exp(i(θ+Δφ)) ] are π-separated phase states, not
+    simultaneous physical output ports of an extra beam splitter.
+    """
+    n1 = np.asarray(N1, dtype=np.float64)
+    n2 = np.asarray(N2, dtype=np.float64)
+    c = np.asarray(C12, dtype=np.complex128)
+    phase = float(theta) + np.asarray(delta_phi, dtype=np.float64)
+    cross = np.real(c * np.exp(1j * phase))
+    total = n1 + n2
+    plus = total + 2.0 * cross
+    minus = total - 2.0 * cross
+    if not np.all(np.isfinite(plus)) or not np.all(np.isfinite(minus)):
+        raise SPDCGainOverflowError("interference intensity exceeds float64 domain")
+    tolerance = 1.0e-10 * np.maximum(total, 1.0)
+    if np.any(plus < -tolerance) or np.any(minus < -tolerance):
+        raise ValueError("unphysical moments produced a negative double-pass intensity")
+    if np.any(plus > np.finfo(np.float32).max) or np.any(minus > np.finfo(np.float32).max):
+        raise SPDCGainOverflowError(
+            "interference intensity exceeds the simulator float32 image domain"
+        )
+    return (
+        np.maximum(plus, 0.0).astype(np.float32),
+        np.maximum(minus, 0.0).astype(np.float32),
+    )
+
+
+def interfere_from_moments_for_architecture(
+    setup: SetupParams,
+    N1,
+    N2,
+    C12,
+    theta=0.0,
+    delta_phi=0.0,
+):
+    """Architecture-aware induced-coherence intensity from final moments."""
+    if is_two_crystal_architecture(setup):
+        fn = _interfere_balanced_combiner_from_moments
+        topology = "two_crystal_balanced_combiner"
+    else:
+        fn = _interfere_double_pass_physical_from_moments
+        topology = "single_crystal_double_pass_physical"
+    ip, im = fn(N1, N2, C12, theta=theta, delta_phi=delta_phi)
+    return ip, im, topology
+
+
+def _interfere_from_moments(N1, N2, C12, theta=0.0, delta_phi=0.0):
+    """Backward-compatible alias: two-crystal balanced combiner only."""
+    return _interfere_balanced_combiner_from_moments(
+        N1, N2, C12, theta=theta, delta_phi=delta_phi
     )
 
 
@@ -1809,6 +1901,34 @@ def _visibility_factors(
     }
 
 
+_NOV9_LAMBDA_S_TRANSVERSE_FAR_FIELD_PROFILES = frozenset(
+    {
+        "single_crystal_far_field",  # resolve_setup_selection("C")
+        "config_c_lab_v1",  # resolve_setup_selection("C_lab")
+    }
+)
+_NOV9_LAMBDA_S_TRANSVERSE_SETUP_IDS = frozenset(
+    {
+        "single_crystal_far_field_v2",
+        "config_c_lab_v1",
+    }
+)
+
+
+def _single_crystal_far_field_lambda_s_transverse(setup: SetupParams) -> bool:
+    """November-9 manuscript law: C / C_lab single-crystal far-field only."""
+    if is_two_crystal_architecture(setup):
+        return False
+    mode = normalize_imaging_mode(getattr(setup, "imaging_mode", None))
+    if mode != IMAGING_MODE_FAR:
+        return False
+    reg = str(setup_selection_info(setup).get("registered_profile_name", "") or "")
+    if reg in _NOV9_LAMBDA_S_TRANSVERSE_FAR_FIELD_PROFILES:
+        return True
+    sid = str(getattr(setup, "setup_id", ""))
+    return sid in _NOV9_LAMBDA_S_TRANSVERSE_SETUP_IDS
+
+
 def idler_lens_misalignment_phase_map(
     N: int,
     setup: SetupParams,
@@ -1817,19 +1937,18 @@ def idler_lens_misalignment_phase_map(
 ) -> dict[str, Any]:
     """Idler-lens phase on the camera grid (L06).
 
-    Far-field axial term (P11): quadratic Haidinger phase with
-    ``λ_eq = λ_s²/λ_i`` and ``d = f_u² δ / (f_u² + δ²)``. Single-crystal
-    return paths multiply that axial term by ``pass_factor = 2``.
+    Far field (P11): quadratic Haidinger phase with
+    ``λ_eq = λ_s²/λ_i`` and ``d = f_u² δ / (f_u² + δ²)``.
 
-    Far-field single-crystal transverse term: the Michelson round trip
-    translates the returning idler image by ``2Δ``, so
-    ``Φ_tr = 4π (Δx x + Δy y) / (λ_s f_c)``. ``pass_factor`` is not applied
-    again. Two-crystal far field keeps the previous single-pass prism
-    ``2π (Δx x + Δy y) / (λ_eq f_c)``.
+    Single-crystal Config C / C_lab (Nov 2026): ``Φ_tr = 4π(Δx x + Δy y)/(λ_s f_c)``
+    without an extra ``pass_factor``; axial term remains ``pass_factor π d ρ²/(λ_eq f_c²)``.
 
+    Other far-field profiles retain ``φ_lin = 2π(Δx x + Δy y)/(λ_eq f_c)`` with
+    ``pass_factor`` applied to the combined map (Task 17 legacy path).
     Near field: the same lens move, but a position-plane Fresnel phase
-    governed by ``λ_i`` and ``M_NF = M_s/M_u``, still multiplied by
-    ``pass_factor``. The map is a phase, not an intensity texture.
+    governed by ``λ_i`` and ``M_NF = M_s/M_u``. Single-crystal return
+    paths apply the object-arm phase twice. The map is a phase, not an
+    intensity texture.
     """
     n = int(N)
     if n <= 1:
@@ -1849,30 +1968,29 @@ def idler_lens_misalignment_phase_map(
     lam_eq_nm = equivalent_wavelength_nm(lam_s_nm, lam_i_nm)
     profile = resolve_architecture_profile(setup)
     pass_factor = 1.0 if is_two_crystal_architecture(setup) else 2.0
+    phi_pass_applied = False
 
     if mode == IMAGING_MODE_FAR:
         f_c_um = float(setup.F2_mm) * 1.0e3
         lam_eq_um = lam_eq_nm * 1.0e-3
-        lam_s_um = lam_s_nm * 1.0e-3
-        if f_c_um <= 0.0 or lam_eq_um <= 0.0 or lam_s_um <= 0.0:
-            raise ValueError("far-field idler phase requires f_c > 0, λ_eq > 0, and λ_s > 0")
-        phi_axial = (np.pi * d_um * rho2_um2) / (f_c_um * f_c_um * lam_eq_um)
-        ramp = sx_um * x_um + sy_um * y_um
-        if is_two_crystal_architecture(setup):
-            phi_transverse = 2.0 * np.pi * ramp / (lam_eq_um * f_c_um)
-            phi = pass_factor * (phi_axial + phi_transverse)
+        if f_c_um <= 0.0 or lam_eq_um <= 0.0:
+            raise ValueError("far-field idler phase requires f_c > 0 and λ_eq > 0")
+        if _single_crystal_far_field_lambda_s_transverse(setup):
+            lam_s_um = lam_s_nm * 1.0e-3
+            phi_ax = pass_factor * (np.pi * d_um * rho2_um2) / (f_c_um * f_c_um * lam_eq_um)
+            phi_tr = 4.0 * np.pi * (sx_um * x_um + sy_um * y_um) / (lam_s_um * f_c_um)
+            phi = phi_ax + phi_tr
+            phi_pass_applied = True
+            law = "single_crystal_far_field_lambda_s_transverse"
+            governing_nm = lam_s_nm
+        else:
+            phi = (np.pi * d_um * rho2_um2) / (f_c_um * f_c_um * lam_eq_um)
+            phi = phi + (
+                2.0 * np.pi * (sx_um * x_um + sy_um * y_um)
+                / (lam_eq_um * f_c_um)
+            )
             law = "P11_lambda_eq"
             governing_nm = lam_eq_nm
-            transverse_model = "two_crystal_single_pass_lambda_eq"
-            transverse_pass_factor_applied = True
-        else:
-            # 4π already contains the round-trip image shift 2Δ. Do not multiply by pass_factor.
-            phi_transverse = 4.0 * np.pi * ramp / (lam_s_um * f_c_um)
-            phi = pass_factor * phi_axial + phi_transverse
-            law = "single_crystal_far_field_image_shift_lambda_s"
-            governing_nm = lam_s_nm
-            transverse_model = "4*pi*(dx*x+dy*y)/(lambda_s*f_c)"
-            transverse_pass_factor_applied = False
     else:
         m_u = float(setup.near_field_idler_magnification)
         m_s = float(setup.near_field_signal_magnification)
@@ -1892,8 +2010,7 @@ def idler_lens_misalignment_phase_map(
         )
         law = "near_field_object_relay_lambda_i"
         governing_nm = lam_i_nm
-        transverse_model = "near_field_lambda_i_with_pass_factor"
-        transverse_pass_factor_applied = True
+    if not phi_pass_applied:
         phi = pass_factor * phi
     return {
         "phase_rad": phi.astype(np.float64),
@@ -1902,8 +2019,6 @@ def idler_lens_misalignment_phase_map(
         "applied_to_intensity": False,
         "imaging_mode": mode,
         "phase_law": law,
-        "transverse_phase_model": transverse_model,
-        "pass_factor_multiplies_transverse": transverse_pass_factor_applied,
         "pass_factor": float(pass_factor),
         "delta_z_um": float(delta_z_um),
         "equivalent_propagation_um": float(d_um),
@@ -2430,16 +2545,11 @@ def far_field_signal_marginal_from_spdc(
 
 
 def _physical_far_field_signal_marginal_enabled(setup: SetupParams) -> bool:
-    """Scope the physical marginal to audited C_lab far-field profiles."""
-    sid = str(getattr(setup, "setup_id", ""))
+    """Scope the new marginal to the audited laboratory C far-field profile."""
     return (
         normalize_imaging_mode(getattr(setup, "imaging_mode", None))
         == IMAGING_MODE_FAR
-        and sid
-        in {
-            "config_c_lab_v1",
-            "config_c_lab_joint_spdc_rabbit70_v1",
-        }
+        and str(getattr(setup, "setup_id", "")) == "config_c_lab_v1"
         and getattr(setup, "architecture_propagation_model", None)
         == ARCHITECTURE_PROPAGATION_COMPLEX_V1
     )
@@ -3454,12 +3564,42 @@ def _optical_intensity(
 
     # Induced coherence. Physical Mode: I± from N1, N2, C12 only (§7.19).
     if spdc["physical"] and moments_det is not None:
-        I_plus_mode, I_minus_mode = _interfere_from_moments(
-            moments_det["N1"],
-            moments_det["N2"],
-            moments_det["C12"],
-            theta=theta,
-            delta_phi=delta_phi,
+        I_plus_mode, I_minus_mode, interference_topology = (
+            interfere_from_moments_for_architecture(
+                setup,
+                moments_det["N1"],
+                moments_det["N2"],
+                moments_det["C12"],
+                theta=theta,
+                delta_phi=delta_phi,
+            )
+        )
+        I_plus_mode_legacy_half, I_minus_mode_legacy_half = (
+            _interfere_balanced_combiner_from_moments(
+                moments_det["N1"],
+                moments_det["N2"],
+                moments_det["C12"],
+                theta=theta,
+                delta_phi=delta_phi,
+            )
+        )
+        vis = dict(vis)
+        vis.update(
+            {
+                "interference_topology": interference_topology,
+                "I_plus_mode_physical_photon": np.asarray(
+                    I_plus_mode, dtype=np.float32
+                ),
+                "I_minus_mode_physical_photon": np.asarray(
+                    I_minus_mode, dtype=np.float32
+                ),
+                "I_plus_mode_legacy_half_combiner": np.asarray(
+                    I_plus_mode_legacy_half, dtype=np.float32
+                ),
+                "legacy_half_combiner_intensity_scale": 0.5
+                if interference_topology == "single_crystal_double_pass_physical"
+                else 1.0,
+            }
         )
         scale_map = (float(flux_scale) * env).astype(np.float32)
         I_plus = (scale_map * I_plus_mode).astype(np.float32)
@@ -3615,6 +3755,7 @@ def _optical_intensity(
         "I_plus": I_plus,
         "I_minus": I_minus,
         "D_ideal": (I_plus - I_minus).astype(np.float32),
+        "setup_params": setup,
         "V_map": V_map,
         "vis": vis,
         "sig_spdc": sig_spdc,

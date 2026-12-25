@@ -1,127 +1,357 @@
-# Physics-Informed Reduced-Order SPDC-QIUP Forward Simulator Prototype
+# QIUP GitHub revision release (v1)
 
-## QIUP Simulator v3.4.2 — Prototype / Pre-validation QIUP Simulator
+This folder is a publication-ready overlay of the computational files required to inspect, and where inputs allow, re-execute the revised numerical results of the QIUP manuscript and Supplementary Information.
 
-**Release classification:** Prototype / Pre-validation QIUP Simulator (software freeze candidate for formal experimental validation)  
-**Calibration status:** NOT YET EXPERIMENTALLY CALIBRATED
+It is intended for manual upload to the public computational repository. The original research scripts, numerical tables, and scientific equations in this package are unmodified copies of the execution versions used for the revision.
 
-> Version 3.4.2 is a prototype/pre-validation physics-based QIUP simulator. The implemented physical model and software verification tests do not constitute experimental calibration or validation. Calibration against the actual laboratory pump, nonlinear crystals, optical relays, SLM, and detector is required before the system can be classified as a validated digital twin.
+Computational reproducibility of these files is not independent experimental validation. The original experimental EMCCD recordings are not included and are not publicly available. Complete experimental reproducibility is not claimed.
 
-Validated or verified digital-twin status is **not claimed** for Version 3.4.2.
+## Purpose
 
-### Registered configurations
+The package supplies:
 
-Manuscript / code convention (authoritative; see `SETUP_PROFILE_NAME_ALIASES` in `setup_params.py` and `verification/configuration_identity.py`):
+- the final revision scripts named in the Supplementary reproduction table;
+- the local Python modules, configuration files, derived numerical tables, and verification reports those scripts read or write;
+- the archived numerical evidence for Figure 5, Figure 6(a), Figure 6(b), REV-06 verification, and REV-07.4 near-field quadrature.
 
-| Profile | Architecture | Imaging | Object |
-|---|---|---|---|
-| A | two crystal (NL1, NL2) | far field | transmissive, single pass |
-| B | two crystal (NL1 → relay → object → NL2) | near field | transmissive, single pass |
-| C | single crystal, double pass | far field | reflective |
-| D | single crystal, double pass | near field | reflective |
+The package root is the computational root expected by the scripts (`Path(__file__).resolve().parents[2]` for most revision scripts; `parents[1]` for `rev03_4_publication_update.py`). Keep the directory layout unchanged.
 
-**Legacy letter note:** Pre-2026-10-19 evidence archives used swapped letters for the near-field profiles (`legacy B` ↔ manuscript `D`, `legacy D` ↔ manuscript `B`). Physical YAML registry names were never swapped. Use `verification.configuration_identity` helpers when reading frozen legacy CSVs; do not reorder numerical arrays by letter alone.
+## Relationship of the revision groups
 
-### Source of truth and build
+| Revision | Role in the accepted revision sequence | What this package contains |
+|---|---|---|
+| REV-02 | Axial idler-lens displacement analysis for Figure 6(b) and Supplementary S_Axial. Corrected mechanical displacements, native-coordinate radial profiles, ring diagnostics, and an ideal scalar ASM/Gaussian benchmark. | REV-02.4b correction and ASM modules; REV-02.4d publication graphics and reports; `rev02_4_abcd_field.py` imported by the ASM module. |
+| REV-03 | Figure 5(a) phase and contrast publication update, including the common phase-offset diagnostic. | REV-03.4 publication script, publication CSVs and figures; REV-03.3 derived ROI statistics and frame manifests. |
+| REV-04 | Transverse Figure 6(a) frequency, morphology, local-contrast, and Config C / C_lab phase-law closure. | Final two-issue closure script, integration helpers, archived fringe-center records, simulated intensity NPZ, and frequency/contrast tables. |
+| REV-06 | Independent numerical verification of visibility, low-gain approximation, fixed-detector convergence, and magnification reuse. | REV-06.3b execute and closure scripts; prior REV-06.2–3 arrays and CSVs; Bogoliubov reference; Figure 4 frozen magnification CSV. |
+| REV-07.4 | Near-field spatial-transfer closure: independent quadrature and nearest-neighbor remapping versus the production kernel. | REV-07.4 execute, coefficient, and quadrature modules; independent kernel; quadrature CSVs, reports, and S_NF diagnostic plots. |
 
-The modular files `setup_params.py`, `latents.py`, `optics.py`, `detector.py`,
-`provenance.py`, `simulate.py` are authoritative. `qiup_digital_twin_full.py` is
-generated deterministically by `python build_single_file.py` and must never be
-edited by hand (the file name is historical; the package is not a digital twin).
+REV-01 supplies the operator-level Bogoliubov reference used by REV-06. REV-05 QPM materials are outside the scope of this revision-release overlay.
 
-### Project structure
+Accepted REV-01 to REV-08 scientific decisions are unchanged by this packaging step.
 
-| Path | Role |
-|---|---|
-| `setup_params.py`, `latents.py`, `optics.py`, `detector.py`, `provenance.py`, `simulate.py` | Authoritative modular simulator (kept at repository root for freeze stability) |
-| `qiup_digital_twin_full.py` | Generated single-file distribution (`build_single_file.py`) |
-| `configs/` | Registered YAML profiles and generated inventory/audit JSON |
-| `verification/` | Independent D physics, parity, and physics-change audit |
-| `tests/` | Complete regression suite |
-| `diagnostics/` | Collection-envelope / FWHM helpers used by optics and tests (required) |
-| `evidence/` | Local regenerable article/verification outputs (gitignored). Produce with `tools/*.py` |
-| `object_maps/` | C_lab rabbit object-map loaders used by production and tests |
-| `examples/` | Notebooks and demonstration generators |
-| `data/` | Shipped MNIST train subset (100 random idx samples under `data/MNIST/raw/`) |
-| `qiup_web/` | Django HTTP API for the prototype UI (`/api/defaults`, `/api/preview`, `/api/run`) |
-| `qiup-ui/` | Optional Next.js frontend (proxies `/api/*` to Django; no Node simulator bridge) |
-| `qiup_ui_backend.py` | Simulator service used by Django (and optional CLI) |
+## Manuscript and Supplementary mapping
 
-### Data availability (EMCCD restriction)
+| Group | Manuscript / Supplementary items | Principal packaged evidence |
+|---|---|---|
+| REV-03.4 | Figure 5(a); Supplementary phase-origin / common-offset diagnostic (`S_Phase_Sensitivity`); Sections S5.2–S5.5 | `REV03_4_PUBLICATION_DATA.csv`, `REV03_4_PHASE_SENSITIVITY_DATA.csv`, `Fig 5a.pdf`, `S_Phase_Sensitivity.pdf` |
+| REV-04 | Figure 6(a); Supplementary S5.6 and S6 transverse tables | `Figure6a_Data.csv`, accepted fringe-center CSVs, `Candidate_I_minus_display.npz`, `REV04_3_FINAL_FREQUENCY_COMPARISON.csv`, `REV04_3_FRINGE_MORPHOLOGY_AND_CONTRAST.csv` |
+| REV-02 | Figure 6(b); Supplementary S_Axial (a–d); Section S6 axial discussion | `REV02_4b_RADIAL_PROFILES.csv`, ring/center CSVs, ASM verification CSV, `publication/Fig 6b.pdf`, `publication/S_Axial_*.pdf` |
+| REV-06.3b | Figure 3(c)–(e) verification context; Figure 4 magnification reuse; Supplementary S4 visibility / convergence tables | `REV06_3b_CORRECTED_VISIBILITY_RESULTS.csv`, `REV06_3b_CORRECTED_LOW_GAIN_RESULTS.csv`, prior convergence NPZ/CSVs, `FIGURE4_MAGNIFICATION_MEASUREMENT.csv` |
+| REV-07.4 | Supplementary S3.3 near-field spatial-transfer verification | `REV07_4_INDEPENDENT_QUADRATURE_COMPARISON.csv`, `REV07_4_COMPLEX_RESPONSE_VALIDATION.csv`, width/defocus CSVs, `plots/S_NF_*.pdf` |
 
-See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md). Original experimental EMCCD
-TIFF images for Figures 5–6 are not publicly available. Derived experimental
-measurements and analysis documentation are available in this repository.
-Figure 6(a) public path: `python tools/reproduce_figure6a.py --public`
-(independent simulation compute, then read-only validation).
+The Supplementary reproduction table also lists baseline `tools/...` figure scripts. Those baseline workflows remain part of the public computational repository. This overlay adds the revision scripts and the derived evidence they require.
 
-### Version 3.4.2 verification
+## Python version and dependencies
 
-```bash
-python build_single_file.py --check                       # single file == clean rebuild
-python -m verification.parity                             # modular vs single-file parity, A/B/C/D
-python -m verification.config_d_checks                    # two-crystal near-field checks (historical name; manuscript B / legacy D)
-python tools/reproduce_figure6a.py --compute              # Fig. 6(a) independent model computation
-python tools/reproduce_figure6a.py --verify               # compare computed vs reference (no overwrite)
-python tools/reproduce_figure6a.py --replot-archived      # labelled CSV-only replot (NOT reproduction)
-python parameter_inventory_audit.py                       # trace parameter consumption per profile (slow)
-python build_parameter_spec.py                            # regenerate parameter inventory JSON
-python -B -m pytest tests -q -p no:cacheprovider          # complete test suite
-python qiup_web/manage.py test api -v 2                   # Django UI API tests
-python verify_sha256_manifest.py                          # verify SHA256SUMS.txt
+The revision scripts were executed with CPython 3.12.
+
+Install the packages listed in `requirements.txt`:
+
+```text
+numpy>=1.24
+matplotlib>=3.7
+scipy>=1.10
+PyYAML>=6.0
+Pillow>=9.0
+torchvision>=0.15
+ipykernel>=6.0
+openpyxl>=3.1
 ```
 
-Prototype UI (Django API + optional Next.js frontend):
+The experimental-image scripts also import `tifffile`, which is required even though it is not listed in `requirements.txt`.
 
-```bash
-python qiup_web/manage.py runserver 8000                  # API on :8000
-cd qiup-ui && npm run dev                                 # UI on :3000 (rewrites /api → Django)
-python qiup-ui/scripts/smoke_test.py http://127.0.0.1:8000
+`torchvision`, `ipykernel`, and `openpyxl` are listed in the baseline requirements file. The revision scripts packaged here do not import them.
+
+The local `VERSION` file in the computational tree used for this overlay reads `3.4.1`. The manuscript and Supplementary identify the numerical baseline as version 3.4.2. The modular production hashes of `optics.py`, `setup_params.py`, and `qiup_digital_twin_full.py` match `configs/single_file_build_hashes.json` in this package.
+
+## Required layout and input files
+
+Run commands from this package root.
+
+### Always required for import / numerical execution
+
+- `optics.py`, `setup_params.py`, `simulate.py`, `latents.py`, `detector.py`, `provenance.py`
+- `qiup_digital_twin_full.py`, `build_single_file.py`
+- `configs/setup_config_c_lab_v1.yaml` and the architecture YAML files used by `setup_params.resolve_setup_selection`
+- `camera/`, `tools/`, `benchmarks/`, `object_maps/`, `verification/`
+- frozen rabbit-mask files under `evidence/taskY1_rabbit_ground_truth/data/frozen/` (needed if a forward object-map load is invoked)
+
+### REV-02
+
+Scripts:
+
+- `revision/REV-02_4b_Targeted_Correction/rev02_4b_run_correction.py`
+- `revision/REV-02_4b_Targeted_Correction/rev02_4b_bl_asm.py`
+- `revision/REV-02_4d_Final_Publication_Package/rev02_4d_final_publication.py`
+
+Derived inputs already packaged:
+
+- `REV02_4b_RADIAL_PROFILES.csv`
+- `REV02_4b_FRAME_CENTER_MANIFEST.csv`
+- `REV02_4b_RING_METRICS.csv`
+- ASM, ring, phase, and processing-sensitivity CSVs and reports
+
+Unavailable experimental inputs:
+
+- `exp data/lens drift/witout object/L drift/*.tif`
+
+`rev02_4b_run_correction.py` and `rev02_4d_final_publication.py` both call `group_tiffs` on that directory. Without the original axial EMCCD frames, those two scripts cannot regenerate the experimental radial profiles or the publication panels from raw images. The derived CSVs and published graphics are included so the reported numbers and figures can be inspected.
+
+Optional hash-check files that are not required for the numerical tables:
+
+- `revision/REV-01_3b_Figure3_Publication_Correction/_manuscript_extract/.../Fig 6b.pdf`
+
+The correction script hashes that file only if it is present.
+
+### REV-03
+
+Script:
+
+- `revision/REV-03_4_Figure5_Publication_Update/rev03_4_publication_update.py`
+
+Required derived inputs, packaged:
+
+- `revision/REV-03_3_Figure5_Final_Quantitative_Assessment/REV03_3_UPDATED_PHASE_STATISTICS.csv`
+- `revision/REV-03_3_Figure5_Final_Quantitative_Assessment/REV03_3_PHASE_ORIGIN_SENSITIVITY.csv`
+- `evidence/physics_team_feedback_release/20261021T063252Z/FIGURE5_FINAL_REPORT.json` (Figure 5(b) TIFF-list audit text only)
+
+Unavailable experimental inputs:
+
+- original Figure 5 mirror-drift EMCCD TIFFs under `exp data/mirror drift/`
+
+REV-03.4 itself rebuilds Figure 5(a) from the derived ROI statistics. It does not re-read the TIFF stack. Recomputing those ROI statistics from the original frames is not possible from this public package.
+
+### REV-04
+
+Script:
+
+- `revision/REV-04_3_Final_Production_Integration/rev04_final_two_issue_closure.py`
+
+Local helpers packaged:
+
+- `rev04_3_run_integration.py`
+- `rev04_3b_run_corrections.py`
+- `revision/REV-04_1_2_Transverse_Fringe_Scientific_Assessment/rev04_fringe_peak_spacing.py`
+
+Required archived inputs, packaged:
+
+- `Candidate_I_minus_display.npz`
+- `Figure6a_Prominence_Sensitivity_20/Detected_Fringe_Centers.csv`
+- `Figure6a_Experimental_Fringe_Center_Correction/Experimental_Fringe_Centers.csv`
+- `Figure6a_Manuscript/Figure6a_Data.csv`
+- REV-04.1 frequency-uncertainty and processing-sensitivity CSVs
+- `backups/optics.py.pre_rev04_final_config_c_fix`
+
+Unavailable experimental inputs:
+
+- `exp data/lens drift/witout object/T drift/*.tif`
+
+The archived simulated local-contrast calculation can use the NPZ and historical center CSVs. The experimental local-contrast branch of `local_contrast_archived()` loads the transverse TIFF means and therefore cannot be regenerated from this package.
+
+Historical files recorded as unavailable in the original REV-04 reports, and still absent here:
+
+- `tools/figure6a_integration_checks.py`
+- `tools/figure6a_experimental_fringe_center_correction.py`
+- `Figure6a_Final_Integration_Report.md`
+
+The November-9 original Python sources were already documented as unrecovered. Figure 6(a) reproduction remains approximate, as stated in the Supplementary Information.
+
+### REV-06
+
+Scripts:
+
+- `revision/REV-06_3b_Final_Scientific_Closure/rev06_3b_execute.py`
+- `revision/REV-06_3b_Final_Scientific_Closure/rev06_3b_run_closure.py`
+
+Required inputs, packaged:
+
+- `revision/REV-01_2b_Final_Verification_Closure/reference_bogoliubov.py`
+- `revision/REV-06_2_3_Final_Independent_Verification/arrays/REV06_convergence_detector_arrays.npz`
+- `REV06_CONVERGENCE_RESULTS.csv`
+- `REV06_SUCCESSIVE_GRID_DIFFERENCES.csv`
+- `REV06_FINAL_ACCEPTANCE_CRITERIA.csv`
+- `evidence/figure4_final_layout_verified/frozen_source/FIGURE4_MAGNIFICATION_MEASUREMENT.csv`
+- `evidence/taskY5_figure3_final_corrections/data/figure3c_transmission_sweep.csv`
+
+REV-06 is a numerical verification package. It does not read experimental EMCCD frames. Re-running `rev06_3b_execute.py` performs new forward-model calculations and can take a long time. `rev06_3b_run_closure.py` recomputes the corrected visibility tables and reuses the stored convergence arrays.
+
+### REV-07.4
+
+Script:
+
+- `revision/REV-07_4_Final_Spatial_Transfer_Closure/rev07_4_execute.py`
+
+Local / prior modules and inputs, packaged:
+
+- `rev07_4_coefficients.py`
+- `rev07_4_quadrature.py`
+- `revision/REV-07_1_3_Near_Field_Spatial_Transfer_Assessment/rev07_independent_kernel.py`
+- `REV07_PARAMETER_SENSITIVITY.csv`
+- `evidence/figure4_final_layout_verified/frozen_source/FIGURE4_ESF_WIDTH_VERIFICATION.csv`
+
+REV-07.4 is numerical. It does not read experimental EMCCD frames. Re-running it regenerates the quadrature comparison, width checks, and S_NF diagnostic plots.
+
+## Execution order and commands
+
+Inspect the packaged CSVs and reports before re-running any script. Several scripts overwrite their output tables, figures, and reports.
+
+From the package root:
+
+```text
+python -m pip install -r requirements.txt
+python -m pip install tifffile
 ```
 
+Recommended inspection / re-execution order:
 
-- Parameter inventory: `configs/three_configuration_parameter_spec.json`
-- Frozen evidence hashes: `tests/test_figures3_6_graphics_only.py` and `SHA256SUMS.txt`
-- Hash manifest: `SHA256SUMS.txt`
+1. REV-06 numerical verification
 
-**Forbidden claims:**
-- Verified Digital Twin
-- Validated Digital Twin
-- Experimentally calibrated or experimentally validated simulator
-- Official / release dataset generation for training or verification from this package
+```text
+python revision/REV-06_3b_Final_Scientific_Closure/rev06_3b_execute.py
+python revision/REV-06_3b_Final_Scientific_Closure/rev06_3b_run_closure.py
+```
 
----
+2. REV-07.4 near-field quadrature and nearest-neighbor remapping
 
-## Historical notes (Version 3.3.x – 3.4)
+```text
+python revision/REV-07_4_Final_Spatial_Transfer_Closure/rev07_4_execute.py
+```
 
-The notes below describe earlier development stages and are kept for traceability.
-Where they mention only A/B/C, they predate the registration of profile D.
+3. REV-03.4 Figure 5(a) publication update from derived CSVs
 
-Package label (Comment 8.2, retained in Version 3.4.2): `Physics-Informed Reduced-Order SPDC-QIUP Forward Simulator Prototype`.
+```text
+python revision/REV-03_4_Figure5_Publication_Update/rev03_4_publication_update.py --replot-only
+```
 
-Undetected-photon imaging (QIUP) simulator for the **single-crystal double-pass** setup. The manuscript path uses an analog EMCCD model.
+The default invocation without `--replot-only` rewrites the publication CSVs from the REV-03.3 statistics. `--replot-fig5a-only` redraws Figure 5(a) only.
 
-The five modular files are authoritative: `setup_params.py`, `latents.py`, `optics.py`, `detector.py`, and `simulate.py`. `qiup_digital_twin_full.py` is generated and must not be edited by hand (the filename is historical; this package is a prototype, not a validated digital twin).
+4. REV-02 axial analysis
 
-Finding status (Code / Test / Evidence / Review / Closed) is tracked only in the configs and evidence registers listed above.
+```text
+python revision/REV-02_4b_Targeted_Correction/rev02_4b_run_correction.py
+python revision/REV-02_4d_Final_Publication_Package/rev02_4d_final_publication.py
+```
 
-### Code work completed
+These two commands require the unpublished axial TIFF stack. The ASM helper `rev02_4b_bl_asm.py` is imported by the correction script; it is not a standalone publication driver.
 
-- Gain moved from empirical coefficients (`s_gain` and visibility penalties) to the physical chain `P → r → n̄ → (N1, N2, C12) → optical intensity → EMCCD`.
-- KTP refractive-index and thermo-optic tables updated to Kato & Takaoka (20 °C reference).
-- Hidden poling-period calibration removed from Physical Mode; `Δk` enters the gain, not a separate flux scale.
-- `d_eff` from square QPM (`m=1`, `D=0.5`) and `k_SPDC,0` in SI; mW→W conversion applied once.
-- Geometric overlap `O_geom` from pump waist and focus; QPM phase is not folded into it.
-- Physical Mode default: one crystal, two interactions. `n_crystals` is hardware count, not architecture. Architecture is selected by `spdc_architecture` (`single_crystal_double_pass` or `two_crystal`).
-- Double-pass pump path on the manuscript route: `Pp1 = ηp,pre Pp,laser` then `Pp2 = ηp,return Pp1`. In `two_crystal`, NL2 pump is taken separately from the laser: `Pp2 = η_NL2 Pp,laser` (not the return path). `s_pump` instability applies only to frame power, not again to flux.
-- Idler seed applied once: `Tseed = ηmode · ηi,path · To`; `ηmode` and pump overlap are not multiplied again onto visibility.
-- Double-pass moments use `n̄1` and `n̄2`; signal losses after the source; interference only from `N1, N2, C12`.
-- Path-length coherence (`γpath`) only on `C12`. Induced emission and pedestal are not repeated in the detector.
-- Run and sweep metadata apply physical quantities for real.
-- Naming updated for single-crystal double-pass. The combined file is rebuilt after modular edits.
-- Intensity-level `imaging_mode`: `near_field` (position correlation, σ from L) or `far_field` (momentum correlation, σ from \(w_p,\lambda_i,f_u\)).
-- Optional Fabry–Pérot / etalon fringe model (intensity level, default off): `enable_etalon_fringes` with fringe angle relative to horizontal.
+5. REV-04 transverse closure
 
-### Not implemented / outside prototype scope
+```text
+python revision/REV-04_3_Final_Production_Integration/rev04_final_two_issue_closure.py
+```
 
-- Item 7.1 / Finding 1: crystal length `crystal_length_mm` is a user physics variable in `[2, 20]` mm (`physics_team_user_variable_v1` — replaces the older fixed 10 mm crystal requirement in the critical report). Defaults: `single_blur`=10 mm; `double_blur`=2 mm per interaction. Decision record: `configs/physics_team_crystal_length_decision_v1.json`. L is not among the frozen CFG-P0-00 fields.
+This command rebuilds `qiup_digital_twin_full.py`, runs the Config C / C_lab phase-law checks, and recomputes local contrast. The experimental local-contrast branch requires the unpublished transverse TIFF stack.
+
+Do not treat a successful numerical re-run as experimental validation.
+
+## Expected output files
+
+The packaged copies of these files are the execution products already generated for the manuscript revision. Re-running a script regenerates the same class of outputs in the same folders.
+
+### REV-02.4b
+
+- `REV02_4b_RADIAL_PROFILES.csv`
+- `REV02_4b_FRAME_CENTER_MANIFEST.csv`
+- `REV02_4b_RING_METRICS.csv`
+- `REV02_4b_RING_UNCERTAINTY.csv`
+- `REV02_4b_PROCESSING_SENSITIVITY.csv`
+- `REV02_4b_ASM_GAUSSIAN_VERIFICATION.csv`
+- `REV02_4b_MOMENT_INVARIANCE.csv`
+- `REV02_4b_CENTRAL_INTERFERENCE.csv`
+- `REV02_4b_PHASE_DIAGNOSTICS.csv`
+- analytical, phase, and consolidated reports
+- `publication_candidate/Fig 6b.pdf`
+
+### REV-02.4d
+
+- `publication/Fig 6b.pdf` and `.png`
+- `publication/S_Axial_a.pdf` … `S_Axial_d.pdf` and matching PNG files
+- `REV02_4d_CROP_BOUNDARIES.csv`
+- `REV02_FINAL_HYBRID_RING_REVIEW.csv`
+- publication, graphical-QC, reviewer-evidence, and integrity reports
+
+### REV-03.4
+
+- `REV03_4_PUBLICATION_DATA.csv`
+- `REV03_4_PHASE_SENSITIVITY_DATA.csv`
+- `Fig 5a.pdf` / `Fig 5a.png`
+- `S_Phase_Sensitivity.pdf` / `S_Phase_Sensitivity.png`
+- `REV03_4_FINAL_CORRECTIONS_REPORT.md`
+
+The packaged CSV SHA-256 values are:
+
+- `REV03_4_PUBLICATION_DATA.csv` = `16445474d06bff4d5674c93c7c24bd1ceac96fc8758dc63b223402b490cbf963`
+- `REV03_4_PHASE_SENSITIVITY_DATA.csv` = `409a3aaca51a132bd53b925aaba6842ef0cf255d60c05de4377eea33880b2f11`
+
+### REV-04
+
+- `REV04_3_FINAL_FREQUENCY_COMPARISON.csv`
+- `REV04_3_FRINGE_MORPHOLOGY_AND_CONTRAST.csv`
+- `REV04_3_EXPERIMENTAL_UNCERTAINTY.csv`
+- `REV04_3_REGRESSION_TEST_RESULTS.csv`
+- `REV04_3_ARCHIVED_CANDIDATE_IMAGE_DIFF.csv`
+- integrity, reproducibility, and scientific-conclusion reports
+
+### REV-06.3b
+
+- `REV06_3b_CORRECTED_VISIBILITY_RESULTS.csv`
+- `REV06_3b_CORRECTED_LOW_GAIN_RESULTS.csv`
+- `REV06_3b_VISIBILITY_INPUT_PROVENANCE.csv`
+- `REV06_3b_FINAL_ACCEPTANCE_CRITERIA.csv`
+- convergence, magnification, integrity, and scientific-conclusion reports
+
+### REV-07.4
+
+- `REV07_4_CORRECTED_KERNEL_PARAMETERS.csv`
+- `REV07_4_INDEPENDENT_QUADRATURE_COMPARISON.csv`
+- `REV07_4_COMPLEX_RESPONSE_VALIDATION.csv`
+- `REV07_4_WIDTH_CONVERGENCE.csv`
+- `REV07_4_SPATIAL_WIDTH_METRICS.csv`
+- `REV07_4_DEFOCUS_SPATIAL_TRANSFER.csv`
+- `REV07_4_VERIFICATION_RESULTS.csv`
+- `data/REV07_4_response_backing.npz`
+- `plots/S_NF_a` … `S_NF_d` PDF/PNG and plot-data CSVs
+- analytical, quadrature, reliability, defocus, integrity, and conclusion reports
+
+`FILE_MANIFEST.csv` lists every packaged file. `SHA256SUMS.txt` records SHA-256 checksums.
+
+## Files deliberately excluded
+
+- Original raw EMCCD experimental recordings (`*.tif` / `*.tiff`), including lens-drift and mirror-drift stacks.
+- Laboratory photographs, camera screenshots, and other private experimental media.
+- Derived experimental mean/std image arrays from REV-03.3 (`*.npy` ROI maps reconstructed from unpublished frames).
+- Annotated historical PNG/PDF products that display experimental fringe frames.
+- `__pycache__` directories, bytecode, ZIP archives of revision outputs, and other temporary files.
+- Manuscript and Supplementary source files. This package is computational only.
+- Unrelated revision packages (REV-01 figure-generation trees, REV-05 QPM, intermediate REV-02.1–2.3 and REV-03.1–3.2 audits), except the specific modules and derived tables required by the final scripts.
+
+Some packaged CSV manifests and JSON reports retain original TIFF file names, hashes, and historical local directory strings. Those strings document provenance. They are not a public copy of the recordings.
+
+## Known limitations
+
+1. Experimental image reprocessing is not publicly reproducible. Axial Figure 6(b) radial analysis, transverse Figure 6(a) experimental local contrast, and Figure 5 ROI extraction all depend on unpublished EMCCD frames.
+2. Derived experimental tables are included so the reported numerical values can be checked. Those tables are analysis products, not a substitute for the original measurements.
+3. Figure 6(a) historical reproduction is approximate. Pixel-identical recovery of the archived intensity distributions is not claimed.
+4. REV-02 ASM/Gaussian verification is an ideal scalar propagation benchmark. It is not multimode QIUP experimental closure.
+5. REV-06 verifies numerical visibility, low-gain approximation, grid behaviour, and magnification consistency. It does not resolve the experimental contrast deficits of Figures 5 and 6, and it is not experimental validation of architectures A–D.
+6. REV-07.4 quadrature agreement is an implementation check of the adopted near-field Gaussian kernel with nearest-neighbor remapping. It does not establish equivalence to a full SPDC propagation model. The sinc-joint reference remains `INSUFFICIENT_EVIDENCE`.
+7. Two historical Figure 6(a) helper scripts and the November-9 integration report remain unavailable, as already recorded in the REV-04 evidence notes.
+8. Optional manuscript-extract PDF hash checks in REV-02.4b and REV-04.3 are skipped when those extract files are absent. The numerical CSVs do not depend on those PDFs.
+9. Re-running the numerical scripts can take substantial time and will overwrite packaged outputs. Compare regenerated tables against `SHA256SUMS.txt` if a bitwise check is required.
+10. This release does not claim complete experimental reproducibility, calibrated predictive validation of the laboratory instrument, or that every internal peer-review artifact is included.
+
+## Integrity
+
+From the package root, verify every listed checksum with:
+
+```text
+python -c "import hashlib, pathlib; bad=[];
+[bad.append(rel) for line in pathlib.Path('SHA256SUMS.txt').read_text(encoding='utf-8').splitlines() if line.strip() for digest, rel in [line.split('  ',1)] if hashlib.sha256(pathlib.Path(rel).read_bytes()).hexdigest()!=digest];
+print('checksum mismatches', len(bad));
+[print(x) for x in bad]"
+```
+
+On Unix-like systems, `sha256sum -c SHA256SUMS.txt` can also be used. The checksum file uses `HASH  relative/path` with forward slashes and does not list `SHA256SUMS.txt` itself.
+
+Original research scripts in the working computational tree were not modified while this package was assembled.
