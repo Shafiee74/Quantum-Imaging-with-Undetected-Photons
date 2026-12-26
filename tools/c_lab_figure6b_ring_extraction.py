@@ -372,3 +372,23 @@ def analysis_to_rows(
             }
         )
     return rows
+
+
+def max_radius_mm(img: np.ndarray, cy: float, cx: float) -> float:
+    h, w = img.shape
+    rmax = min(cy, cx, h - 1 - cy, w - 1 - cx)
+    return float(rmax * PIXEL_MM)
+
+
+def normalized_profile(raw: np.ndarray) -> np.ndarray:
+    """Shape comparison overlay (simulation a.u. vs experimental ADU)."""
+    y = np.asarray(raw, dtype=np.float64)
+    m = np.isfinite(y)
+    if not np.any(m):
+        return y
+    z = y.copy()
+    z[m] = z[m] - float(np.median(z[m]))
+    pk = float(np.max(z[m]))
+    if pk > 0:
+        z[m] = z[m] / pk
+    return z

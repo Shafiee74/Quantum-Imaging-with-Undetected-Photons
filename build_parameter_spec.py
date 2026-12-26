@@ -1,12 +1,10 @@
 """Generate the parameter inventory without changing forward physics.
 
-Package release identity is Version 3.4.2. Inventory/audit filenames that still
-contain ``3.4.1`` are frozen historical artifact names retained for traceability.
-"""
+Package release identity is Version 3.4.2.
 
 Every ``SetupParams`` and ``LatentState`` field gets exactly one row. The
 configurations in which a field is consumed are not hand-written: they are
-taken from ``configs/parameter_consumption_audit_3.4.1.json`` (produced by
+taken from ``configs/parameter_consumption_audit_3.4.2.json`` (produced by
 ``parameter_inventory_audit.py``), which traces actual code usage per
 registered profile. Derived quantities (rows without a Python field) take
 their applicability from the registered profile properties.
@@ -18,7 +16,7 @@ silently overwritten.
 
 Outputs:
   configs/three_configuration_parameter_spec.json  (machine-readable)
-  configs/PARAMETER_INVENTORY_3.4.1.md             (optional human-readable)
+  configs/PARAMETER_INVENTORY_3.4.2.md             (optional human-readable)
 """
 from __future__ import annotations
 
@@ -36,8 +34,8 @@ from setup_params import SetupParams, resolve_setup_selection
 
 ROOT = Path(__file__).resolve().parent
 SPEC_RELATIVE = "configs/three_configuration_parameter_spec.json"
-MARKDOWN_RELATIVE = "configs/PARAMETER_INVENTORY_3.4.1.md"
-AUDIT_RELATIVE = "configs/parameter_consumption_audit_3.4.1.json"
+MARKDOWN_RELATIVE = "configs/PARAMETER_INVENTORY_3.4.2.md"
+AUDIT_RELATIVE = "configs/parameter_consumption_audit_3.4.2.json"
 PROFILES = ("A", "B", "C", "D")
 LATENT_SKIP = {"setup", "physical_report"}
 GROUPS = ("shared_optics", "physical_crystal", "interaction", "imaging", "source_gain", "detector")
@@ -623,14 +621,14 @@ def build_spec(audit: dict[str, Any] | None = None) -> dict:
             changes.append({
                 "parameter": row["python_field"] or row["physical_meaning"],
                 "documented_v3_4": row["documented_dependency_v3_4"],
-                "traced_v3_4_1": row["architecture_dependency"],
+                "traced_v3_4_2": row["architecture_dependency"],
                 "added": [p for p in row["configurations"] if p not in before],
                 "removed": [p for p in before if p not in row["configurations"]],
                 "basis": row["applicability_basis"],
             })
 
     return {
-        "schema_version": "four_configuration_parameters_v3_4_1",
+        "schema_version": "four_configuration_parameters_v3_4_2",
         "package_version": PACKAGE_VERSION,
         "release_classification": RELEASE_CLASSIFICATION,
         "calibration_status": CALIBRATION_STATUS,
@@ -742,10 +740,10 @@ def render_markdown(spec: dict) -> str:
                        f"{' (profile-defining)' if r['profile_defining'] else ''} | {status} | "
                        f"{_cell(r['source'][:140])} |")
     out += ["", "## Applicability changes relative to the Version 3.4 inventory", "",
-            "| Parameter | Documented in 3.4 | Traced in 3.4.1 | Added | Removed |",
+            "| Parameter | Documented in 3.4 | Traced in 3.4.2 | Added | Removed |",
             "|---|---|---|---|---|"]
     for c in spec["applicability_changes_vs_v3_4"]:
-        out.append(f"| `{_cell(c['parameter'])}` | {_cell(c['documented_v3_4'])} | {_cell(c['traced_v3_4_1'])} | "
+        out.append(f"| `{_cell(c['parameter'])}` | {_cell(c['documented_v3_4'])} | {_cell(c['traced_v3_4_2'])} | "
                    f"{_cell(c['added'])} | {_cell(c['removed'])} |")
     for group in GROUPS:
         out += ["", f"## {group}", "",

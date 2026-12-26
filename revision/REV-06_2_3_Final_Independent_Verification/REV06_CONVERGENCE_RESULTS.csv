@@ -1,0 +1,17 @@
+configuration,N_num,N_ref,E_N_rel_L2_vs_Nref,is_reference_grid,detector_pitch_um,detector_shape,object_response_metric
+A,240,576,1.2887151533011498e-05,False,16.0,48x48,Delta I = I_step - I_clear
+A,336,576,5.772440841763639e-06,False,16.0,48x48,Delta I = I_step - I_clear
+A,480,576,1.573099274244487e-06,False,16.0,48x48,Delta I = I_step - I_clear
+A,576,576,nan,True,16.0,48x48,Delta I = I_step - I_clear
+B,240,576,0.00010202377363645421,False,16.0,48x48,Delta I = I_step - I_clear
+B,336,576,3.579286711693699e-05,False,16.0,48x48,Delta I = I_step - I_clear
+B,480,576,8.159595231858542e-06,False,16.0,48x48,Delta I = I_step - I_clear
+B,576,576,nan,True,16.0,48x48,Delta I = I_step - I_clear
+C,240,576,1.2880311435523927e-05,False,16.0,48x48,Delta I = I_step - I_clear
+C,336,576,5.769089431730572e-06,False,16.0,48x48,Delta I = I_step - I_clear
+C,480,576,1.5709246273859134e-06,False,16.0,48x48,Delta I = I_step - I_clear
+C,576,576,nan,True,16.0,48x48,Delta I = I_step - I_clear
+D,240,576,0.00010202180526534147,False,16.0,48x48,Delta I = I_step - I_clear
+D,336,576,3.579181333653886e-05,False,16.0,48x48,Delta I = I_step - I_clear
+D,480,576,8.158649552148753e-06,False,16.0,48x48,Delta I = I_step - I_clear
+D,576,576,nan,True,16.0,48x48,Delta I = I_step - I_clear

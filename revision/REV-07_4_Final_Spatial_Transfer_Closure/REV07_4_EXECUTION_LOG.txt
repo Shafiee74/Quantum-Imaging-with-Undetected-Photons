@@ -1,0 +1,8 @@
+REV-07.4 start 2026-12-24T15:57:34.097601+00:00
+Task 1 complete
+Task 2 quadrature complete
+Task 4 convergence PASS
+Task 5 defocus complete
+Task 6 figures written
+ZIP H:\Quantum AI\Digital Twin\code\final code for article\Synthetic_3.4.2_24Oct_1 (2)\Synthetic_3.4.2_22Oct\revision\REV07_4_FINAL_SPATIAL_TRANSFER_RESULTS.zip
+done 2026-12-24T15:58:25.772683+00:00

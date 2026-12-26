@@ -1,0 +1,66 @@
+{
+  "comparisons": [
+    {
+      "dx_um": 0.0,
+      "recomputed_n": 1,
+      "published_n": 1,
+      "recomputed_k": NaN,
+      "published_k": NaN,
+      "difference": 0.0,
+      "n_match": true,
+      "k_match": true
+    },
+    {
+      "dx_um": 20.0,
+      "recomputed_n": 2,
+      "published_n": 2,
+      "recomputed_k": 0.429938017269177,
+      "published_k": 0.429938017269177,
+      "difference": 0.0,
+      "n_match": true,
+      "k_match": true
+    },
+    {
+      "dx_um": 30.0,
+      "recomputed_n": 3,
+      "published_n": 3,
+      "recomputed_k": 0.5494723539090378,
+      "published_k": 0.5494723539090378,
+      "difference": 0.0,
+      "n_match": true,
+      "k_match": true
+    },
+    {
+      "dx_um": 40.0,
+      "recomputed_n": 4,
+      "published_n": 4,
+      "recomputed_k": 0.7854636853956116,
+      "published_k": 0.7854636853956116,
+      "difference": 0.0,
+      "n_match": true,
+      "k_match": true
+    },
+    {
+      "dx_um": 60.0,
+      "recomputed_n": 5,
+      "published_n": 5,
+      "recomputed_k": 0.9686350586696871,
+      "published_k": 0.9686350586696871,
+      "difference": 0.0,
+      "n_match": true,
+      "k_match": true
+    },
+    {
+      "dx_um": 180.0,
+      "recomputed_n": 16,
+      "published_n": 16,
+      "recomputed_k": 3.043021562625383,
+      "published_k": 3.043021562625383,
+      "difference": 0.0,
+      "n_match": true,
+      "k_match": true
+    }
+  ],
+  "fine_normal_deg": -25.34617594194669,
+  "fine_period_px": 21.135008142776037
+}

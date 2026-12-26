@@ -1,0 +1,7 @@
+case,max_abs_tv_minus_1,analytical,max_abs_tv,normalized_L2_vs_analytical,max_abs_complex_vs_analytical
+B_unit,1.1102230246251565e-16,1.0,,,
+B_zero,,0.0,0.0,,
+B_phase_ramp,,,,0.14298486865614524,0.44845433985006755
+D_unit,1.1102230246251565e-16,1.0,,,
+D_zero,,0.0,0.0,,
+D_phase_ramp,,,,0.14298486865614524,0.44845433985006755

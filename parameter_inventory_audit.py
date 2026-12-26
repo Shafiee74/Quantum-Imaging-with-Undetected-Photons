@@ -11,7 +11,7 @@ forward model is re-run with a fixed seed. The outcome per profile is:
 * ``not_consumed``     -- accepted perturbations change nothing;
 * ``not_perturbable``  -- no admissible perturbation value was found.
 
-The result is written to ``configs/parameter_consumption_audit_3.4.1.json``
+The result is written to ``configs/parameter_consumption_audit_3.4.2.json``
 together with the SHA-256 of the modular sources it was traced against, so
 ``tests/test_parameter_inventory_consistency.py`` can detect a stale audit.
 
@@ -32,7 +32,7 @@ from typing import Any
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-AUDIT_RELATIVE = "configs/parameter_consumption_audit_3.4.1.json"
+AUDIT_RELATIVE = "configs/parameter_consumption_audit_3.4.2.json"
 PROFILES = ("A", "B", "C", "D")
 SEED = 20260926
 SIZE = 12

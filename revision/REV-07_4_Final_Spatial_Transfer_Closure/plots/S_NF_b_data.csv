@@ -1,0 +1,4 @@
+N,pixel_pitch_object_um,pixel_pitch_signal_crystal_um,fov_um,ESF_10_90_signal_um,edge_midpoint_signal_um,LSF_FWHM_signal_um,ideal_conditional_ESF_um_sigma_cond,aperture_object_width_um
+65,8.0,8.0,512.0,35.98090725499041,-4.016546014446544,24.0,35.10022417920429,16.0
+129,4.0,8.0,512.0,35.9809072549904,-4.016546014446544,24.0,35.10022417920429,16.0
+257,2.0,8.0,512.0,35.98090725499033,-4.016546014446544,24.0,35.10022417920429,16.0

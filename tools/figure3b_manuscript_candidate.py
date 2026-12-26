@@ -41,7 +41,8 @@ from verification.figure3a_gain.mdpi_figure3_panel_style import (
     style_axes_clean,
 )
 
-FIG3B_RASTER_DPI = 600
+# Manuscript candidate raster density (journal minimum 600 dpi; panel export at 800 dpi).
+FIG3B_RASTER_DPI = 800
 from verification.independent_reference import phase_matching_temperature_C
 from verification.physics import independent_equations as iref
 
@@ -312,7 +313,7 @@ def draw_figure(
             markeredgewidth=0.55,
             markersize=7,
             linestyle="None",
-            label="NL1 (A/B) and NL (C/D): 83.7 °C",
+            label="NL1 / NL operating point, 83.7 °C",
         ),
         Line2D(
             [0],
@@ -324,7 +325,7 @@ def draw_figure(
             markeredgewidth=0.55,
             markersize=7,
             linestyle="None",
-            label="NL2 (A/B): 84.7 °C",
+            label="NL2 operating point, 84.7 °C",
         ),
     ]
     ax.legend(

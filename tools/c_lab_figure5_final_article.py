@@ -42,11 +42,6 @@ from tools.c_lab_figure5_final_theory_experiment_intensity import (
     sinusoid,
     wrapped_phase_rad,
 )
-from tools.c_lab_manuscript_convention import (
-    discover_phase_folders,
-    draw_figure5a_manuscript,
-    load_opd0_iminus_theory,
-)
 from tools.visibility import unique_tiff_files
 
 EVIDENCE_ROOT = ROOT / "evidence" / "c_lab_figure5_final_article"
@@ -121,16 +116,117 @@ def _draw_scale_bar(ax: plt.Axes, image_shape: tuple[int, ...], *, pixel_pitch_u
 
 
 def draw_panel_a_article(ax_left: plt.Axes, payload: dict[str, Any]) -> None:
+    theory = payload["theory_csv"]
+    fit = payload["fit_payload"]
     exp = payload["exp"]
-    phi_th, y_clear, y_rb = load_opd0_iminus_theory()
-    folders = [f for f in discover_phase_folders() if f in panel_a_folders(payload["pos"], PLOT_OPTS)]
-    ax_right = draw_figure5a_manuscript(
-        ax_left,
-        phi_th=phi_th,
-        y_clear=y_clear,
-        y_rb=y_rb,
-        exp=exp,
-        folders=folders,
+    pos = payload["pos"]
+
+    phi = theory["phase_rad"]
+    phi_dense = np.linspace(0, 2 * np.pi, 720)
+    f_no, f_rb = fit["no_object"], fit["rabbit"]
+    curve_no = sinusoid(phi_dense, f_no["A"], f_no["B"], f_no["C"])
+    curve_rb = sinusoid(phi_dense, f_rb["A"], f_rb["B"], f_rb["C"])
+
+    ax_left.plot(
+        phi_dense, curve_no, color=CONFIGURATION_COLORS["A"],
+        ls=CONFIGURATION_LINESTYLES["A"], lw=1.8,
+        label=f"{SIMULATION_LABEL}, no object",
+    )
+    ax_left.plot(
+        phi_dense, curve_rb, color=CONFIGURATION_COLORS["B"],
+        ls=CONFIGURATION_LINESTYLES["B"], lw=1.8,
+        label=f"{SIMULATION_LABEL}, rabbit",
+    )
+    ax_left.plot(
+        phi, theory["roi_mean_no_object_au"], linestyle="none",
+        marker=CONFIGURATION_MARKERS["A"], ms=2.2,
+        color=CONFIGURATION_COLORS["A"], alpha=0.35,
+    )
+    ax_left.plot(
+        phi, theory["roi_mean_rabbit_au"], linestyle="none",
+        marker=CONFIGURATION_MARKERS["B"], ms=2.2,
+        color=CONFIGURATION_COLORS["B"], alpha=0.35,
+    )
+    ax_left.set_ylabel("Simulation ROI mean signal intensity (a.u.)")
+    setup_phase_axis(ax_left)
+    ax_left.set_title(
+        r"$\mathbf{(a)}$ ROI mean signal intensity versus interferometric phase",
+        fontsize=14,
+        loc="left",
+        pad=18,
+    )
+
+    folders_all = list(pos.keys())
+    folders = panel_a_folders(pos, PLOT_OPTS)
+    idxs = [folders_all.index(f) for f in folders]
+    phi_exp = np.array([wrapped_phase_rad(plot_dz_um(f, pos, PLOT_OPTS)) for f in folders])
+    exp_no = exp["no_object"]["roi_mean_adu"][idxs]
+    exp_rb = exp["rabbit"]["roi_mean_adu"][idxs]
+    sem_no = exp["no_object"]["roi_mean_sem_adu"][idxs]
+    sem_rb = exp["rabbit"]["roi_mean_sem_adu"][idxs]
+
+    ax_right = ax_left.twinx()
+    dz_by_folder = [plot_dz_um(f, pos, PLOT_OPTS) for f in folders]
+    ax_right.errorbar(
+        phi_exp, exp_no, yerr=sem_no, fmt=CONFIGURATION_MARKERS["C"], ms=7,
+        color=CONFIGURATION_COLORS["C"], markerfacecolor="white",
+        markeredgewidth=1.2, capsize=3, label=f"{EXPERIMENTAL_LABEL}, no object",
+    )
+    ax_right.errorbar(
+        phi_exp, exp_rb, yerr=sem_rb, fmt=CONFIGURATION_MARKERS["D"], ms=7,
+        color=CONFIGURATION_COLORS["D"], markeredgecolor="0.25",
+        markeredgewidth=0.8, capsize=3, label=f"{EXPERIMENTAL_LABEL}, rabbit",
+    )
+    ax_right.set_ylabel("Experimental ROI mean signal intensity (ADU/pixel)")
+
+    def _dz_label_layout(dz_um: float) -> tuple[tuple[int, int], str, str]:
+        dz_i = int(dz_um)
+        if dz_i == 50:
+            return (0, -34), "top", "center"
+        if dz_i == 75:
+            return (0, -40), "top", "center"
+        if dz_i == 25:
+            return (10, 16), "bottom", "left"
+        return (10, 14), "bottom", "left"
+
+    for x, dz, y in zip(phi_exp, dz_by_folder, exp_no):
+        off, va, ha = _dz_label_layout(dz)
+        ax_right.annotate(
+            f"{int(dz)} µm",
+            xy=(x, y),
+            xytext=off,
+            textcoords="offset points",
+            fontsize=13,
+            color="#222222",
+            fontweight="medium",
+            ha=ha,
+            va=va,
+            clip_on=False,
+        )
+
+    sec = ax_left.secondary_xaxis(
+        "top",
+        functions=(
+            dz_eq_um_from_phase,
+            lambda z: np.asarray(z, dtype=np.float64) * 4.0 * np.pi / LAMBDA_I_UM,
+        ),
+    )
+    sec.set_xlabel("Equivalent mirror displacement Δz (µm)")
+    sec.set_xlim(0.0, LAMBDA_I_UM / 2.0)
+
+    lines_l, labels_l = ax_left.get_legend_handles_labels()
+    lines_r, labels_r = ax_right.get_legend_handles_labels()
+    ax_left.legend(
+        lines_l + lines_r,
+        labels_l + labels_r,
+        fontsize=11,
+        ncol=1,
+        loc="lower right",
+        bbox_to_anchor=(0.78, 0.02),
+        frameon=False,
+        borderpad=0.7,
+        labelspacing=0.5,
+        handlelength=2.0,
     )
     style_reference_axes(ax_left)
     style_reference_axes(ax_right)

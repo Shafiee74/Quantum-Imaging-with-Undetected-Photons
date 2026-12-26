@@ -91,7 +91,7 @@ MONITORED_SOURCES = [
     ROOT / "configs" / "setup_config_d.yaml",
 ]
 
-_INTERFERE_ORIG = optics._interfere_from_moments
+_INTERFERE_ORIG = optics.interfere_from_moments_for_architecture
 _GAUSSIAN_ORIG = optics.gaussian_filter
 
 
@@ -242,16 +242,19 @@ def delta_k_calibration(
 def optical_capture(*, grid_n: int) -> Iterator[dict[str, Any]]:
     cap: dict[str, Any] = {"gaussian_inputs": []}
 
-    def _interfere_hook(N1, N2, C12, theta=0.0, delta_phi=0.0):
+    def _interfere_hook(setup, N1, N2, C12, theta=0.0, delta_phi=0.0):
         cap["N1"] = np.asarray(N1, dtype=np.float64).copy()
         cap["N2"] = np.asarray(N2, dtype=np.float64).copy()
         cap["C12"] = np.asarray(C12, dtype=np.complex128).copy()
         cap["theta"] = float(theta)
         cap["delta_phi"] = np.asarray(delta_phi, dtype=np.float64).copy()
-        ip, im = _INTERFERE_ORIG(N1, N2, C12, theta=theta, delta_phi=delta_phi)
+        ip, im, topo = _INTERFERE_ORIG(
+            setup, N1, N2, C12, theta=theta, delta_phi=delta_phi
+        )
+        cap["interference_topology"] = topo
         cap["I_plus_pre_psf"] = np.asarray(ip, dtype=np.float64).copy()
         cap["I_minus_pre_psf"] = np.asarray(im, dtype=np.float64).copy()
-        return ip, im
+        return ip, im, topo
 
     def _gaussian_hook(input, sigma, *args, **kwargs):
         arr = np.asarray(input)
@@ -261,12 +264,12 @@ def optical_capture(*, grid_n: int) -> Iterator[dict[str, Any]]:
             )
         return _GAUSSIAN_ORIG(input, sigma, *args, **kwargs)
 
-    optics._interfere_from_moments = _interfere_hook
+    optics.interfere_from_moments_for_architecture = _interfere_hook
     optics.gaussian_filter = _gaussian_hook
     try:
         yield cap
     finally:
-        optics._interfere_from_moments = _INTERFERE_ORIG
+        optics.interfere_from_moments_for_architecture = _INTERFERE_ORIG
         optics.gaussian_filter = _GAUSSIAN_ORIG
 
 
@@ -362,7 +365,13 @@ def verify_i_plus_equivalence(cap: dict[str, Any], optical: dict[str, Any]) -> d
     n1, n2, c12 = cap["N1"], cap["N2"], cap["C12"]
     theta = float(cap["theta"])
     delta_phi = np.asarray(cap["delta_phi"], dtype=np.float64)
-    recon, _ = _interfere_from_moments(n1, n2, c12, theta=theta, delta_phi=delta_phi)
+    setup = optical.get("setup_params")
+    if setup is not None:
+        recon, _, _ = optics.interfere_from_moments_for_architecture(
+            setup, n1, n2, c12, theta=theta, delta_phi=delta_phi
+        )
+    else:
+        recon, _ = _interfere_from_moments(n1, n2, c12, theta=theta, delta_phi=delta_phi)
     pre = np.asarray(cap["I_plus_pre_psf"], dtype=np.float64)
     err = float(np.max(np.abs(recon - pre)))
     return {"max_abs_error_reconstructed_vs_pre_psf_I_plus": err}

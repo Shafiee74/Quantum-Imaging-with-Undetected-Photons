@@ -127,10 +127,7 @@ def plot_approved_panel(table: list[dict], out: Path) -> None:
     r = np.array([t["r"] for t in table])
     n_ref = np.array([t["nbar_reference_independent"] for t in table])
     n_prod = np.array([t["nbar_production_NL1"] for t in table])
-    n_low = np.array([t["nbar_low_gain_r_squared"] for t in table])
-    rel_pct = np.zeros_like(n_ref, dtype=np.float64)
-    pos = r > 0
-    rel_pct[pos] = 100.0 * np.abs(n_ref[pos] - n_low[pos]) / n_ref[pos]
+    rel_pct = np.array([t["rel_error_implementation_percent"] for t in table])
 
     m_idx = marker_display_indices(len(r))
     r_m, n_prod_m = r[m_idx], n_prod[m_idx]
@@ -188,7 +185,7 @@ def plot_approved_panel(table: list[dict], out: Path) -> None:
         ax_ins.yaxis.set_major_formatter(LogFormatterSciNotation())
     ax_ins.set_xlabel(r"$r$", fontsize=7.5)
     ax_ins.set_ylabel(
-        "Low-gain rel.\napprox. error (%)",
+        "Relative numerical\nerror, $\\varepsilon_{\\mathrm{rel}}$ (%)",
         fontsize=7.5,
     )
     ax_ins.tick_params(labelsize=7, pad=1)

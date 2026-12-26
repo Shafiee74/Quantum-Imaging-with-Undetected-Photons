@@ -30,7 +30,7 @@ from verification.figure3a_gain.mdpi_figure3_panel_style import (
 RAJABI = ROOT / "evidence" / "qiup_figure3_final_article_Mr Rajabi" / "qiup_figure3_final_article"
 CURRENT = RAJABI / "CURRENT"
 CSV_PATH = CURRENT / "data" / "figure3e_fixed_detector_grid_sensitivity_ABCD.csv"
-PLOT_NS = (48, 96, 144, 192, 240)
+PLOT_NS = (96, 144, 192)
 N_REF = 240
 PROFILES = y5.PROFILES
 
@@ -55,53 +55,24 @@ def draw_panel_e_fixed_detector(ax, rows: list[dict[str, str]]) -> dict:
             y = float(match["response_relative_L2_vs_N240"])
             series[p].append((n, y))
             ymax = max(ymax, y)
-    # A≈C and B≈D numerically; draw paired configs in order with distinct marker layering.
-    draw_order = ("A", "C", "B", "D")
-    marker_style = {
-        "A": {"ms": 6.2, "mew": 1.25, "z": 2},
-        "C": {"ms": 7.0, "mew": 1.85, "z": 4},
-        "B": {"ms": 6.8, "mew": 1.45, "z": 3},
-        "D": {"ms": 7.8, "mew": 2.0, "z": 5},
-    }
-    for p in draw_order:
+    for p in PROFILES:
         xs = [t[0] for t in series[p]]
         ys = [t[1] for t in series[p]]
-        st = marker_style[p]
-        color = q3.FIG3C_COLORS[p]
-        ax.plot(
-            xs,
-            ys,
-            color=color,
-            linestyle=q3.FIG3C_DASH[p],
-            lw=1.8,
-            alpha=0.92,
-            zorder=st["z"],
-        )
-        ax.plot(
-            xs,
-            ys,
-            linestyle="none",
-            marker=q3.CONFIGURATION_MARKERS[p],
-            color=color,
-            ms=st["ms"],
-            mfc="white",
-            mec=color,
-            mew=st["mew"],
-            zorder=10 + st["z"],
-            label=f"Configuration {p}",
-        )
+        q3.plot_article_profile(ax, xs, ys, p, markevery_mod=None)
     ax.set_xlabel(r"Internal numerical grid size, $N_\mathrm{num}$")
     ax.set_ylabel(
-        rf"Relative spatial $L_2$ error vs $N_\mathrm{{ref}}$={N_REF}",
+        rf"Relative spatial $L_2$ error vs $N_\mathrm{{ref}}$={N_REF}\n"
+        "(fixed 48×48 detector)",
         fontsize=8.5,
     )
     ax.set_xticks(list(PLOT_NS))
-    ax.set_xlim(min(PLOT_NS) - 12, max(PLOT_NS) + 12)
+    ax.set_xlim(min(PLOT_NS) - 8, max(PLOT_NS) + 8)
     ax.set_ylim(-0.00002, ymax * 1.18 + 1.0e-6)
     style_axes_clean(ax)
     note = (
         "48×48 detector; 16 µm pitch; 768 µm FOV.\n"
-        rf"Area-weighted object-response $L_2$ error vs $N_\mathrm{{ref}}$={N_REF}"
+        rf"Area-weighted object-response $L_2$ vs $N_\mathrm{{ref}}$={N_REF}; "
+        "finite-grid sensitivity (not asymptotic)."
     )
     note_artist = ax.text(
         0.5,

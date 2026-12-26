@@ -1,0 +1,10 @@
+item,class,source
+SPDC gain nbar,INDEPENDENT_NUMERICAL_IMPLEMENTATION,REV-01 / figure3a audit
+Bogoliubov commutators,INDEPENDENT_ANALYTICAL_REFERENCE,reference_bogoliubov.py
+Absolute visibility A-D,INDEPENDENT_NUMERICAL_IMPLEMENTATION,REV-06.2 operator moments
+Low-gain sqrt(T) law,PUBLISHED_PHYSICAL_RELATION,independent_equations U06
+QPM M1,INDEPENDENT_ANALYTICAL_REFERENCE,REV-05 unanchored theory
+Magnification,INDEPENDENT_ANALYTICAL_REFERENCE,independent_equations + ESF
+Fixed-detector convergence,NUMERICAL_CONVERGENCE,REV-06.2 N_ref extension
+REV-02.4b Gaussian ABCD/ASM,INDEPENDENT_NUMERICAL_IMPLEMENTATION,supersedes REV-02.4
+External A-D experiment,EXPERIMENTAL_ASSESSMENT,MISSING explicit dataset

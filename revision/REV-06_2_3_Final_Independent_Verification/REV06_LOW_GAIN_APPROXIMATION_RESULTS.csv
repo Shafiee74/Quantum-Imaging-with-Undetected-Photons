@@ -1,0 +1,13 @@
+configuration,intensity_T,V_prod,V_low_gain_ind,abs_err,operational_approx_tol,approx_verdict,criterion_class
+A,0.0,0.0,0.0,0.0,,PASS,operational_approximation_not_impl_equiv
+A,0.25,0.4982267087911273,0.7941980752537562,0.2959713664626289,0.05,FAIL,operational_approximation_not_impl_equiv
+A,1.0,0.9927353078151564,0.9927475940671949,1.2286252038529177e-05,0.02,PASS,operational_approximation_not_impl_equiv
+B,0.0,0.0,0.0,0.0,,PASS,operational_approximation_not_impl_equiv
+B,0.25,0.4982267087911274,0.7941980752537562,0.2959713664626288,0.05,FAIL,operational_approximation_not_impl_equiv
+B,1.0,0.9927353078151568,0.9927475940671949,1.2286252038085088e-05,0.02,PASS,operational_approximation_not_impl_equiv
+C,0.0,0.0,0.0,0.0,,PASS,operational_approximation_not_impl_equiv
+C,0.25,0.4982236372709897,0.49637379703359746,0.001849840237392264,0.05,PASS,operational_approximation_not_impl_equiv
+C,1.0,0.9927475940671946,0.9927475940671949,3.3306690738754696e-16,0.02,PASS,operational_approximation_not_impl_equiv
+D,0.0,0.0,0.0,0.0,,PASS,operational_approximation_not_impl_equiv
+D,0.25,0.49822363727098995,0.49637379703359746,0.001849840237392486,0.05,PASS,operational_approximation_not_impl_equiv
+D,1.0,0.9927475940671954,0.9927475940671949,4.440892098500626e-16,0.02,PASS,operational_approximation_not_impl_equiv

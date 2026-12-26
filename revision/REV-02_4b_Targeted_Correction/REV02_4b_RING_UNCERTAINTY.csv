@@ -1,0 +1,5 @@
+delta_mm,n_frames,bright_count_exp,dark_count_exp,bright_count_sim,mean_bright_dr_mm,mean_bright_dr2_mm2,mean_dark_dr_mm,bright_radius_frame_std_mean_mm,manual_historical_count
+0.0,6,0,0,1,nan,nan,nan,nan,unavailable
+4.8,7,2,2,3,1.547,3.7607569999999995,1.092,0.5701761274610947,unavailable
+7.16,5,2,2,4,0.6889999999999998,2.0690669999999995,1.17,0.08715693322088346,unavailable
+11.62,4,3,3,7,0.6304999999999998,1.7294614999999993,0.8125,0.23546753403378642,unavailable

@@ -1,0 +1,155 @@
+{
+  "simulation_phase_scan_evidence": "evidence\\c_lab_figure5_theory_phase_scan\\20261017T061813Z",
+  "simulation_panels": [
+    {
+      "role": "constructive_no_object",
+      "source_tiff": "evidence\\c_lab_figure5_theory_phase_scan\\20261017T061813Z\\THEORY_CONSTRUCTIVE_NO_OBJECT_419x455.tif",
+      "phi_rad": 4.096220255509344,
+      "roi_mean_au": 0.614166961593109
+    },
+    {
+      "role": "constructive_rabbit",
+      "source_tiff": "evidence\\c_lab_figure5_theory_phase_scan\\20261017T061813Z\\THEORY_CONSTRUCTIVE_RABBIT_419x455.tif",
+      "phi_rad": 4.096220255509344,
+      "roi_mean_au": 0.5356496405589252
+    },
+    {
+      "role": "destructive_no_object",
+      "source_tiff": "evidence\\c_lab_figure5_theory_phase_scan\\20261017T061813Z\\THEORY_DESTRUCTIVE_NO_OBJECT_419x455.tif",
+      "phi_rad": 0.9719844674089968,
+      "roi_mean_au": 0.02031407280072036
+    },
+    {
+      "role": "destructive_rabbit",
+      "source_tiff": "evidence\\c_lab_figure5_theory_phase_scan\\20261017T061813Z\\THEORY_DESTRUCTIVE_RABBIT_419x455.tif",
+      "phi_rad": 0.9719844674089968,
+      "roi_mean_au": 0.0979723642589508
+    }
+  ],
+  "experimental_panels": [
+    {
+      "role": "high_no_object",
+      "phase_folder": "pi",
+      "mirror_um": 50.0,
+      "tiff_files": [
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.43.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.43.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.44.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.44.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.45.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.45.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.46.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.46.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.47.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.47.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.48.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.48.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.51.tif",
+        "exp data/mirror drift/witout object/pi/QIUP_Mon Sep 28 2026_12.46.51.tif"
+      ],
+      "n_frames_averaged": 14
+    },
+    {
+      "role": "high_rabbit",
+      "phase_folder": "pi",
+      "mirror_um": 50.0,
+      "tiff_files": [
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.06.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.06.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.07.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.07.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.09.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.09.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.10.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.10.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.11.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.11.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.12.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.12.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.14.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.14.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.15.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.15.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.16.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.16.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.17.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.17.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.18.tif",
+        "exp data/mirror drift/with object/pi/QIUP_Mon Sep 28 2026_13.06.18.tif"
+      ],
+      "n_frames_averaged": 22
+    },
+    {
+      "role": "low_no_object",
+      "phase_folder": "pi2",
+      "mirror_um": 25.0,
+      "tiff_files": [
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.30.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.30.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.31.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.31.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.32.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.32.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.33.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.33.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.34.tif",
+        "exp data/mirror drift/witout object/pi2/QIUP_Mon Sep 28 2026_12.44.34.tif"
+      ],
+      "n_frames_averaged": 10
+    },
+    {
+      "role": "low_rabbit",
+      "phase_folder": "pi2",
+      "mirror_um": 25.0,
+      "tiff_files": [
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.41.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.41.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.42.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.42.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.43.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.43.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.44.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.44.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.45.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.45.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.47.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.47.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.48.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.48.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.51.tif",
+        "exp data/mirror drift/with object/pi2/QIUP_Mon Sep 28 2026_13.07.51.tif"
+      ],
+      "n_frames_averaged": 16
+    }
+  ],
+  "panel_a_experimental_points_um": [
+    0,
+    25,
+    50,
+    75
+  ],
+  "panel_a_excludes_um": [
+    100
+  ],
+  "image_row_labels": [
+    "Simulation",
+    "Experimental"
+  ],
+  "image_row_label_position": "beside the corresponding image row (left margin)",
+  "source_image_arrays_modified": false,
+  "source_image_array_sha256": {
+    "simulation": [
+      "2034517316869435b858991a68674ff253f02dd4fdb852583711f641225bc6ee",
+      "bcac35530bf11e77b8a6de38946eb197eaa283bc31656c13ac23a9dd0e1f1d6b",
+      "347f99d0461ed3d0c188b4609d735c32b9ad6c0dc3edf620b8327a87ff205a21",
+      "4e91a7e0362b6a97a27d63784eb7bdf0dbfaaac0eabadfe54bc26bc4adaba3ef"
+    ],
+    "experimental": [
+      "391890452affe1e6f9869bdf362bf1b4be572f14ffcad76d3b965a816ba044e6",
+      "3b228150cbf23f4578bf939ad9f41b9e05620dbcc2f4a2051f88707d36e14235",
+      "e69530af0d715f23ead44a7dd88f5e251cf508070e32b109749b864fa76dd154",
+      "15bf274c554ec6671614fac1290b393a7553d3ab3dba29b18d867fb0085aabcc"
+    ]
+  },
+  "production_files_modified": false
+}

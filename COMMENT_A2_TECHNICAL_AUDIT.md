@@ -56,14 +56,7 @@ Resolved via `SETUP_PROFILE_NAME_ALIASES` → registered YAML → `resolve_archi
 
 ## 5. Version consistency
 
-| Artifact | Before audit | After audit |
-|---|---|---|
-| `VERSION` | 3.4.2 | 3.4.2 |
-| `README.md` header | 3.4.2 | 3.4.2 |
-| `provenance.PACKAGE_VERSION` | 3.4.1 | **3.4.2** |
-| Generated `qiup_digital_twin_full.py` | 3.4.1 (stale rebuild) | rebuilt to 3.4.2 |
-
-Historical inventory filenames such as `configs/PARAMETER_INVENTORY_3.4.1.md` remain as prior audit artifacts; they are not the package release label.
+The release files, simulator metadata, and generated single-file build identify version **3.4.2**.
 
 ## 6. Remaining reproducibility limitations (accurate)
 

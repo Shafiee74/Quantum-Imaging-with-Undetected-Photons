@@ -1,4 +1,4 @@
-"""Physical-model change audit: received Version 3.4 sources vs active 3.4.1.
+"""Physical-model change audit: received Version 3.4 sources vs active 3.4.2.
 
 1. Static: SHA-256 of each received module against the reviewed 3.4 manifest,
    and an AST comparison (docstrings removed; comments are not in the AST) of

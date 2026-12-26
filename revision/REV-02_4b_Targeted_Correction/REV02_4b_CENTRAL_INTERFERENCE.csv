@@ -1,0 +1,9 @@
+delta_mm,source,I_plus_center,I_plus_core_over_annulus,core_over_annulus_label,core_over_annulus,central_class
+0.0,simulation,0.0006187378312461078,1.0232221915440365,physically_defined_8-35px_annulus,,
+0.0,experiment_mean,,,,0.9986560461314433,ambiguous
+4.8,simulation,0.00259521696716547,1.8429895598917574,physically_defined_8-35px_annulus,,
+4.8,experiment_mean,,,,0.990496750055794,ambiguous
+7.16,simulation,0.003808856476098299,2.423228039461249,physically_defined_8-35px_annulus,,
+7.16,experiment_mean,,,,1.0306775116757885,ambiguous
+11.62,simulation,0.005815123673528433,2.843566357081373,physically_defined_8-35px_annulus,,
+11.62,experiment_mean,,,,0.8376837082053364,relatively_dark

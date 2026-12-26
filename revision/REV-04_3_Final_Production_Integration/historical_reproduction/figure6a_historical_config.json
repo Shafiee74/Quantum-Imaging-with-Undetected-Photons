@@ -1,0 +1,23 @@
+{
+  "architecture": "C_lab",
+  "lambda_s_nm": 810,
+  "lambda_i_nm": 1550,
+  "f_c_mm": 150,
+  "pixel_um": 13,
+  "intensity_branch": "I_minus",
+  "reference_phase_rad": 3.141592653589793,
+  "delta_L_mm": 0,
+  "transverse_dx_um": [
+    0,
+    20,
+    30,
+    40,
+    60,
+    180
+  ],
+  "sim_prominence_fraction": 0.2,
+  "illum_mask_fraction_le_30um": 0.08,
+  "illum_mask_fraction_gt_30um": 0.12,
+  "transverse_phase": "4*pi*(dx*x+dy*y)/(lambda_s*f_c)",
+  "axial_phase_pass_factor_single_crystal": 2
+}

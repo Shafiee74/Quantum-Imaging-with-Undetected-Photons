@@ -1,0 +1,14 @@
+{
+  "mae_cycles_per_mm": 0.05769840807340106,
+  "rmse_cycles_per_mm": 0.05967929739048148,
+  "paired_displacements_um": [
+    40.0,
+    60.0,
+    180.0
+  ],
+  "dx0_mean_I_minus": 0.18390471477711387,
+  "production_pass_factor_after_run": 2.0,
+  "lambda_s_nm": 810.0,
+  "f_c_mm": 150.0,
+  "analytical_coefficient_of_2pi_dx_x_over_lambda_eq_fc": 1.0451612903225806
+}

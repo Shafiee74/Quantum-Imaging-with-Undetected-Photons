@@ -1,0 +1,12 @@
+quantity,dx_um,historical_target,recomputed_local_S5_6,recomputed_local_S6,abs_diff_recomputed,classification,recomputed_status,provenance,recomputed_metric
+experimental_peak_spacing_manuscript_table,20.0,0.429938,nan,,,REUSE_VERIFIED,INSUFFICIENT_EVIDENCE,Supplementary Table tab:supp_exp_fringe_centers; private peak audit scripts NOT_AVAILABLE,
+experimental_peak_spacing_manuscript_table,30.0,0.549472,0.5889431840755016,,0.03947118407550165,REUSE_VERIFIED,INSUFFICIENT_EVIDENCE,Supplementary Table tab:supp_exp_fringe_centers; private peak audit scripts NOT_AVAILABLE,
+experimental_peak_spacing_manuscript_table,40.0,0.785464,nan,,,REUSE_VERIFIED,INSUFFICIENT_EVIDENCE,Supplementary Table tab:supp_exp_fringe_centers; private peak audit scripts NOT_AVAILABLE,
+experimental_peak_spacing_manuscript_table,60.0,0.968635,0.3340488824604632,,0.6345861175395369,REUSE_VERIFIED,INSUFFICIENT_EVIDENCE,Supplementary Table tab:supp_exp_fringe_centers; private peak audit scripts NOT_AVAILABLE,
+experimental_peak_spacing_manuscript_table,180.0,3.043022,0.37074836587508464,,2.6722736341249154,REUSE_VERIFIED,INSUFFICIENT_EVIDENCE,Supplementary Table tab:supp_exp_fringe_centers; private peak audit scripts NOT_AVAILABLE,
+simulation_S6_column_manuscript_text,30.0,0.584966,,0.9904258831297458,0.4054598831297458,REUSE_VERIFIED,NOT_REPRODUCED_ON_CURRENT_CROP,Supplementary S6; tools/reproduce_figure6a.py NOT_AVAILABLE,
+simulation_S6_column_manuscript_text,40.0,0.722282,,1.2928248222365868,0.5705428222365868,REUSE_VERIFIED,NOT_REPRODUCED_ON_CURRENT_CROP,Supplementary S6; tools/reproduce_figure6a.py NOT_AVAILABLE,
+simulation_S6_column_manuscript_text,60.0,1.00553,,1.907183725365544,0.9016537253655439,REUSE_VERIFIED,NOT_REPRODUCED_ON_CURRENT_CROP,Supplementary S6; tools/reproduce_figure6a.py NOT_AVAILABLE,
+simulation_S6_column_manuscript_text,180.0,2.970003,,5.676979846721545,2.7069768467215445,REUSE_VERIFIED,NOT_REPRODUCED_ON_CURRENT_CROP,Supplementary S6; tools/reproduce_figure6a.py NOT_AVAILABLE,
+MAE_sim_exp_four_point,"30,40,60,180",0.052,,,0.00014750000000001567,REUSE_VERIFIED,ARCHIVED_PAIR_MAE,Supplementary Eqs. supp_mae/supp_rmse,0.05214750000000001
+RMSE_sim_exp_four_point,"30,40,60,180",0.055,,,0.000353855245772354,REUSE_VERIFIED,ARCHIVED_PAIR_RMSE,Supplementary Eqs. supp_mae/supp_rmse,0.054646144754227646

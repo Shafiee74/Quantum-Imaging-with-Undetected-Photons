@@ -1,0 +1,37 @@
+dx_um,variant,note,prominence_fraction_of_range,min_distance_period_fraction,smoothing,n_centers,mean_spacing_mm,frequency_cycles_per_mm
+0.0,adopted_6pct_0.45_period,adopted uniform-grid detector,0.06,0.45,gaussian_sigma_px=6.0,1,nan,nan
+0.0,prominence_4pct,same distance; prominence gate lowered by 2 percentage points,0.04,0.45,gaussian_sigma_px=6.0,1,nan,nan
+0.0,prominence_8pct,same distance; prominence gate raised by 2 percentage points,0.08,0.45,gaussian_sigma_px=6.0,1,nan,nan
+0.0,distance_0.35_period,same prominence; exclusion zone reduced from 0.45 to 0.35 period,0.06,0.35,gaussian_sigma_px=6.0,1,nan,nan
+0.0,distance_0.55_period,same prominence; exclusion zone increased from 0.45 to 0.55 period,0.06,0.55,gaussian_sigma_px=6.0,1,nan,nan
+0.0,no_smoothing,adopted gates on the unsmoothed profile,0.06,0.45,none,1,nan,nan
+20.0,adopted_6pct_0.45_period,adopted uniform-grid detector,0.06,0.45,gaussian_sigma_px=6.0,2,2.3259166666666666,0.429938017269177
+20.0,prominence_4pct,same distance; prominence gate lowered by 2 percentage points,0.04,0.45,gaussian_sigma_px=6.0,2,2.3259166666666666,0.429938017269177
+20.0,prominence_8pct,same distance; prominence gate raised by 2 percentage points,0.08,0.45,gaussian_sigma_px=6.0,2,2.3259166666666666,0.429938017269177
+20.0,distance_0.35_period,same prominence; exclusion zone reduced from 0.45 to 0.35 period,0.06,0.35,gaussian_sigma_px=6.0,2,2.3259166666666666,0.429938017269177
+20.0,distance_0.55_period,same prominence; exclusion zone increased from 0.45 to 0.55 period,0.06,0.55,gaussian_sigma_px=6.0,2,2.3259166666666666,0.429938017269177
+20.0,no_smoothing,adopted gates on the unsmoothed profile,0.06,0.45,none,2,2.3259166666666666,0.429938017269177
+30.0,adopted_6pct_0.45_period,adopted uniform-grid detector,0.06,0.45,gaussian_sigma_px=6.0,3,1.819927777777778,0.5494723539090378
+30.0,prominence_4pct,same distance; prominence gate lowered by 2 percentage points,0.04,0.45,gaussian_sigma_px=6.0,4,1.5723740740740741,0.6359809771023293
+30.0,prominence_8pct,same distance; prominence gate raised by 2 percentage points,0.08,0.45,gaussian_sigma_px=6.0,3,1.819927777777778,0.5494723539090378
+30.0,distance_0.35_period,same prominence; exclusion zone reduced from 0.45 to 0.35 period,0.06,0.35,gaussian_sigma_px=6.0,3,1.819927777777778,0.5494723539090378
+30.0,distance_0.55_period,same prominence; exclusion zone increased from 0.45 to 0.55 period,0.06,0.55,gaussian_sigma_px=6.0,3,1.819927777777778,0.5494723539090378
+30.0,no_smoothing,adopted gates on the unsmoothed profile,0.06,0.45,none,4,1.5886962962962965,0.6294469259677163
+40.0,adopted_6pct_0.45_period,adopted uniform-grid detector,0.06,0.45,gaussian_sigma_px=6.0,4,1.2731333333333337,0.7854636853956116
+40.0,prominence_4pct,same distance; prominence gate lowered by 2 percentage points,0.04,0.45,gaussian_sigma_px=6.0,4,1.2731333333333337,0.7854636853956116
+40.0,prominence_8pct,same distance; prominence gate raised by 2 percentage points,0.08,0.45,gaussian_sigma_px=6.0,4,1.2731333333333337,0.7854636853956116
+40.0,distance_0.35_period,same prominence; exclusion zone reduced from 0.45 to 0.35 period,0.06,0.35,gaussian_sigma_px=6.0,4,1.2731333333333337,0.7854636853956116
+40.0,distance_0.55_period,same prominence; exclusion zone increased from 0.45 to 0.55 period,0.06,0.55,gaussian_sigma_px=6.0,4,1.2731333333333337,0.7854636853956116
+40.0,no_smoothing,adopted gates on the unsmoothed profile,0.06,0.45,none,4,1.2404888888888892,0.8061337823797067
+60.0,adopted_6pct_0.45_period,adopted uniform-grid detector,0.06,0.45,gaussian_sigma_px=6.0,5,1.0323805555555559,0.9686350586696871
+60.0,prominence_4pct,same distance; prominence gate lowered by 2 percentage points,0.04,0.45,gaussian_sigma_px=6.0,5,1.0323805555555559,0.9686350586696871
+60.0,prominence_8pct,same distance; prominence gate raised by 2 percentage points,0.08,0.45,gaussian_sigma_px=6.0,5,1.0323805555555559,0.9686350586696871
+60.0,distance_0.35_period,same prominence; exclusion zone reduced from 0.45 to 0.35 period,0.06,0.35,gaussian_sigma_px=6.0,5,1.0323805555555559,0.9686350586696871
+60.0,distance_0.55_period,same prominence; exclusion zone increased from 0.45 to 0.55 period,0.06,0.55,gaussian_sigma_px=6.0,5,1.0323805555555559,0.9686350586696871
+60.0,no_smoothing,adopted gates on the unsmoothed profile,0.06,0.45,none,5,1.0323805555555559,0.9686350586696871
+180.0,adopted_6pct_0.45_period,adopted uniform-grid detector,0.06,0.45,gaussian_sigma_px=5.004053475281318,16,0.3286207407407408,3.043021562625383
+180.0,prominence_4pct,same distance; prominence gate lowered by 2 percentage points,0.04,0.45,gaussian_sigma_px=5.004053475281318,16,0.3286207407407408,3.043021562625383
+180.0,prominence_8pct,same distance; prominence gate raised by 2 percentage points,0.08,0.45,gaussian_sigma_px=5.004053475281318,16,0.3286207407407408,3.043021562625383
+180.0,distance_0.35_period,same prominence; exclusion zone reduced from 0.45 to 0.35 period,0.06,0.35,gaussian_sigma_px=5.004053475281318,16,0.3286207407407408,3.043021562625383
+180.0,distance_0.55_period,same prominence; exclusion zone increased from 0.45 to 0.55 period,0.06,0.55,gaussian_sigma_px=5.004053475281318,16,0.3286207407407408,3.043021562625383
+180.0,no_smoothing,adopted gates on the unsmoothed profile,0.06,0.45,none,17,0.3274645833333334,3.0537653563044342

@@ -1,0 +1,5 @@
+delta_mm_author,tiff_group_key_mm,mean_image_height_px,mean_image_width_px,n_unique_frames,center_cy_px,center_cx_px,center_method,sim_center_cy_px,sim_center_cx_px,coordinate_note,exp_pixel_mm,sim_pixel_mm
+0.0,0.0,615,679,6,301.9038,337.6865,per_bin_intensity_centroid_delta_0.000mm,209.4397,227.4165,native geometry,0.013,0.013000000000000001
+4.8,4.8,411,453,7,215.0586,223.7053,per_bin_intensity_centroid_delta_4.800mm,209.4326,227.4019,REV-02.4 error: reusing delta=0 center (679x615) on 453x411 bins — corrected by per-bin centroid on native dimensions,0.013,0.013000000000000001
+7.16,7.16,411,453,5,215.1726,223.1465,per_bin_intensity_centroid_delta_7.160mm,209.4349,227.4057,REV-02.4 error: reusing delta=0 center (679x615) on 453x411 bins — corrected by per-bin centroid on native dimensions,0.013,0.013000000000000001
+11.62,11.62,411,453,4,215.0719,223.2157,per_bin_intensity_centroid_delta_11.620mm,209.437,227.4101,REV-02.4 error: reusing delta=0 center (679x615) on 453x411 bins — corrected by per-bin centroid on native dimensions,0.013,0.013000000000000001

@@ -207,7 +207,7 @@ def audit_transmission() -> dict[str, Any]:
          "evidence": "axis text", "conclusion": "must relabel to intensity"},
     ]
     save_csv(OUT / "audit" / "figure3c_transmission_trace.csv", trace_rows)
-    md = r"""# Figure 3(c) transmission convention audit
+    md = """# Figure 3(c) transmission convention audit
 
 ## Verdict
 
@@ -294,7 +294,7 @@ Store both \(t=\\sqrt{T}\) and \(T\) in source CSV. Update caption and Methods.
 
 
 def write_phase_matching_definition() -> None:
-    md = r"""# Figure 3(b) phase-matching response definition
+    md = """# Figure 3(b) phase-matching response definition
 
 ## Response equation (implemented)
 
@@ -350,7 +350,7 @@ def map_l2_rms(a, ax, ay, b, bx, by) -> float:
 
 
 def write_l2_definition() -> None:
-    md = r"""# Figure 3(e) successive-grid L2 definition (Y5)
+    md = """# Figure 3(e) successive-grid L2 definition (Y5)
 
 ## Metric (preserved from Y4 / X7)
 
@@ -665,7 +665,7 @@ These panels provide physics/software and numerical verification of the four-con
 
 def write_methods(t_audit: dict, u14: dict) -> Path:
     path = OUT / "methods" / "Figure3_FINAL_Methods_Y5.md"
-    text = rf"""# Figure 3 — Methods (Y5)
+    text = f"""# Figure 3 — Methods (Y5)
 
 ## 3(a) Gain relation
 
@@ -920,7 +920,7 @@ def write_closure(reqs, t_audit, u14, decision) -> None:
 
 def write_reports(t_audit, u14, tests, decision, methods_path) -> tuple[Path, Path]:
     md_path = OUT / "report" / "Figure3_Y5_Final_Correction_Report.md"
-    md = rf"""# Figure 3 Y5 Final Correction Report
+    md = f"""# Figure 3 Y5 Final Correction Report
 
 Generated: `{utc_now()}`
 

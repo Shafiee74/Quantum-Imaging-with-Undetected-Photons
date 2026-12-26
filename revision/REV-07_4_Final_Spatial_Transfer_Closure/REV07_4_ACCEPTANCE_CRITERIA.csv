@@ -1,0 +1,9 @@
+id,metric,tolerance,class
+UNIT-IDENT,sigma_nf = sigma_cond/|k|,1e-09,analytical
+REIMPL-PARITY,reimpl complex L2 vs production,1e-06,parity
+QUAD-AGREE,quadrature complex L2 vs production (nonzero refs),0.005,quadrature
+QUAD-PHASE,phase_ramp L2 vs production,0.05,quadrature
+ZERO-OBJ,opaque max abs error,1e-12,analytical
+UNIT-OBJECT,|t_v-1| max,1e-06,analytical
+WIDTH-CONV,fine ESF rel err vs Gaussian,0.02,convergence
+PHYS-SINC,sinc joint reference,N/A,INSUFFICIENT_EVIDENCE

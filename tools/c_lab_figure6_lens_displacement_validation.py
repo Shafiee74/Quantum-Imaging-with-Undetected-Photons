@@ -36,8 +36,10 @@ EXP_ROOT = ROOT / "exp data" / "lens drift" / "witout object"
 X0_MM = 4.340
 Z0_MM = 6.910
 TRANS_DX_UM = (0.0, 20.0, 30.0, 40.0, 60.0, 180.0)
-AXIAL_DZ_MM = (0.0, 2.400, 3.580, 5.812)
-AXIAL_DZ_EFF_MM = tuple(2.0 * value for value in AXIAL_DZ_MM)
+# Recorded mechanical idler-lens displacement Δz_ℓ relative to z₀ = 6.910 mm (Figure 6(b)).
+AXIAL_DZ_MM = (0.0, 4.800, 7.160, 11.620)
+# Alias retained for imports only; equals AXIAL_DZ_MM (no extra label factor).
+AXIAL_DZ_EFF_MM = AXIAL_DZ_MM
 PIXEL_UM = 13.0
 
 
@@ -118,6 +120,7 @@ def run_theory(
         lens_shift_x_um=float(dx_um),
         lens_shift_y_um=0.0,
         delta_z_um=float(dz_um),
+        delta_L_mm=0.0,
         # Decouple idler-lens Δz from signal-path optical defocus blur (C7).
         use_derived_K_defocus=False,
         defocus_span_px=0.0,
@@ -352,9 +355,8 @@ def run(output: Path | None = None) -> Path:
         d_eq = idler_lens_equivalent_propagation_um(dz_um, float(setup.far_field_focal_mm))
         axial_rows.append(
             {
-                "z_stage_mm": dz_mm,
-                "z_eff_mm": 2.0 * dz_mm,
-                "delta_z_stage_um_forward": dz_um,
+                "delta_z_mm": dz_mm,
+                "delta_z_um_forward": dz_um,
                 "d_eq_um": d_eq,
                 "pass_factor": 2.0,
                 "equivalent_distance_pre_doubled": False,
@@ -366,8 +368,8 @@ def run(output: Path | None = None) -> Path:
         for i in range(n):
             axial_profiles.append(
                 {
-                    "z_stage_mm": dz_mm,
-                    "z_eff_mm": 2.0 * dz_mm,
+                    "delta_z_mm": dz_mm,
+                    "delta_z_um_forward": dz_um,
                     "r_mm": rad_th["r_mm"][i],
                     "theory_raw_au": rad_th["raw"][i],
                     "theory_relative": rad_th["relative"][i],
@@ -379,7 +381,7 @@ def run(output: Path | None = None) -> Path:
             supp_a / f"pair_dz_{dz_mm:.3f}mm.png",
             th,
             exp_m["mean"],
-            f"Δz_eff = {2.0 * dz_mm:.3f} mm",
+            f"Δz = {dz_mm:.3f} mm",
             float(np.percentile(th, 99.5)),
             float(np.percentile(exp_m["mean"], 99.5)),
         )
@@ -422,20 +424,19 @@ def run(output: Path | None = None) -> Path:
     fig = plt.figure(figsize=(2.8 * ncols, 7))
     gs = GridSpec(3, ncols, height_ratios=[1, 1, 0.9], hspace=0.35, wspace=0.15)
     for j, dz in enumerate(dz_list):
-        z_eff = 2.0 * dz
         ax = fig.add_subplot(gs[0, j])
         ax.imshow(axial_theory[dz], cmap="gray", origin="upper", vmin=0, vmax=t_vmax)
-        ax.set_title(f"Simulation\nΔz_eff = {z_eff:.3f} mm", fontsize=8)
+        ax.set_title(f"Simulation\nΔz = {dz:.3f} mm", fontsize=8)
         ax.set_xticks([])
         ax.set_yticks([])
         ax = fig.add_subplot(gs[1, j])
         ax.imshow(axial_exp[dz], cmap="gray", origin="upper", vmin=0, vmax=e_vmax)
-        ax.set_title(f"Experimental\nΔz_eff = {z_eff:.3f} mm", fontsize=8)
+        ax.set_title(f"Experimental\nΔz = {dz:.3f} mm", fontsize=8)
         ax.set_xticks([])
         ax.set_yticks([])
     axs = fig.add_subplot(gs[2, :])
-    axs.plot([r["z_eff_mm"] for r in axial_rows], [r["d_eq_um"] for r in axial_rows], "o-", label="Equivalent d (simulation model)")
-    axs.set_xlabel("Effective axial idler-lens displacement Δz_eff (mm)")
+    axs.plot([r["delta_z_mm"] for r in axial_rows], [r["d_eq_um"] for r in axial_rows], "o-", label="Equivalent d (simulation model)")
+    axs.set_xlabel("Mechanical axial idler-lens displacement Δz (mm)")
     axs.set_ylabel("Equivalent propagation d (µm)")
     axs.legend(fontsize=8)
     fig.suptitle("Figure 6(b). Axial idler-lens displacement", fontsize=12, y=0.98)
@@ -475,7 +476,7 @@ def run(output: Path | None = None) -> Path:
 - **Model:** `optics._optical_intensity` → `idler_lens_misalignment_phase_map` applied to idler seed before C12 when `enable_lens_rings=True`.
 - **Imaging PSF:** Figure 6 theory forces `defocus_span_px=0` / `K_defocus=0` so idler-lens stage Δz does not drive C7 signal-defocus blur (which otherwise washes out higher-order rings).
 - **Transverse:** `lens_shift_x_um`, `lens_shift_y_um` (linear tilt term, λ_eq, f_c, pass factor 2 for single-crystal Michelson).
-- **Axial:** mechanical `delta_z_um` enters `d = f²δ/(f²+δ²)` once; the production single-crystal `pass_factor = 2` supplies the round-trip phase. Display labels use `Δz_eff = 2 Δz_stage`.
+- **Axial:** mechanical `delta_z_um = Δz_mm × 1000` enters `d = f²δ/(f²+δ²)` once; the production single-crystal `pass_factor = 2` supplies the round-trip phase only (no additional displacement doubling).
 - **C_lab default YAML:** `enable_lens_rings=False`; Figure 6 theory runs use **runtime overrides only** (no YAML/production edits).
 
 ## Applicability vs Hochrainer et al. (2017)
@@ -484,8 +485,8 @@ def run(output: Path | None = None) -> Path:
 
 ## Experimental axis verification
 - **T drift** folders: transverse stage coordinate (absolute mm in filenames); reference **x₀ = 4.340 mm** → Δx in µm.
-- **L drift** folders: mechanical axial stage coordinate; reference **z₀ = 6.910 mm** → `Δz_stage` in mm.
-- Figure labels report **effective displacement** `Δz_eff = 2 Δz_stage`; the mechanical value is supplied to the forward model once, without pre-doubling.
+- **L drift** folders: absolute stage in filenames; reference **z₀ = 6.910 mm** → `Δz_mm = z_abs − z₀` in {0, 4.800, 7.160, 11.620}.
+- Forward model and figure labels use the same mechanical Δz_mm once; `pass_factor = 2` applies only in the phase map.
 
 ## Experimental TIFF notes
 - Transverse means: typically **411×453** px; axial means: **615×679** px (native EMCCD export, no resize).
@@ -502,7 +503,7 @@ def run(output: Path | None = None) -> Path:
 
 **(a)** Transverse displacement Δx of the idler relay lens. Top row: simulated signal intensity (`I_+`); bottom row: EMCCD mean frames at matched stage positions (0–180 µm relative to x₀ = 4.340 mm). Lower panel: estimated fringe spatial frequency from FFT peak analysis (theory prediction from λ_eq, f_c, and Δx shown for comparison).
 
-**(b)** Effective axial displacement Δz_eff for the double-pass Configuration C path. Top: simulation; bottom: experimental frames at Δz_eff = 0, 4.800, 7.160, and 11.624 mm, corresponding to mechanical stage displacements Δz_stage = 0, 2.400, 3.580, and 5.812 mm relative to z₀ = 6.910 mm. Radial profiles use the zero-displacement reference center. The forward model evaluates d(Δz_stage) once and the production pass factor supplies the round-trip phase.
+**(b)** Axial mechanical displacement Δz relative to z₀ = 6.910 mm. Top: simulation; bottom: experimental frames at Δz = 0, 4.800, 7.160, and 11.620 mm. Radial profiles use the zero-displacement reference center. The forward model uses `delta_z_um = Δz_mm × 1000` once; `pass_factor = 2` supplies the Michelson round-trip phase.
 
 Simulation intensities are arbitrary units; experimental data are ADU/pixel without dark subtraction. Pixel pitch 13 µm assumed for profile axes when converting to mm.
 """
@@ -512,9 +513,9 @@ Simulation intensities are arbitrary units; experimental data are ADU/pixel with
         "transverse_dx_um_found": sorted(trans_groups.keys()),
         "axial_z_stage_mm_found": sorted(axial_groups.keys()),
         "transverse_positions_used": dx_list,
-        "axial_stage_positions_used_mm": dz_list,
-        "axial_effective_positions_used_mm": [2.0 * value for value in dz_list],
-        "axial_mapping": "delta_z_eff = 2 * delta_z_stage; stage input supplied once",
+        "axial_delta_z_mm_used": dz_list,
+        "axial_delta_z_um_forward": [value * 1000.0 for value in dz_list],
+        "axial_mapping": "delta_z_um = delta_z_mm * 1000; pass_factor = 2 in phase map only",
         "model_support": "idler_lens_misalignment_phase_map with enable_lens_rings=True (runtime override)",
         "production_physics_modified": False,
         "theory_display": {"rot90_k": DISPLAY_ROT90_K, "crop": "419x455"},
@@ -531,8 +532,8 @@ Simulation intensities are arbitrary units; experimental data are ADU/pixel with
 - **Evidence:** `{out}`
 - **PRODUCTION_PHYSICS_MODIFIED:** NO (runtime `enable_lens_rings=True` only)
 - **Transverse Δx (µm):** {dx_list}
-- **Mechanical axial Δz_stage (mm):** {dz_list}
-- **Displayed effective axial Δz_eff (mm):** {[2.0 * value for value in dz_list]}
+- **Mechanical axial Δz (mm):** {dz_list}
+- **Forward model:** `delta_z_um = Δz_mm × 1000`; `pass_factor = 2` in phase map only
 
 ## Main figures
 - FIGURE6A_TRANSVERSE_LENS_DISPLACEMENT.png / .pdf

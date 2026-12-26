@@ -1,0 +1,7 @@
+dx_um,n_distinct_frames,individual_frequencies,mean_individual,std_individual,median_individual,mean_image_frequency,note
+0.0,0,[],,,,,n=2-4 frames; descriptive variability only
+20.0,0,[],,,,,n=2-4 frames; descriptive variability only
+30.0,3,"[0.5841484847842803, 0.5849006936258662, 0.5899877749221161]",0.5863456511107542,0.0031765160047301823,0.5849006936258662,0.5889431840755016,n=2-4 frames; descriptive variability only
+40.0,0,[],,,,,n=2-4 frames; descriptive variability only
+60.0,3,"[0.3353487344705984, 0.26749102639686834, 0.3271036695356819]",0.3099811434677162,0.03702773029050005,0.3271036695356819,0.3340488824604632,n=2-4 frames; descriptive variability only
+180.0,2,"[0.371873550597012, 0.3735741918344983]",0.3727238712157551,0.0012025349513920525,0.3727238712157551,0.37074836587508464,n=2-4 frames; descriptive variability only

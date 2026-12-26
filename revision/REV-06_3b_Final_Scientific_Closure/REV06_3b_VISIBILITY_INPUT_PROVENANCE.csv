@@ -1,0 +1,97 @@
+configuration,intensity_T,quantity,value,source,independent
+A,0.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+A,0.0,nbar_NL2,0.01,spdc_operating_point,True
+A,0.0,t_seed,0.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+A,0.0,a_s_return,(nan+0j),setup signal-return fields (independent),True
+A,0.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+A,0.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+A,0.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+A,0.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+A,0.25,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+A,0.25,nbar_NL2,0.01,spdc_operating_point,True
+A,0.25,t_seed,0.5+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+A,0.25,a_s_return,(nan+0j),setup signal-return fields (independent),True
+A,0.25,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+A,0.25,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+A,0.25,gamma_path,0.992747594067195,production vis meta (path coherence),False
+A,0.25,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+A,1.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+A,1.0,nbar_NL2,0.01,spdc_operating_point,True
+A,1.0,t_seed,1.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+A,1.0,a_s_return,(nan+0j),setup signal-return fields (independent),True
+A,1.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+A,1.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+A,1.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+A,1.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+B,0.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+B,0.0,nbar_NL2,0.01,spdc_operating_point,True
+B,0.0,t_seed,0.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+B,0.0,a_s_return,(nan+0j),setup signal-return fields (independent),True
+B,0.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+B,0.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+B,0.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+B,0.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+B,0.25,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+B,0.25,nbar_NL2,0.01,spdc_operating_point,True
+B,0.25,t_seed,0.5+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+B,0.25,a_s_return,(nan+0j),setup signal-return fields (independent),True
+B,0.25,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+B,0.25,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+B,0.25,gamma_path,0.992747594067195,production vis meta (path coherence),False
+B,0.25,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+B,1.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+B,1.0,nbar_NL2,0.01,spdc_operating_point,True
+B,1.0,t_seed,1.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+B,1.0,a_s_return,(nan+0j),setup signal-return fields (independent),True
+B,1.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+B,1.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+B,1.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+B,1.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+C,0.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+C,0.0,nbar_NL2,0.01,spdc_operating_point,True
+C,0.0,t_seed,0.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+C,0.0,a_s_return,(1+0j),setup signal-return fields (independent),True
+C,0.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+C,0.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+C,0.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+C,0.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+C,0.25,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+C,0.25,nbar_NL2,0.01,spdc_operating_point,True
+C,0.25,t_seed,0.5+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+C,0.25,a_s_return,(1+0j),setup signal-return fields (independent),True
+C,0.25,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+C,0.25,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+C,0.25,gamma_path,0.992747594067195,production vis meta (path coherence),False
+C,0.25,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+C,1.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+C,1.0,nbar_NL2,0.01,spdc_operating_point,True
+C,1.0,t_seed,1.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+C,1.0,a_s_return,(1+0j),setup signal-return fields (independent),True
+C,1.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+C,1.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+C,1.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+C,1.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+D,0.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+D,0.0,nbar_NL2,0.01,spdc_operating_point,True
+D,0.0,t_seed,0.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+D,0.0,a_s_return,(1+0j),setup signal-return fields (independent),True
+D,0.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+D,0.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+D,0.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+D,0.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+D,0.25,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+D,0.25,nbar_NL2,0.01,spdc_operating_point,True
+D,0.25,t_seed,0.5+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+D,0.25,a_s_return,(1+0j),setup signal-return fields (independent),True
+D,0.25,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+D,0.25,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+D,0.25,gamma_path,0.992747594067195,production vis meta (path coherence),False
+D,0.25,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False
+D,1.0,nbar_NL1,0.01,spdc_operating_point (prescribed DEFAULT_NBAR),True
+D,1.0,nbar_NL2,0.01,spdc_operating_point,True
+D,1.0,t_seed,1.0+0.0j,setup object T + eta_mode + eta_i_path (independent chain),True
+D,1.0,a_s_return,(1+0j),setup signal-return fields (independent),True
+D,1.0,eta_s1_eta_s2,"1.0,1.0",signal_path_transmissions_from_setup,True
+D,1.0,eta_mode,1.0,production vis meta (relay×mode_match); conditional,False
+D,1.0,gamma_path,0.992747594067195,production vis meta (path coherence),False
+D,1.0,spectral_filter_throughput,0.14834045293062437,production vis meta (3 nm generic benchmark filter),False

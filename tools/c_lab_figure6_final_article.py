@@ -39,12 +39,7 @@ from tools.c_lab_figure6_lens_displacement_validation import (
     theory_kappa_cycles_per_mm,
     weighted_centroid,
 )
-from tools.c_lab_manuscript_convention import (  # shared OPD0 / mirror-drift convention
-    DEFAULT_MANUSCRIPT_SETTINGS,
-    DELTA_L_MM,
-    THEORY_OUTPUT_PORT,
-)
-from tools.c_lab_figure6b_corrected_effective_defocus import Z_EFF_MM, Z_STAGE_MM
+from tools.c_lab_figure6b_publication_helpers import Z_EFF_MM, Z_STAGE_MM
 from tools.c_lab_figure6b_final_quantitative import load_panels as load_axial_panels
 from tools.c_lab_isolated_pilot import DeltaKCalibrationState, run_forward_case
 from tools.z2.physics import ref_from_T
@@ -329,7 +324,7 @@ def run(output: Path | None = None) -> Path:
     (out / "FIGURE6_FINAL_CAPTION.md").write_text(
         """# Figure 6 caption
 
-**Figure 6.** Idler imaging-lens displacement in the SU(1,1) twin-beam path (no object). **(a)** Transverse shift Δx: simulated and measured signal intensity at Δx = 0–180 µm; lower panel compares displacement-induced spatial fringe frequency (dominant FFT peak relative to each modality at Δx = 0) from the Digital Twin and experiment. **(b)** Axial defocus: simulated `I_+` at effective parameter Δz_eff = 0, 4.800, 7.160, and 11.624 mm with corresponding experimental frames (mechanical stage positions 0, 2.400, 3.580, 5.812 mm). Panel (b) is a qualitative comparison of ring morphology; ring density and contrast differ between model and detector. Intensities are not radiometrically calibrated between simulation and EMCCD data.
+**Figure 6.** Idler imaging-lens displacement in the SU(1,1) twin-beam path (no object). **(a)** Transverse shift Δx: simulated and measured signal intensity at Δx = 0–180 µm; lower panel compares displacement-induced spatial fringe frequency (dominant FFT peak relative to each modality at Δx = 0) from the Digital Twin and experiment. **(b)** Axial defocus: simulated `I_+` and experimental frames at mechanical lens displacement Δz = 0, 4.800, 7.160, and 11.620 mm (`pass_factor = 2` in the optical model only). Panel (b) is a qualitative comparison of ring morphology; ring density and contrast differ between model and detector. Intensities are not radiometrically calibrated between simulation and EMCCD data.
 """,
         encoding="utf-8",
     )

@@ -68,7 +68,7 @@ SUPPORT_TEXT_FILES: tuple[str, ...] = (
     "verify_sha256_manifest.py",
     "build_parameter_spec.py",
     "parameter_inventory_audit.py",
-    "generate_v3_4_1_evidence.py",
+    "tools/regenerate_digital_twin_evidence.py",
 )
 
 

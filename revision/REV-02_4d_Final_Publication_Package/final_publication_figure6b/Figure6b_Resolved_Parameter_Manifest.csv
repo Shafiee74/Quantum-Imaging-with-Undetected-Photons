@@ -1,0 +1,9 @@
+parameter,values,value
+delta_z_mm,"[0.0, 4.8, 7.16, 11.62]",
+delta_z_um_forward,"[0, 4800, 7160, 11620]",
+delta_L_mm_figure6b_override,,0.0
+phi_ref,,0.0
+detection_port,,I_plus
+pass_factor_lens_phase,,2.0
+bright_ring_MAE_manual_exp_vs_sim_auto,,0.3333333333333333
+simulation_source,,REV09_7C array_sim_H1_dL0_dz*.npy

@@ -1,0 +1,9 @@
+condition,policy,phase_folder,normalized_experimental,normalized_simulation,residual_norm_exp_minus_sim
+no_object,primary,0,0.0,0.0,0.0
+no_object,primary,pi2,0.07716377832297575,0.526675685729768,-0.44951190740679225
+no_object,primary,pi,1.0,1.0,0.0
+no_object,primary,3pi2,0.30568440187406143,0.4253773480523855,-0.11969294617832404
+rabbit,primary,0,0.0,0.0,0.0
+rabbit,primary,pi2,0.23243819432074167,0.526675685729768,-0.29423749140902633
+rabbit,primary,pi,1.0,1.0,0.0
+rabbit,primary,3pi2,0.5947255158231303,0.42537734805238536,0.1693481677707449

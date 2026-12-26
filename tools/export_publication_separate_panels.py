@@ -165,7 +165,7 @@ def regenerate_figure6(output: Path, source_builds: dict[str, Path]) -> tuple[li
 
     setup = resolve_setup_selection("C_lab")
     phase_states = {}
-    for z_stage in (0.0, 2.4, 3.58, 5.812):
+    for z_stage in (0.0, 4.8, 7.16, 11.62):
         state = idler_lens_misalignment_phase_map(
             48, setup, delta_z_um=z_stage * 1000.0
         )

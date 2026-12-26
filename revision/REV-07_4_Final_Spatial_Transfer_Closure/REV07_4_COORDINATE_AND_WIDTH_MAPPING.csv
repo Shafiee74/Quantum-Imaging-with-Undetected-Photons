@@ -1,0 +1,7 @@
+plane,sigma_um,ideal_ESF_10_90_um,ideal_FWHM_um,relation,note,quantity,value,abs_k,sigma_nf_equals_sigma_cond_over_abs_k_residual,pixel_p_xtal_um,relay_Ms,relay_Mu,object_pixel_um,camera_pixel_um,edge_displacement_scale_context
+crystal_conditional_idler,13.694425927949165,35.10022417920429,32.247908680326255,,,,,,,,,,,,
+signal_referenced_conditional_response,13.751072970259397,35.24541638329077,,sigma_cond/|k|,,,,,,,,,,,
+object_visibility_gaussian_std,13.751072970259392,35.24541638329076,,sigma_nf = Delta_V/sqrt(2),,,,,,,,,,,
+camera_visibility_scaled,27.502145940518783,,,|Ms|*sigma_nf,,,,,,,,,,,
+fig4_frozen_production_modulation_ESF,,38.10303211625193,,,"object-plane full modulation, not intrinsic conditional PSF",,,,,,,,,,
+,,,,,,sigma_nf_over_sigma_cond,1.0041365036116348,0.995880536563747,-5.329070518200751e-15,8.0,2.0,1.0,8.0,16.0,Fig4 M_image from 64um object shift; independent M_near=Ms/Mu in reference doc

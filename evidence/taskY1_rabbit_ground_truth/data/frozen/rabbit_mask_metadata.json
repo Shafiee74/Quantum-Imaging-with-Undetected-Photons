@@ -1,0 +1,50 @@
+{
+  "version": "Y1_v1",
+  "created_utc": "2026-10-03T13:38:17.409110+00:00",
+  "source_image": "D:\\Quantum\\Quantum\\QIUP_Synthetic_Dataset\\Ver1.3.4(Digital_Twin_Verification)\\Report\\Rabit mask\\20261003_144422.jpg",
+  "source_image_sha256": "3d9523e547a8d7219698c9a7ae215be583ab2378f31d270852800107d4021618",
+  "selection_reason": "Highest-quality same-plane photograph containing both the physical rabbit cutout and a clear metric ruler; camera approximately perpendicular; high rabbit/background contrast; no QIUP optical response. Enables scale and geometry from ONE independent image (no cross-magnification transfer).",
+  "mm_per_pixel": 0.03972758229284903,
+  "um_per_pixel": 39.72758229284903,
+  "scale_uncertainty_um_per_pixel": 0.7187329052181763,
+  "perspective_correction_applied": false,
+  "threshold": 131,
+  "segmentation_method": "gray->GaussianBlur->Otsu->connectedComponents->morph_close->fill_holes",
+  "morphology": "close 3x3 ellipse once; hole fill; no aggressive smoothing",
+  "transmission_model": "binary_amplitude",
+  "aperture_value": 1,
+  "blocked_value": 0,
+  "mask_shape_px": [
+    297,
+    254
+  ],
+  "physical_width_mm": 8.501702610669692,
+  "physical_height_mm": 10.2099886492622,
+  "max_width_mm": 7.389330306469919,
+  "max_height_mm": 10.051078320090804,
+  "area_mm2": 55.05832552782217,
+  "origin_convention": "image_center_of_cropped_native_mask",
+  "orientation": {
+    "native_mask_head_direction": "+y (image up / toward smaller row index visually up in imshow origin=upper)",
+    "native_mask_feet_direction": "-y",
+    "left_right_convention": "x increases to the right",
+    "mask_front_back": "unknown_not_labeled; photograph of opaque punched piece (same contour as aperture)",
+    "idler_beam_orientation_note": "Physics notes: rabbit placed perpendicular to 1550-nm idler beam",
+    "camera_observed_orientation_note": "Physics notes: rabbit appears downward in camera acquisition before software rotation; displayed upright/head-up after rotation. Y1 does NOT fit rotation to QIUP frames.",
+    "y1_rotation_optimization_against_QIUP": false
+  },
+  "independent_reported_dimensions_mm": {
+    "lower_length_mm": 6.0,
+    "upper_length_mm": 7.0,
+    "ear_to_hand_mm": 5.5,
+    "width_mm": 8.1
+  },
+  "not_mnist_28x28": true,
+  "phase_map_invented": false,
+  "used_QIUP_output_for_shape": false,
+  "used_QIUP_output_for_scale": false,
+  "used_simulator_output_for_shape": false,
+  "used_Figure5_for_tuning": false,
+  "used_Figure6_for_tuning": false,
+  "freeze_status": "FROZEN_INDEPENDENT_OBJECT_GROUND_TRUTH"
+}

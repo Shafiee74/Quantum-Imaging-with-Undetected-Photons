@@ -3,7 +3,7 @@
 These helpers were previously embedded in
 ``generate_final_three_configuration_evidence.py`` (A/B/C Task-12 tool).
 They contain no SPDC/optics equations — only evidence packaging, replay,
-tamper checks, and image preview utilities used by ``generate_v3_4_1_evidence.py``.
+tamper checks, and image preview utilities.
 """
 from __future__ import annotations
 

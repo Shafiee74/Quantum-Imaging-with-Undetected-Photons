@@ -29,7 +29,6 @@ from matplotlib.lines import Line2D
 from setup_params import resolve_setup_selection, spdc_crystal_state
 from simulate import simulate_forward
 from verification.figure3a_gain.mdpi_figure3_panel_style import (
-    FIG3_DPI_EXPORT,
     FIG3_PANEL_SIZE_IN,
     apply_mdpi_figure3_rcparams,
     style_axes_clean,
@@ -44,7 +43,7 @@ from verification.physics.u1_u9_runner import (
     vis_block,
 )
 
-FIG3C_RASTER_DPI = FIG3_DPI_EXPORT
+FIG3C_RASTER_DPI = 800
 FIGURE_STEM = "FIGURE3c_FINAL_CANDIDATE"
 EVIDENCE_ROOT = ROOT / "evidence" / "figure3c_manuscript_candidate"
 CANONICAL_PROFILES = ("A", "B", "C", "D")
@@ -267,7 +266,7 @@ def draw_figure(
     plot_markers(REP_TWO, COLOR_TWO_CRYSTAL_MARKER, "o", phase=0)
     plot_markers(REP_SINGLE, COLOR_SINGLE_MARKER, "D", phase=5)
 
-    ax.set_xlabel(r"Effective idler intensity throughput, $T$")
+    ax.set_xlabel(r"Effective object intensity transmission, $T$")
     ax.set_ylabel(r"Interference visibility, $V$")
     ax.set_xlim(-0.02, 1.02)
     ax.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
@@ -280,7 +279,7 @@ def draw_figure(
             [0],
             color=COLOR_TWO_CRYSTAL_ANALYTIC,
             lw=2.0,
-            label="Scaled analytical guide (A/B)",
+            label="Two-crystal (A, B) — Analytical",
         ),
         Line2D(
             [0],
@@ -300,7 +299,7 @@ def draw_figure(
             color=COLOR_SINGLE_ANALYTIC,
             lw=2.0,
             ls=(0, (4, 2)),
-            label="Scaled analytical guide (C/D)",
+            label="Single-crystal (C, D) — Analytical",
         ),
         Line2D(
             [0],
@@ -443,7 +442,7 @@ def layout_qc_report(y_top: float) -> str:
             "# Figure 3(c) layout QC",
             "",
             "- White background, no grid (mdpi_figure3_panel_style).",
-            f"- Panel size 5.6 × 3.8 in; PNG/TIFF {FIG3C_RASTER_DPI} dpi; PDF vector (pdf.fonttype=42).",
+            "- Panel size 5.6 × 3.8 in; PNG/TIFF 800 dpi; PDF vector (pdf.fonttype=42).",
             f"- y-axis upper limit: {y_top:.4f} (data-driven padding, not forced to 1.0).",
             "- Legend lower-right; four entries (Analytical + Simulation per family).",
             "- No annotation box, no ±0.022 offsets, no jitter.",

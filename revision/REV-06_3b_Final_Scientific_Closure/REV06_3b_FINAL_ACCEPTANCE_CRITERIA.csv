@@ -1,0 +1,5 @@
+id,observable,reference,metric,tolerance,class,note
+VIS-IMPL,Absolute visibility uniform 0D,REV-01 operator finite-gain moments + architecture phase scan,|V_prod - V_ind|,1e-06,INDEPENDENT_NUMERICAL_IMPLEMENTATION,Not experimental validation
+VIS-LOW,Low-gain absolute visibility,closed_form_dp_low_gain / TC low-gain moments,abs error,"0.02@T=1, 0.05@T=0.25 operational approximation only",INDEPENDENT_ANALYTICAL_REFERENCE,
+CONV-L2,Detector projected Delta I,N_ref=576 (fallback 480),E_N rel L2,0.002,NUMERICAL_CONVERGENCE,Same forward model finer grid
+MAG-01,Signed magnification,independent_equations + frozen Fig4(c),rel err vs M_ind,0.01,INDEPENDENT_ANALYTICAL_REFERENCE,Historically informed ~0.6%

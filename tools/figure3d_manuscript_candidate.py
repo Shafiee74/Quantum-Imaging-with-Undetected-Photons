@@ -27,7 +27,6 @@ from matplotlib.lines import Line2D
 
 from simulate import simulate_forward
 from verification.figure3a_gain.mdpi_figure3_panel_style import (
-    FIG3_DPI_EXPORT,
     FIG3_PANEL_SIZE_IN,
     apply_mdpi_figure3_rcparams,
     style_axes_clean,
@@ -43,14 +42,14 @@ from verification.physics.u1_u9_runner import (
 )
 from setup_params import resolve_setup_selection
 
-FIG3D_RASTER_DPI = FIG3_DPI_EXPORT
+FIG3D_RASTER_DPI = 800
 FIGURE_STEM = "FIGURE3d_FINAL_CANDIDATE"
 EVIDENCE_ROOT = ROOT / "evidence" / "figure3d_manuscript_candidate"
 CANONICAL_PROFILES = ("A", "B", "C", "D")
-N_PHASE = 361
-# Dense uniform sweep including φ=2π for a closed, smooth publication curve.
-PHASES = np.linspace(0.0, 2.0 * math.pi, N_PHASE, endpoint=True)
-N_MARKERS = 12
+N_PHASE = 201
+# endpoint=False: last sample must stay in [0, 2π) for SLM phase validation (2π is excluded).
+PHASES = np.linspace(0.0, 2.0 * math.pi, N_PHASE, endpoint=False)
+N_MARKERS = 11
 
 # Match Figure 3(c) family colors; distinguish A/B/C/D when plotted.
 COLORS = {"A": "#1f4e79", "B": "#2a9d8f", "C": "#264653", "D": "#e9c46a"}
@@ -61,13 +60,6 @@ DASH = {"A": "-", "B": (0, (4, 2)), "C": "-", "D": (0, (4, 2))}
 SWEEP_SETUP_OVERRIDES = {"delta_L_mm": 0.0}
 OBJECT_T = 1.0
 LEGEND_FONT_SIZE = 6.5
-VALIDATION_PHASES = (
-    0.0,
-    0.5 * math.pi,
-    math.pi,
-    1.5 * math.pi,
-    2.0 * math.pi,
-)
 
 
 def utc_stamp() -> str:
@@ -117,175 +109,6 @@ def run_canonical_phase_point(
         "nbar": nbar,
         "object_type": getattr(setup, "object_type", None),
     }
-
-
-def i_plus_from_moments(N1: float, N2: float, C12: complex, phi_rad: float) -> float:
-    """Combiner plus-port intensity from fixed Gaussian moments (independent of object φ)."""
-    return float((N1 + N2) / 2.0 + (C12 * complex(math.cos(phi_rad), math.sin(phi_rad))).real)
-
-
-def check_moment_phase_invariance(
-    profile: str,
-    *,
-    grid: int,
-    nbar: float,
-    seed: int,
-) -> dict[str, Any]:
-    """Confirm N1, N2, |C12| do not vary with uniform object phase in this test."""
-    samples: list[dict[str, float]] = []
-    for phi in VALIDATION_PHASES:
-        _, row = run_canonical_phase_point(
-            profile, float(phi), grid=grid, nbar=nbar, seed=seed
-        )
-        samples.append(
-            {
-                "phi_rad": float(phi),
-                "N1": float(row["N1"]),
-                "N2": float(row["N2"]),
-                "C12_abs": float(row["C12_abs"]),
-            }
-        )
-    n1 = [s["N1"] for s in samples]
-    n2 = [s["N2"] for s in samples]
-    c12 = [s["C12_abs"] for s in samples]
-    return {
-        "configuration": profile,
-        "N1_span": float(max(n1) - min(n1)),
-        "N2_span": float(max(n2) - min(n2)),
-        "C12_abs_span": float(max(c12) - min(c12)),
-        "phase_invariant": (
-            max(n1) - min(n1) < 1e-15
-            and max(n2) - min(n2) < 1e-15
-            and max(c12) - min(c12) < 1e-15
-        ),
-    }
-
-
-def build_harmonic_phase_rows(
-    profile: str,
-    *,
-    grid: int,
-    nbar: float,
-    seed: int,
-    n_phase: int = N_PHASE,
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Smooth I_+ curve from φ-invariant moments, scaled to mean(ideal_signal_image) units."""
-    _, anchor = run_canonical_phase_point(profile, 0.0, grid=grid, nbar=nbar, seed=seed)
-    N1 = float(anchor["N1"])
-    N2 = float(anchor["N2"])
-    C12 = complex(float(anchor["C12_abs"]), 0.0)
-    i_moment_0 = i_plus_from_moments(N1, N2, C12, 0.0)
-    i_fwd_0 = float(anchor["I_raw_mean"])
-    scale = i_fwd_0 / i_moment_0 if abs(i_moment_0) > 0.0 else 1.0
-    phases = np.linspace(0.0, 2.0 * math.pi, int(n_phase), endpoint=True)
-    rows: list[dict[str, Any]] = []
-    for phi in phases:
-        i_m = i_plus_from_moments(N1, N2, C12, float(phi))
-        rows.append(
-            {
-                "configuration": profile,
-                "setup_id": anchor["setup_id"],
-                "phi_rad": float(phi),
-                "object_intensity_T": OBJECT_T,
-                "object_phase_rad": float(phi),
-                "output_port": anchor["output_port"],
-                "I_raw_mean": float(scale * i_m),
-                "I_combiner_moment": float(i_m),
-                "spatial_mean_scale": float(scale),
-                "N1": N1,
-                "N2": N2,
-                "C12_abs": float(C12.real),
-                "V_moment": float(anchor["V_moment"]),
-                "V_independent_moments": float(anchor["V_independent_moments"]),
-                "curve_source": "harmonic_from_phase_invariant_moments",
-            }
-        )
-    meta = {
-        "configuration": profile,
-        "spatial_mean_scale": scale,
-        "N1": N1,
-        "N2": N2,
-        "C12_abs": float(C12.real),
-        "I_fwd_at_phi0": i_fwd_0,
-        "I_moment_at_phi0": i_moment_0,
-    }
-    return rows, meta
-
-
-def validate_harmonic_vs_forward(
-    profile: str,
-    *,
-    spatial_mean_scale: float,
-    N1: float,
-    N2: float,
-    C12_abs: float,
-    grid: int,
-    nbar: float,
-    seed: int,
-) -> list[dict[str, Any]]:
-    C12 = complex(float(C12_abs), 0.0)
-    out: list[dict[str, Any]] = []
-    for phi in VALIDATION_PHASES:
-        _, row = run_canonical_phase_point(
-            profile, float(phi), grid=grid, nbar=nbar, seed=seed
-        )
-        i_fwd = float(row["I_raw_mean"])
-        i_harm = spatial_mean_scale * i_plus_from_moments(N1, N2, C12, float(phi))
-        abs_err = abs(i_fwd - i_harm)
-        rel_err = abs_err / max(abs(i_fwd), 1.0e-30)
-        out.append(
-            {
-                "configuration": profile,
-                "phi_rad": float(phi),
-                "I_forward_mean": i_fwd,
-                "I_harmonic_reconstruction": i_harm,
-                "abs_error": abs_err,
-                "rel_error": rel_err,
-            }
-        )
-    return out
-
-
-def build_publication_phase_rows(
-    *,
-    grid: int = DEFAULT_GRID,
-    nbar: float = DEFAULT_NBAR,
-    seed: int = DEFAULT_SEED,
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Publication Figure 3(d): harmonic curves + forward validation at five phases."""
-    rows: list[dict[str, Any]] = []
-    audit: dict[str, Any] = {"moment_invariance": {}, "harmonic_meta": {}, "validation": []}
-    for profile in CANONICAL_PROFILES:
-        audit["moment_invariance"][profile] = check_moment_phase_invariance(
-            profile, grid=grid, nbar=nbar, seed=seed
-        )
-        prows, meta = build_harmonic_phase_rows(
-            profile, grid=grid, nbar=nbar, seed=seed
-        )
-        rows.extend(prows)
-        audit["harmonic_meta"][profile] = meta
-        audit["validation"].extend(
-            validate_harmonic_vs_forward(
-                profile,
-                spatial_mean_scale=float(meta["spatial_mean_scale"]),
-                N1=float(meta["N1"]),
-                N2=float(meta["N2"]),
-                C12_abs=float(meta["C12_abs"]),
-                grid=grid,
-                nbar=nbar,
-                seed=seed,
-            )
-        )
-    vals = audit["validation"]
-    audit["max_abs_error"] = max(v["abs_error"] for v in vals)
-    finite_rel = [
-        v["rel_error"]
-        for v in vals
-        if float(v["I_forward_mean"]) > 1.0e-9
-    ]
-    audit["max_rel_error"] = max(finite_rel) if finite_rel else 0.0
-    audit["validation_pass"] = audit["max_abs_error"] < 1.0e-5
-    return rows, audit
 
 
 def sweep_profiles(*, grid: int, nbar: float, seed: int) -> list[dict[str, Any]]:
@@ -409,62 +232,46 @@ def marker_indices(n: int, count: int, phase: int = 0) -> np.ndarray:
 def draw_figure(rows: list[dict[str, Any]], *, y_top: float) -> plt.Figure:
     apply_mdpi_figure3_rcparams()
     fig, ax = plt.subplots(figsize=FIG3_PANEL_SIZE_IN)
-    handles: list[Line2D] = []
-    for profile in CANONICAL_PROFILES:
+    for i, profile in enumerate(CANONICAL_PROFILES):
         ser = sorted(
             [r for r in rows if r["configuration"] == profile],
             key=lambda r: r["phi_rad"],
         )
         phi = np.array([r["phi_rad"] for r in ser])
         I = np.array([r["I_raw_mean"] for r in ser])
-        markevery = max(1, int(round(len(phi) / float(N_MARKERS))))
-        mfc = "white" if profile in ("A", "C") else COLORS[profile]
-        (line,) = ax.plot(
-            phi,
-            I,
-            color=COLORS[profile],
-            ls=DASH[profile],
-            lw=1.8,
+        ax.plot(phi, I, color=COLORS[profile], ls=DASH[profile], lw=1.8, zorder=2)
+        idx = marker_indices(len(phi), N_MARKERS, phase=i * 3)
+        sub_phi, sub_I = phi[idx], I[idx]
+        ax.plot(
+            sub_phi,
+            sub_I,
+            linestyle="none",
             marker=MARKERS[profile],
-            markevery=markevery,
+            color=COLORS[profile],
             ms=5.5,
-            mfc=mfc,
+            mfc="white" if profile in ("A", "C") else COLORS[profile],
             mec=COLORS[profile],
             mew=0.9,
-            solid_capstyle="round",
-            zorder=3,
+            zorder=4,
         )
-        handles.append(
-            Line2D(
-                [0],
-                [0],
-                color=COLORS[profile],
-                lw=1.8,
-                ls=DASH[profile],
-                marker=MARKERS[profile],
-                markersize=5.5,
-                markerfacecolor=mfc,
-                markeredgecolor=COLORS[profile],
-                markeredgewidth=0.9,
-                label=f"Configuration {profile}",
-            )
-        )
-        line.set_label("_nolegend_")
-    ax.set_xlabel(r"Relative phase, $\phi$ (rad)")
-    ax.set_ylabel(r"Mean ideal signal intensity, $I_+$ (simulation units)")
+    ax.set_xlabel(r"Relative phase, $\varphi$ (rad)")
+    ax.set_ylabel(r"Mean signal intensity, $\langle I\rangle$ (simulation units)")
     ax.set_xlim(0.0, 2.0 * math.pi)
     ax.set_xticks([0, math.pi / 2, math.pi, 3 * math.pi / 2, 2 * math.pi])
     ax.set_xticklabels([r"$0$", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$"])
     ax.set_ylim(0.0, y_top)
     style_axes_clean(ax)
+    handles = [
+        Line2D([0], [0], color=COLORS[p], lw=1.8, ls=DASH[p], label=f"Configuration {p}")
+        for p in CANONICAL_PROFILES
+    ]
     ax.legend(
         handles=handles,
         loc="lower right",
         bbox_to_anchor=(0.98, 0.02),
         fontsize=LEGEND_FONT_SIZE,
         frameon=False,
-        handlelength=2.2,
-        handletextpad=0.5,
+        handlelength=1.6,
     )
     fig.subplots_adjust(left=0.14, right=0.98, top=0.98, bottom=0.16)
     return fig
@@ -615,12 +422,6 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     rows = sweep_profiles(grid=DEFAULT_GRID, nbar=DEFAULT_NBAR, seed=DEFAULT_SEED)
-    for r in rows:
-        if str(r.get("output_port")) != "plus":
-            raise RuntimeError(
-                f"Figure 3(d) requires plus-port I_+; got {r.get('output_port')!r} "
-                f"for configuration {r.get('configuration')}"
-            )
     metrics = intensity_metrics(rows)
     mom_ver = moment_verification(rows)
     cross = visibility_crosscheck(metrics)
@@ -668,7 +469,7 @@ def main() -> None:
                 "# Layout QC",
                 "",
                 "- Raw-scale y-axis; legend lower-right; four configuration entries.",
-                f"- No grid; 5.6×3.8 in; {FIG3D_RASTER_DPI} dpi PNG/TIFF; vector PDF.",
+                "- No grid; 5.6×3.8 in; 800 dpi PNG/TIFF; vector PDF.",
             ]
         )
         + "\n",

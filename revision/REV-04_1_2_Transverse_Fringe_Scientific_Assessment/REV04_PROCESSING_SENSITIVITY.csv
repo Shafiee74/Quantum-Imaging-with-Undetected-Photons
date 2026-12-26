@@ -1,0 +1,6 @@
+dx_um,perturbation,f_cycles_per_mm,n_peaks,pct_relative_to_nominal,source
+30.0,nominal,0.5889431840755016,3,0.0,recomputed_S5.6
+30.0,manuscript_reported_nominal,0.549472,3,0.0,Supplementary_table_REUSE_VERIFIED
+30.0,manuscript_reported_extra_peak_case,0.635981,4,15.74,Supplementary_sensitivity_REUSE_VERIFIED
+30.0,smooth_x0.75,0.5889431840755016,3,0.0,diagnostic_reanalysis
+30.0,smooth_x1.25,0.5889431840755016,3,0.0,diagnostic_reanalysis

@@ -30,14 +30,13 @@ from tools.c_lab_figure6_lens_displacement_validation import (
     group_tiffs,
     mean_stack,
 )
-from tools.c_lab_figure6b_corrected_effective_defocus import (
+from tools.c_lab_figure6b_publication_helpers import (
     Z_EFF_MM,
     Z_STAGE_MM,
     array_sha256,
     max_radius_mm,
     normalized_profile,
     theory_effective_double_pass_display,
-    theory_high_ring_release_display,
 )
 from tools.c_lab_figure6b_ring_extraction import (
     PIXEL_MM,
@@ -56,7 +55,7 @@ def utc_stamp() -> str:
 
 
 def load_panels(
-    *, high_ring_release: bool = False
+    *, high_ring_release: bool = False,  # noqa: ARG001 — legacy flag ignored (mechanical δ only)
 ) -> tuple[dict[float, np.ndarray], dict[float, np.ndarray], dict[str, int], float, float]:
     setup = resolve_setup_selection("C_lab")
     dk = DeltaKCalibrationState(mode="theory")
@@ -64,14 +63,9 @@ def load_panels(
     I_ref = run_forward_case(setup.overridden(enable_lens_rings=True), ref, dk, grid_n=N)["I_plus"]
     _, bounds = resolve_fixed_crop_window(np.asarray(I_ref, dtype=np.float64), export_zoom_config_from_setup(setup))
 
-    renderer = (
-        theory_high_ring_release_display
-        if high_ring_release
-        else theory_effective_double_pass_display
-    )
     theory: dict[float, np.ndarray] = {}
     for z_stage in Z_STAGE_MM:
-        theory[z_stage] = renderer(
+        theory[z_stage] = theory_effective_double_pass_display(
             setup, dk, bounds, dz_um=z_stage * 1000.0
         )
 

@@ -31,15 +31,14 @@ from tools.visibility import load_raw_tiff_phase_series, phase_from_mirror_um, u
 
 EVIDENCE_ROOT = ROOT / "evidence" / "c_lab_figure5_final_theory_experiment_intensity"
 THEORY_EVIDENCE = ROOT / "evidence" / "c_lab_figure5_theory_phase_scan" / "20261017T061813Z"
-from tools.c_lab_manuscript_convention import (  # noqa: E402 — active manuscript defaults
-    DEFAULT_MANUSCRIPT_SETTINGS,
-    MANUSCRIPT_EXP_ROOT as EXP_ROOT,
-    compute_experimental_statistics,
-    experimental_roi_mask,
-    theory_csv_dict,
+EXP_ROOT = ROOT / "exp data" / "mirror drift"
+EXP_ROI = (
+    ROOT
+    / "evidence"
+    / "c_lab_a6_12e_figure5_visibility_recovery"
+    / "20261015T082901Z"
+    / "FIGURE5_ROI_90PCT.npy"
 )
-
-EXP_ROI = experimental_roi_mask()  # fixed r=130 px; legacy name retained for callers
 POSITIONS_JSON = ROOT / "tools" / "visibility" / "data" / "mirror_drift_5phase_um.json"
 LAMBDA_I_UM = 1.550
 DZ_EXP = np.array([0.0, 25.0, 50.0, 75.0, 100.0], dtype=np.float64)
@@ -129,31 +128,63 @@ def load_theory_csv(path: Path) -> dict[str, np.ndarray]:
     }
 
 
-def experimental_stats(
-    pos: dict[str, float] | None = None,
-    exp_roi: np.ndarray | None = None,
-) -> tuple[dict[str, Any], list[dict]]:
-    """Mirror-drift statistics via active manuscript convention (fresh TIFF read)."""
-    _ = pos, exp_roi
-    out, pos_map, audit = compute_experimental_statistics(DEFAULT_MANUSCRIPT_SETTINGS)
+def experimental_stats(pos: dict[str, float], exp_roi: np.ndarray) -> tuple[dict[str, Any], list[dict]]:
+    npx = int(exp_roi.sum())
     per_frame: list[dict] = []
-    for row in audit:
-        per_frame.append(
-            {
-                "condition": row["condition"],
-                "acquisition_id": f"{row['phase_folder']}/{Path(row['source_path']).stem}",
-                "phase_folder": row["phase_folder"],
-                "mirror_um": row["delta_z_um"],
-                "wrapped_phase_rad": row["phi_z_rad"],
-                "wrapped_phase_deg": float(np.degrees(row["phi_z_rad"])),
-                "tiff_path": row["source_path"],
-                "tiff_sha256": row["sha256"],
-                "tiff_page_index": 0,
-                "tiff_page_count": 1,
-                "roi_mean_adu_per_pixel": row["roi_mean_adu_per_pixel"],
-            }
+    out: dict[str, Any] = {}
+    folder_order = list(pos.keys())
+    for key, dirname in (("no_object", "witout object"), ("rabbit", "with object")):
+        cond_dir = EXP_ROOT / dirname
+        stack, sums, sems_sum, phase_rows, repeats = load_raw_tiff_phase_series(cond_dir, pos, exp_roi)
+        means = sums / npx
+        sems = np.array(
+            [
+                float(np.std(np.asarray(r, dtype=np.float64) / npx, ddof=1) / np.sqrt(len(r)))
+                if len(r) > 1
+                else 0.0
+                for r in repeats
+            ]
         )
-    out["_manuscript_position_map"] = pos_map
+        sds = np.array(
+            [
+                float(np.std(np.asarray(r, dtype=np.float64) / npx, ddof=1))
+                if len(r) > 1
+                else 0.0
+                for r in repeats
+            ]
+        )
+        out[key] = {
+            "roi_mean_adu": means,
+            "roi_mean_sem_adu": sems,
+            "roi_mean_sd_adu": sds,
+            "phase_mean_images": stack,
+            "phase_rows": phase_rows,
+            "folder_order": folder_order,
+        }
+        for i, folder in enumerate(folder_order):
+            dz = float(pos[folder])
+            phi = wrapped_phase_rad(dz)
+            pdir = cond_dir / folder
+            files = unique_tiff_files(pdir)
+            for f in files:
+                with tifffile.TiffFile(f) as tf:
+                    page_count = len(tf.pages)
+                    frame = tf.pages[0].asarray().astype(np.float64)
+                per_frame.append(
+                    {
+                        "condition": key,
+                        "acquisition_id": f"{dirname}/{folder}/{f.stem}",
+                        "phase_folder": folder,
+                        "mirror_um": dz,
+                        "wrapped_phase_rad": phi,
+                        "wrapped_phase_deg": float(np.degrees(phi)),
+                        "tiff_path": str(f.relative_to(ROOT)),
+                        "tiff_sha256": sha256_file(f),
+                        "tiff_page_index": 0,
+                        "tiff_page_count": page_count,
+                        "roi_mean_adu_per_pixel": float(frame[exp_roi].mean()),
+                    }
+                )
     return out, per_frame
 
 

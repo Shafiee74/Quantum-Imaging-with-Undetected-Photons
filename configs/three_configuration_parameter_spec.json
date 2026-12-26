@@ -1,9 +1,9 @@
 {
-  "schema_version": "four_configuration_parameters_v3_4_1",
-  "package_version": "3.4.1",
+  "schema_version": "four_configuration_parameters_v3_4_2",
+  "package_version": "3.4.2",
   "release_classification": "Prototype / Pre-validation QIUP Simulator",
   "calibration_status": "NOT YET EXPERIMENTALLY CALIBRATED",
-  "calibration_statement": "Version 3.4.1 is a prototype/pre-validation physics-based QIUP simulator. The implemented physical model and software verification tests do not constitute experimental calibration or validation. Calibration against the actual laboratory pump, nonlinear crystals, optical relays, SLM, and detector is required before the system can be classified as a validated digital twin.",
+  "calibration_statement": "Version 3.4.2 is a prototype/pre-validation physics-based QIUP simulator. The implemented physical model and software verification tests do not constitute experimental calibration or validation. Calibration against the actual laboratory pump, nonlinear crystals, optical relays, SLM, and detector is required before the system can be classified as a validated digital twin.",
   "profiles": {
     "A": [
       "two_crystal",
@@ -32,7 +32,7 @@
   },
   "wavelength_energy_relative_tolerance": 0.0001,
   "consumption_audit": {
-    "file": "configs/parameter_consumption_audit_3.4.1.json",
+    "file": "configs/parameter_consumption_audit_3.4.2.json",
     "schema": "qiup_parameter_consumption_audit_v1",
     "source_sha256": {
       "setup_params.py": "278a28661003d6c616d05829e7e3205b9b199b6efd2a743e88a1decbb7e5a90a",
@@ -13594,7 +13594,7 @@
     {
       "parameter": "SetupParams.pump_profile_type",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -13606,7 +13606,7 @@
     {
       "parameter": "SetupParams.pump_center_x_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "B,D",
+      "traced_v3_4_2": "B,D",
       "added": [
         "D"
       ],
@@ -13619,7 +13619,7 @@
     {
       "parameter": "SetupParams.pump_center_y_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "B,D",
+      "traced_v3_4_2": "B,D",
       "added": [
         "D"
       ],
@@ -13632,7 +13632,7 @@
     {
       "parameter": "SetupParams.generation_dx_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13642,7 +13642,7 @@
     {
       "parameter": "SetupParams.relay_dx_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13652,7 +13652,7 @@
     {
       "parameter": "detector image dimensions",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13662,7 +13662,7 @@
     {
       "parameter": "SetupParams.crystal_material",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -13675,7 +13675,7 @@
     {
       "parameter": "SetupParams.qpm_type",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -13688,7 +13688,7 @@
     {
       "parameter": "SetupParams.qpm_duty_cycle",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -13701,7 +13701,7 @@
     {
       "parameter": "SetupParams.pol_pump",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -13714,7 +13714,7 @@
     {
       "parameter": "SetupParams.pol_signal",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -13727,7 +13727,7 @@
     {
       "parameter": "SetupParams.pol_idler",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -13740,7 +13740,7 @@
     {
       "parameter": "SetupParams.d_eff_pm_per_V",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13750,7 +13750,7 @@
     {
       "parameter": "SetupParams.crystal_material_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A"
@@ -13760,7 +13760,7 @@
     {
       "parameter": "SetupParams.qpm_type_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A"
@@ -13770,7 +13770,7 @@
     {
       "parameter": "SetupParams.qpm_order_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -13780,7 +13780,7 @@
     {
       "parameter": "SetupParams.qpm_duty_cycle_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A"
@@ -13790,7 +13790,7 @@
     {
       "parameter": "SetupParams.d33_NL2_pm_per_V",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -13800,7 +13800,7 @@
     {
       "parameter": "SetupParams.d_eff_NL2_pm_per_V",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -13810,7 +13810,7 @@
     {
       "parameter": "SetupParams.pol_pump_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A"
@@ -13820,7 +13820,7 @@
     {
       "parameter": "SetupParams.pol_signal_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A"
@@ -13830,7 +13830,7 @@
     {
       "parameter": "SetupParams.pol_idler_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A"
@@ -13840,7 +13840,7 @@
     {
       "parameter": "SetupParams.crystal_orientation_NL1_deg",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13850,7 +13850,7 @@
     {
       "parameter": "SetupParams.crystal_orientation_NL2_deg",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -13860,7 +13860,7 @@
     {
       "parameter": "pump/signal/idler refractive indices",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13870,7 +13870,7 @@
     {
       "parameter": "SetupParams.pump_waist_NL1_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13880,7 +13880,7 @@
     {
       "parameter": "SetupParams.pump_waist_NL2_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13890,7 +13890,7 @@
     {
       "parameter": "SetupParams.pump_focus_z_NL1_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13900,7 +13900,7 @@
     {
       "parameter": "SetupParams.pump_focus_z_NL2_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13910,7 +13910,7 @@
     {
       "parameter": "QPM phase mismatch",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13920,7 +13920,7 @@
     {
       "parameter": "physical generation geometry overlap",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13930,7 +13930,7 @@
     {
       "parameter": "SetupParams.n_spdc_interactions",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -13942,7 +13942,7 @@
     {
       "parameter": "interaction index",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13952,7 +13952,7 @@
     {
       "parameter": "physical crystal identity",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13962,7 +13962,7 @@
     {
       "parameter": "propagation direction",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13972,7 +13972,7 @@
     {
       "parameter": "local pump power",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13982,7 +13982,7 @@
     {
       "parameter": "SetupParams.relative_interferometric_phase",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -13992,7 +13992,7 @@
     {
       "parameter": "SetupParams.idler_mode_matching",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14002,7 +14002,7 @@
     {
       "parameter": "LatentState.spdc_gain_r",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14012,7 +14012,7 @@
     {
       "parameter": "LatentState.mean_photons_per_mode",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14022,7 +14022,7 @@
     {
       "parameter": "LatentState.spdc_gain_r_NL1",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14032,7 +14032,7 @@
     {
       "parameter": "LatentState.spdc_gain_r_NL2",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14042,7 +14042,7 @@
     {
       "parameter": "LatentState.mean_photons_per_mode_NL1",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14052,7 +14052,7 @@
     {
       "parameter": "LatentState.mean_photons_per_mode_NL2",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14062,7 +14062,7 @@
     {
       "parameter": "SetupParams.imaging_mode",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -14075,7 +14075,7 @@
     {
       "parameter": "SetupParams.architecture_propagation_model",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14087,7 +14087,7 @@
     {
       "parameter": "SetupParams.spatial_transfer_kernel",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14099,7 +14099,7 @@
     {
       "parameter": "SetupParams.object_map_pixel_um",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14109,7 +14109,7 @@
     {
       "parameter": "SetupParams.near_field_idler_magnification",
       "documented_v3_4": "B",
-      "traced_v3_4_1": "B,D",
+      "traced_v3_4_2": "B,D",
       "added": [
         "D"
       ],
@@ -14119,7 +14119,7 @@
     {
       "parameter": "SetupParams.near_field_signal_magnification",
       "documented_v3_4": "B",
-      "traced_v3_4_1": "B,D",
+      "traced_v3_4_2": "B,D",
       "added": [
         "D"
       ],
@@ -14129,7 +14129,7 @@
     {
       "parameter": "SetupParams.object_type",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14142,7 +14142,7 @@
     {
       "parameter": "SetupParams.object_mode",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14155,7 +14155,7 @@
     {
       "parameter": "SetupParams.object_plane",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14167,7 +14167,7 @@
     {
       "parameter": "SetupParams.object_transmission_map",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14179,7 +14179,7 @@
     {
       "parameter": "SetupParams.object_phase_map",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14191,7 +14191,7 @@
     {
       "parameter": "SetupParams.object_forward_transform",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14201,7 +14201,7 @@
     {
       "parameter": "SetupParams.object_interaction_count",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14213,7 +14213,7 @@
     {
       "parameter": "SetupParams.camera_center_x_px",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -14225,7 +14225,7 @@
     {
       "parameter": "SetupParams.camera_center_y_px",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -14237,7 +14237,7 @@
     {
       "parameter": "SetupParams.apparatus_crystal_NL1",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14249,7 +14249,7 @@
     {
       "parameter": "SetupParams.apparatus_crystal_NL2",
       "documented_v3_4": "A only",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A"
@@ -14259,7 +14259,7 @@
     {
       "parameter": "SetupParams.calibration_records",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14271,7 +14271,7 @@
     {
       "parameter": "SetupParams.far_field_focal_mm",
       "documented_v3_4": "A,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "B",
         "D"
@@ -14282,7 +14282,7 @@
     {
       "parameter": "internal QIUP magnification",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14292,7 +14292,7 @@
     {
       "parameter": "signed object-to-camera magnification",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14302,7 +14302,7 @@
     {
       "parameter": "near-field correlation width",
       "documented_v3_4": "B",
-      "traced_v3_4_1": "B,D",
+      "traced_v3_4_2": "B,D",
       "added": [
         "D"
       ],
@@ -14312,7 +14312,7 @@
     {
       "parameter": "signal and idler spatial coordinates",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14322,7 +14322,7 @@
     {
       "parameter": "ordinary optical PSF",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14332,7 +14332,7 @@
     {
       "parameter": "SPDC correlation-limited PSF",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14342,7 +14342,7 @@
     {
       "parameter": "SetupParams.spdc_gain_mode",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -14355,7 +14355,7 @@
     {
       "parameter": "SetupParams.two_crystal_pump_topology",
       "documented_v3_4": "A",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -14365,7 +14365,7 @@
     {
       "parameter": "SetupParams.pump_bs_reflectance",
       "documented_v3_4": "A",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -14375,7 +14375,7 @@
     {
       "parameter": "SetupParams.pump_to_NL2_transmission",
       "documented_v3_4": "A",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -14385,7 +14385,7 @@
     {
       "parameter": "SetupParams.pump_between_crystals_transmission",
       "documented_v3_4": "A",
-      "traced_v3_4_1": "A,D",
+      "traced_v3_4_2": "A,D",
       "added": [
         "D"
       ],
@@ -14395,7 +14395,7 @@
     {
       "parameter": "SetupParams.spdc_gain_per_sqrt_mW",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14405,7 +14405,7 @@
     {
       "parameter": "SetupParams.spdc_gain_per_sqrt_mW_NL2",
       "documented_v3_4": "A",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "B",
         "C",
@@ -14417,7 +14417,7 @@
     {
       "parameter": "SetupParams.spdc_gain_calibration_id",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -14429,7 +14429,7 @@
     {
       "parameter": "SetupParams.spdc_gain_calibration_id_NL2",
       "documented_v3_4": "A",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A"
@@ -14439,7 +14439,7 @@
     {
       "parameter": "SetupParams.pump_power_NL2_override_mW",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "A,B,C,D",
+      "traced_v3_4_2": "A,B,C,D",
       "added": [
         "D"
       ],
@@ -14449,7 +14449,7 @@
     {
       "parameter": "SetupParams.pump_power_NL2_override_calibration_id",
       "documented_v3_4": "A,B,C",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -14461,7 +14461,7 @@
     {
       "parameter": "SetupParams.emccd_model",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "profile-defining (fixed per configuration)",
+      "traced_v3_4_2": "profile-defining (fixed per configuration)",
       "added": [],
       "removed": [
         "A",
@@ -14474,7 +14474,7 @@
     {
       "parameter": "SetupParams.adc_bit_depth",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",
@@ -14487,7 +14487,7 @@
     {
       "parameter": "SetupParams.T_sensor_C",
       "documented_v3_4": "A,B,C,D",
-      "traced_v3_4_1": "none",
+      "traced_v3_4_2": "none",
       "added": [],
       "removed": [
         "A",

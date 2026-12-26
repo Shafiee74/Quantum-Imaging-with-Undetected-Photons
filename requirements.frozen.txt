@@ -14,5 +14,6 @@ matplotlib==3.10.3
 PyYAML==6.0.1
 Pillow==12.3.0
 openpyxl==3.1.4
+tifffile==2024.8.30
 # Optional offline object path (tests must pass without network even if absent):
 # torchvision==0.15.2

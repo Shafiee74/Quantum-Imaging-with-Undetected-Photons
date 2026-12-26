@@ -26,12 +26,12 @@ from tools.c_lab_figure5_final_theory_experiment_intensity import (
     build_full_figure,
     dz_eq_um_from_phase,
     experimental_stats,
+    load_theory_csv,
     load_positions,
     sha256_file,
     shared_display_vmax,
     wrapped_phase_rad,
 )
-from tools.c_lab_manuscript_convention import theory_csv_dict
 
 HIGH_SIGNAL_FOLDER = "pi"
 LOW_SIGNAL_FOLDER = "pi2"
@@ -46,13 +46,16 @@ def utc_stamp() -> str:
 
 
 def load_assembly(theory_dir: Path) -> dict[str, Any]:
-    theory_csv = theory_csv_dict()
+    theory_csv = load_theory_csv(theory_dir / "FIGURE5_THEORY_PHASE_SCAN.csv")
     fit_payload = json.loads((theory_dir / "FIGURE5_THEORY_FIT_REPORT.json").read_text(encoding="utf-8"))
     summary = json.loads((theory_dir / "FIGURE5_THEORY_SUMMARY.json").read_text(encoding="utf-8"))
-    exp, per_frame = experimental_stats()
-    pos = dict(exp.pop("_manuscript_position_map"))
-    pos = {k: v for k, v in pos.items() if k not in PLOT_OPTS.exclude_folders}
-    exp_roi = EXP_ROI
+    pos = {
+        key: value
+        for key, value in load_positions().items()
+        if key not in PLOT_OPTS.exclude_folders
+    }
+    exp_roi = np.load(EXP_ROI).astype(bool)
+    exp, per_frame = experimental_stats(pos, exp_roi)
     folders = list(pos.keys())
     idx_hi = folders.index(HIGH_SIGNAL_FOLDER)
     idx_lo = folders.index(LOW_SIGNAL_FOLDER)

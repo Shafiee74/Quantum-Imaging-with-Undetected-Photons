@@ -1,0 +1,13 @@
+test_id,value,expected,pass,expected_analytical,note
+config_C_nov9_transverse_law_selected,True,True,True,,
+config_C_phase_law_label,single_crystal_far_field_lambda_s_transverse,single_crystal_far_field_lambda_s_transverse,True,,
+config_C_gradient_40um_measured,0.6584362139917692,,True,0.6584362139917695,
+config_C_lab_nov9_transverse_law_selected,True,True,True,,
+config_C_lab_phase_law_label,single_crystal_far_field_lambda_s_transverse,single_crystal_far_field_lambda_s_transverse,True,,
+config_C_lab_gradient_40um_measured,0.6584362139917664,,True,0.6584362139917695,
+C_lab_predicate_unchanged_by_fix,config_c_lab_v1_still_in_nov9_profile_set,True,True,,pre-fix C_lab already selected nov9 law via setup_id
+config_A_phase_unchanged_30um,0.0,0,True,,
+config_B_unchanged_near_field_law_30um,near_field_object_relay_lambda_i,near_field_object_relay_lambda_i,True,,
+config_D_unchanged_near_field_law_30um,near_field_object_relay_lambda_i,near_field_object_relay_lambda_i,True,,
+zero_dx_transverse_gradient_C_lab,0.0,0,True,,
+bundle_modular_parity_check,0,0,True,,

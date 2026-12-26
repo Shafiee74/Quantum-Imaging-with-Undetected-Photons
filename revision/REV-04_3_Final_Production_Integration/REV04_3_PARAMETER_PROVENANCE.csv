@@ -1,0 +1,20 @@
+parameter,value,unit,source_artifact,verification_status,role
+architecture,C_lab,,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+lambda_s_nm,810,nm,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+lambda_i_nm,1550,nm,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+f_c_mm,150,mm,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+pixel_pitch_um,13,um,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+transverse_dx_um,"0,20,30,40,60,180",um,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+delta_z_um,0,um,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+delta_L_mm,0,mm,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+sim_prominence,0.2,relative,Figure6a_Reproducibility_Report.md,VERIFIED,historical_sim_detection
+illum_mask_le_30um,0.08,fraction,Figure6a_Reproducibility_Report.md,VERIFIED,historical_sim_detection
+illum_mask_gt_30um,0.12,fraction,Figure6a_Reproducibility_Report.md,VERIFIED,historical_sim_detection
+intensity_branch,I_minus,,Figure6a_Reproducibility_Report.md,VERIFIED,historical_figure
+reference_phase_rad,3.141592653589793,rad,Figure6a_Reproducibility_Report.md,DOCUMENTED,historical_figure
+grid_n,1024,pixels,c_lab_figure6_lens_displacement_validation.N,VERIFIED,production_figure6_driver
+exp_x0_mm,4.34,mm,c_lab_figure6_lens_displacement_validation,VERIFIED,experimental_grouping
+random_seed,UNAVAILABLE,,Nov-9 evidence bundle,UNAVAILABLE,not_in_recovered_artifacts
+reproduce_figure6a.py_original,N/A,,tools/,RECONSTRUCTED,Nov-9 scripts not in evidence ZIP
+delta_L_mm_historical_vs_reproduction,0.01,mm,resolved C_lab profile,DOCUMENTED_MISMATCH,Nov-9 report states 0; LEGACY reproduction uses resolved OPD
+delta_L_mm_historical_vs_reproduction,0.01,mm,resolved C_lab profile,DOCUMENTED_MISMATCH,Nov-9 report states 0; LEGACY reproduction uses resolved OPD

@@ -1,0 +1,16 @@
+{
+  "mae_p_rt_2_cycles_per_mm_five_displacements": 0.9533368697961215,
+  "rmse_p_rt_2_cycles_per_mm_five_displacements": 1.2908263451851425,
+  "p_rt_1_displacements_without_two_accepted_crests_um": [
+    20.0,
+    30.0
+  ],
+  "mae_p_rt_2_cycles_per_mm_on_40_60_180": 1.3607908013899317,
+  "rmse_p_rt_2_cycles_per_mm_on_40_60_180": 1.6416945260251667,
+  "mae_p_rt_1_cycles_per_mm_on_40_60_180": 0.09675833101768676,
+  "rmse_p_rt_1_cycles_per_mm_on_40_60_180": 0.11959180832591702,
+  "dx0_mean_I_minus": 0.18390471477711387,
+  "dx0_case_images_identical": true,
+  "production_pass_factor_after_diagnostic": 2.0,
+  "case_A_matches_previous_corrected_simulation": true
+}

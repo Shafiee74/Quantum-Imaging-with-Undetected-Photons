@@ -1,0 +1,7 @@
+lens_displacement_um,stage_mm,n_unique_tiffs,simulation_frequency_cycles_per_mm,previous_experimental_frequency_cycles_per_mm,corrected_experimental_frequency_cycles_per_mm,corrected_periodic_frequency_cycles_per_mm,previous_n_centers,corrected_n_centers,mean_adjacent_spacing_mm,quality_flag
+0.0,4.340,4,0.0,0.0,0.0,nan,1,1,nan,aligned_reference_convention; periodic frequency not measurable (fewer than two centers)
+20.0,4.360,3,0.6970081409582797,0.42993801726917696,0.429938017269177,0.429938017269177,2,2,2.3259166666666666,single adjacent spacing; variability not estimable; broad normal is 25° from the fine diagonal
+30.0,4.370,3,0.9700007072921825,0.5494723539090378,0.5494723539090378,0.5494723539090378,3,3,1.819927777777778,spacings mutually consistent; broad normal is 25° from the fine diagonal
+40.0,4.380,3,0.6434721758609454,0.7165633621152948,0.7854636853956116,0.7854636853956116,3,4,1.2731333333333337,count changed from 3 to 4 after evaluating min-distance on the uniform profile grid; spacings mutually consistent; broad normal is 25° from the fine diagonal
+60.0,4.400,3,0.9534194986205213,0.9686350586696871,0.9686350586696871,0.9686350586696871,5,5,1.0323805555555559,spacings mutually consistent; broad normal is 25° from the fine diagonal
+180.0,4.520,2,2.7540148372549353,3.043021562625383,3.043021562625383,3.043021562625383,16,16,0.3286207407407408,spacings mutually consistent; one or more FWHM values exceed the period because a narrow notch distorts the width; broad normal is 25° from the fine diagonal

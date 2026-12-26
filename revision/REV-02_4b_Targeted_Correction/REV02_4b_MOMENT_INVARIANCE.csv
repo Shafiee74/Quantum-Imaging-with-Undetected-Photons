@@ -1,0 +1,5 @@
+delta_mm,N1_array_identical_to_delta0,N2_array_identical_to_delta0,abs_C12_array_identical_to_delta0,arg_C12_array_identical_to_delta0,I_plus_array_identical_to_delta0,I_minus_array_identical_to_delta0,max_abs_diff_N1,max_abs_diff_N2,max_abs_diff_abs_C12,max_abs_diff_I_plus,note,mean_N1,mean_abs_C12
+0.0,True,True,True,True,True,True,0.0,0.0,0.0,0.0,reference at delta=0,,
+4.8,True,True,True,False,False,False,0.0,0.0,1.734723475976807e-18,0.6139834076166153,,0.00025534231327172164,0.000238994211675277
+7.16,True,True,True,False,False,False,0.0,0.0,2.6020852139652106e-18,0.485164612531662,,0.00025534231327172164,0.000238994211675277
+11.62,True,True,True,False,False,False,0.0,0.0,1.734723475976807e-18,0.31042927503585815,,0.00025534231327172164,0.000238994211675277

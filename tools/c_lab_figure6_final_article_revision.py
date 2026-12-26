@@ -42,8 +42,7 @@ import tifffile
 import pymupdf
 from PIL import Image
 from tools.c_lab_figure6_spatial_frequency_robust import extract_series
-from tools.c_lab_figure6b_corrected_effective_defocus import Z_EFF_MM, Z_STAGE_MM
-from tools.c_lab_manuscript_convention import DELTA_L_MM, DEFAULT_MANUSCRIPT_SETTINGS  # OPD0 mirror-drift convention
+from tools.c_lab_figure6b_publication_helpers import Z_EFF_MM, Z_STAGE_MM
 from tools.c_lab_figure6b_final_quantitative import (
     load_panels as load_axial_panels,
     max_radius_mm,

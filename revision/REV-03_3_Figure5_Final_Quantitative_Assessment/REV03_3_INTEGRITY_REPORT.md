@@ -1,0 +1,6 @@
+# REV-03.3 integrity report
+
+- `optics.py`: 3f61d00f23d9cbb309482a9be69f31b8310fa14093ac102c4b7adfd45dab0457 (after: 3f61d00f23d9cbb309482a9be69f31b8310fa14093ac102c4b7adfd45dab0457)
+- `setup_params.py`: a5c28ebbd9320997d42d906b5dbec7a4648c4caf163ed3d030fbd8c20b194805 (after: a5c28ebbd9320997d42d906b5dbec7a4648c4caf163ed3d030fbd8c20b194805)
+- `configs\setup_config_c_lab_v1.yaml`: b8bc3cd183499236ea956efb50a64cdfe671e87de0e1d97340c7ef0f1fbff7ce (after: b8bc3cd183499236ea956efb50a64cdfe671e87de0e1d97340c7ef0f1fbff7ce)
+- `revision\REV-01_3b_Figure3_Publication_Correction\_manuscript_extract\Technologies_QIUP_LaTeX_Source_2026-11-19\picture\Fig 5a.pdf`: 9ebbd53ab436daab71f38a3b1080509d75f4186445e94f1b7d3e38821f46b049 (after: 9ebbd53ab436daab71f38a3b1080509d75f4186445e94f1b7d3e38821f46b049)
