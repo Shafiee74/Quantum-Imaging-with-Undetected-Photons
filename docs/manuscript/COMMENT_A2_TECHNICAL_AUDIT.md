@@ -77,7 +77,7 @@ The release files, simulator metadata, and generated single-file build identify 
 | `qiup-ui/scripts/smoke_test.py` | Manuscript B uses NL1/NL2 temps (not legacy single-crystal 84.3 °C) |
 | `verification/config_d_checks.py` | Target registry `two_crystal_near_field` (manuscript B); document historical module name |
 | `verification/__init__.py`, `verification/replay_helpers.py`, `repo_paths.py` | Version label comments → 3.4.2 |
-| `COMMENT_A2_TECHNICAL_AUDIT.md` | This audit (repo root; `docs/` is gitignored) |
+| `COMMENT_A2_TECHNICAL_AUDIT.md` | This audit in `docs/manuscript/` |
 | `SHA256SUMS.txt` / `configs/single_file_build_hashes.json` | Regenerated after rebuild |
 
 ## 8. Regression / parity commands and results

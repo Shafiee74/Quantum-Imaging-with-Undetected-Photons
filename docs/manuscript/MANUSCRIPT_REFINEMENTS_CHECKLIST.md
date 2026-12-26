@@ -1,7 +1,7 @@
 # Manuscript refinements (Comment B / handover D) — author-owned
 
 LaTeX / PDF / SI packaging is **outside this simulator repository**. Repo-side
-software and data-availability items are complete (see `SUPERVISOR_COMMENT_STATUS.md`).
+software and data-availability items are complete (see [`SUPERVISOR_COMMENT_STATUS.md`](SUPERVISOR_COMMENT_STATUS.md)).
 
 ## B. Text to confirm in the manuscript/SI (authors)
 

@@ -19,14 +19,14 @@
 |---|---|---|
 | Table S3 caption vs shipped records | **DONE (repo)** | Caption correction + audit-scope docs; only derived counts/frequencies are public |
 | Remaining verification failure (N1 throughput) | **DONE** | Expectations corrected for NF `mean(S_cam)` on absolute moments + documented 532/810/1550 nm rounding residual; `python -m verification.config_d_checks` → **264/264 PASS** |
-| Reproducibility docs / checklist consistency | **DONE (repo)** | This file + `COMMENT_A2_TECHNICAL_AUDIT.md` + figure6a package |
+| Reproducibility docs / checklist consistency | **DONE (repo)** | This file + [`COMMENT_A2_TECHNICAL_AUDIT.md`](COMMENT_A2_TECHNICAL_AUDIT.md) + figure6a package |
 | LaTeX / PDF / SI package polish | **OUT OF SCOPE here** | Authors own manuscript PDFs and LaTeX ZIP (not stored in this simulator repo) |
 
 ## B. Recommended manuscript refinements
 
 | Item | Status |
 |---|---|
-| Main-text 30 µm sensitivity (15.74%) + 180 µm n=2 limitation | **AUTHOR MANUSCRIPT** — apply/confirm in SI/main text if not already present (`MANUSCRIPT_REFINEMENTS_CHECKLIST.md`) |
+| Main-text 30 µm sensitivity (15.74%) + 180 µm n=2 limitation | **AUTHOR MANUSCRIPT** — apply/confirm in SI/main text if not already present ([`MANUSCRIPT_REFINEMENTS_CHECKLIST.md`](MANUSCRIPT_REFINEMENTS_CHECKLIST.md)) |
 | Scope-of-validation wording (prototype, not fully calibrated DT) | **DONE in repo**; authors confirm identical wording in manuscript PDF |
 
 ## C. Already resolved (acknowledged)
