@@ -1,5 +1,26 @@
 # Quantum Imaging with Undetected Photons — Final Upload Release `v3.4.2`
 
+## Optional Rabbit70 reconstruction
+
+From the repository root run these commands individually.
+
+```
+python tools/build_c_lab_rabbit70_assets.py
+python tools/rabbit70_spatial_fix_validation.py
+python tools/generate_rabbit70_opd0_figure5a.py
+```
+
+All files generated here are synthetic and go to public_outputs/rabbit70. The builder reconstructs the binary raster separately. The simulation verifies and uses the frozen NPY in evidence/rabbit70. The entry point is independent of the legacy NPZ loader and YAML. It does not register a global setup or replace the published panels.
+
+The October diagnostic assumes one reflective interaction, unit relays, a 2 mm crystal and zero path offset. It uses the release model for clear and blocked moments and the October conditional transfer for amplitude and intensity separately. Figure 5a uses I-minus mode units before detector blur. Figure 5b shows simulated extrema on a common scale with the manuscript crop. Neither panel establishes the measured aperture or relay.
+
+|Geometry|90% disk|Manuscript ROI|
+|---|---:|---:|
+|October index scale -0.517711071939855|0.409329|0.409329|
+|Current unit-relay scale -0.5225806451612903|0.415080|0.415080|
+
+The first row checks the archived October run. The second row drives the simulation plots. Neither reproduces the later archived contrast of 0.4083. The separate check_figure5_relay.py experiment uses the production transmission convention, so its value is not a Joint-SPDC result.
+
 ## Review status
 
 See [resubmission checks](RESUBMISSION_AUDIT.md) before interpreting Figures 5 and 6. The published Figure 5 curve uses archived coefficients. To run the current forward sensitivity and the frame analysis use `python tools/check_figure5_relay.py` and `python tools/check_frame_drift.py`.

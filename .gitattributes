@@ -411,3 +411,8 @@
 "/tools/check_frame_drift.py" -text
 "/evidence/rabbit70/mask_rabbit70.npy" -text
 "/evidence/rabbit70/rabbit70_metadata.json" -text
+"/tools/build_c_lab_rabbit70_assets.py" -text
+"/tools/generate_rabbit70_opd0_figure5a.py" -text
+"/tools/rabbit70_kernels.py" -text
+"/tools/rabbit70_spatial_fix_validation.py" -text
+"/tests/test_rabbit70_joint_spdc_profile.py" -text
