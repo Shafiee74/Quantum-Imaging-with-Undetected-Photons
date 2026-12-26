@@ -1,11 +1,6 @@
-# Experimental center audit scope (Table S3 / Word §4)
+# Table S3 audit scope
 
-## Caption correction (important)
-
-Do **not** state that full-precision fringe-center positions, individual
-spacings, or peak-selection audit CSVs are publicly available. The public
-repository ships only the **derived** accepted-center counts and frequencies.
-Paste-ready SI caption text: `TABLE_S3_CAPTION_CORRECTION.md`.
+The accepted-center and peak-selection records are public in `revision/REV-04_1_2_Transverse_Fringe_Scientific_Assessment/REV04_PEAK_SELECTION_MANIFEST.csv`. The folder `revision/REV-04_Historical_Evidence_9Nov/Figure6a_Experimental_Fringe_Center_Correction/` also includes individual centers and spacings. The original EMCCD frames remain restricted.
 
 ## What is public
 
@@ -35,14 +30,3 @@ When original EMCCD TIFFs are available locally, the documented algorithm is:
 - Empty bins interpolated only for spacing on the uniform grid; accepted centers
   must belong to measured bins
 - Physical pixel pitch 13 µm
-
-Entry point (private data required):
-`python tools/figure6a_experimental_fringe_center_correction.py`
-
-## What cannot be shipped publicly
-
-Full accepted/rejected candidate-audit CSV rows from the original EMCCD TIFF
-recordings are **not** in the public repository because the original TIFF
-images themselves are restricted. Public numerical reproducibility therefore
-uses the derived Table S3 frequencies above, clearly labelled as a derived
-record rather than a fresh TIFF re-extraction.

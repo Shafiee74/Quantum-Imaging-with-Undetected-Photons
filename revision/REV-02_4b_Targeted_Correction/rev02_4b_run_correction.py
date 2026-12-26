@@ -396,6 +396,8 @@ def main() -> None:
 
     write_csv(HERE / "REV02_4b_FRAME_CENTER_MANIFEST.csv", center_manifest)
     write_csv(HERE / "REV02_4b_RADIAL_PROFILES.csv", profile_rows)
+    for row in ring_rows:
+        row["count_status"] = "superseded_for_counts_see_REV-02_4d_Final_Publication_Package/final_publication_figure6b/Figure6b_Final_Results.csv"
     write_csv(HERE / "REV02_4b_RING_METRICS.csv", ring_rows)
     write_csv(HERE / "REV02_4b_RING_UNCERTAINTY.csv", uncertainty_rows)
     write_csv(HERE / "REV02_4b_PROCESSING_SENSITIVITY.csv", sens_rows)
@@ -649,9 +651,9 @@ def main() -> None:
 
 1. **Analytical:** Corrected \\(q\\)-space phase and parity (`REV02_4b_CORRECTED_ANALYTICAL_REPORT.md`).
 2. **ASM:** Ideal Gaussian scalar verification — 512 grid residuals ≈ {', '.join(f'{r["delta_mm"]}mm: {r["complex_field_l2_residual_pct"]:.4f}%' for r in finest_asm)} (`REV02_4b_ASM_GAUSSIAN_VERIFICATION.csv`). Not multimode QIUP validation.
-3. **Centers:** Per-bin centroids on native TIFF dimensions (`REV02_4b_FRAME_CENTER_MANIFEST.csv`); QC overlays in ring PDF.
+3. **Centers:** Per-bin centroids on native TIFF dimensions (`REV02_4b_FRAME_CENTER_MANIFEST.csv`); the public QC PDF contains profiles only.
 4. **Rings:** Independent metrics with matched detection rules; manual historical counts unavailable.
-5. **Manual counts:** PROVENANCE_UNRESOLVED (author-supplied, not archived).
+5. **Manual counts:** Manual counts are historical only. Counter identity, counting date and a common counting field are undocumented. No quantitative count agreement is claimed.
 6. **Central:** δ=7.16 mm experimental core dark vs annulus after correction.
 7. **Global phase:** Diagnostic φ₀ sweep only; no production offsets.
 8. **Intensity:** Production `I_plus` preserved.

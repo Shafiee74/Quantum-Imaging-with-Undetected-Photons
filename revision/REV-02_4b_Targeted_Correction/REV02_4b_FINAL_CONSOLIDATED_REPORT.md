@@ -2,9 +2,9 @@
 
 1. **Analytical:** Corrected \(q\)-space phase and parity (`REV02_4b_CORRECTED_ANALYTICAL_REPORT.md`).
 2. **ASM:** Ideal Gaussian scalar verification — 512 grid residuals ≈ 4.8mm: 0.0196%, 7.16mm: 0.0155%, 11.62mm: 0.0108% (`REV02_4b_ASM_GAUSSIAN_VERIFICATION.csv`). Not multimode QIUP validation.
-3. **Centers:** Per-bin centroids on native TIFF dimensions (`REV02_4b_FRAME_CENTER_MANIFEST.csv`); QC overlays in ring PDF.
+3. **Centers:** Per-bin centroids on native TIFF dimensions (`REV02_4b_FRAME_CENTER_MANIFEST.csv`); the public QC PDF contains profiles only.
 4. **Rings:** Independent metrics with matched detection rules; manual historical counts unavailable.
-5. **Manual counts:** PROVENANCE_UNRESOLVED (author-supplied, not archived).
+5. **Manual counts:** Manual counts are historical only. Counter identity, counting date and a common counting field are undocumented. No quantitative count agreement is claimed.
 6. **Central:** δ=7.16 mm experimental core dark vs annulus after correction.
 7. **Global phase:** Diagnostic φ₀ sweep only; no production offsets.
 8. **Intensity:** Production `I_plus` preserved.

@@ -42,7 +42,7 @@ PANELS = ["a", "b", "c", "d"]
 # Padding-free common FOV (see REV02_4d_CROP_BOUNDARIES.csv); ~5.0 mm after 4d crop fix.
 FOV_HALF_MM = 2.496
 R_MAX_MM = 2.8
-PENDING = "PENDING_AUTHOR_CONFIRMATION"
+PENDING = "SUPERSEDED"
 
 PROTECTED = [
     ROOT / "optics.py",
@@ -261,7 +261,7 @@ def build_hybrid_table() -> None:
                 "automatic_extrema_source": "REV02_4b_RING_METRICS (not re-run)",
                 "interpretation_and_limitations": (
                     note
-                    or "Automatic peaks are complementary; visual primary per hybrid methodology."
+                    or "SUPERSEDED: see final_publication_figure6b/Figure6b_Final_Results.csv. No matched-field independent counts."
                 ),
                 "author_confirmation_status": PENDING,
             }
@@ -278,11 +278,11 @@ Local verbatim reviewer PDFs were **not** available; this file organizes **verif
 
 ## A. Mechanical lens displacement and optical geometry
 
-- Author-confirmed idler **lens-only** translation at **δ = 0, 4.800, 7.160, 11.620 mm** (`delta_z_um = 1000×δ`).
+- Nominal model inputs for lens translation (physical stage scale unverified) at **δ = 0, 4.800, 7.160, 11.620 mm** (`delta_z_um = 1000×δ`).
 - TIFF frame counts **6 / 7 / 5 / 4** (REV-02.1 manifest).
 - Mirror and crystal fixed; **no** mirror-piston \(4πδ/λ_i\) term.
 - Constant unfolded path length **does not** imply unchanged spatial phase (REV-02.4b analytical report).
-- Figure tools must use author **δ**, not legacy half-`AXIAL_DZ_MM`.
+- The filename differences are 2.400, 3.580 and 5.812 mm. Do not equate them with the nominal model inputs without independent stage calibration.
 
 ## B. Physical derivation of axial phase
 
@@ -298,7 +298,7 @@ Local verbatim reviewer PDFs were **not** available; this file organizes **verif
 ## D. Ring formation and radial comparison
 
 - Fringe density increases with **δ** (Fig 6(b), `REV02_4b_RADIAL_PROFILES.csv`, supplementary `S_Axial_*`).
-- Hybrid assessment: **visual primary**, automatic extrema complementary (`REV02_FINAL_HYBRID_RING_REVIEW.csv`).
+- SUPERSEDED: see final_publication_figure6b/Figure6b_Final_Results.csv. No matched-field independent counts.
 - Automatic counts at author **δ** (not re-run): exp/sim bright/dark as tabulated; **δ=0** sim bright=1 classified as **illumination envelope**, not interferometric ring.
 - Quantitative ring-count and radius agreement **not** claimed uniformly.
 
@@ -358,7 +358,7 @@ Mirrored in: `revision/REV-02_4c_Publication_Closure/publication/` (replaces pri
 
 ## Remaining limitations
 
-- Visual ring counts **pending author** confirmation.
+- Manual counts are historical only. Counter identity, counting date and a common counting field are undocumented. No quantitative count agreement is claimed.
 - No multimode QIUP experimental closure from ASM alone.
 - Global phase uncalibrated.
 

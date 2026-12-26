@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simulation-only Figure 5 phase-scan intensity (frozen C_lab production baseline)."""
+"""I_plus diagnostic with the S5.5 ROI. See check_figure5_relay.py for I_minus and zero path mismatch."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +29,7 @@ from camera.c_lab_display_zoom import (
     resolve_fixed_crop_window,
 )
 from setup_params import resolve_setup_selection
-from tools.c_lab_a6_12d_correct_main_spot_roi_visibility import PRIMARY_FRAC, theory_90_roi
+
 from tools.c_lab_isolated_pilot import DeltaKCalibrationState, run_forward_case
 from tools.c_lab_l2_ms1_mi1_calculated_dk0_rabbit_images import object_mask_original
 from tools.c_lab_rabbit_object_orientation_correction import DISPLAY_ROT90_K, N, theory_display
@@ -97,26 +97,21 @@ def forward_i_plus(setup, ref, dk, phi: float) -> np.ndarray:
     return np.asarray(case["I_plus"], dtype=np.float64)
 
 
-def build_theory_roi(setup, dk) -> tuple[np.ndarray, dict[str, Any]]:
-    ref_clear = ref_from_T(np.ones((N, N), dtype=np.float32))
-    case = run_forward_case(
-        setup.overridden(relative_interferometric_phase=0.0),
-        ref_clear,
-        dk,
-        grid_n=N,
-    )
-    pack = {"N1": case["cap"]["N1"], "N2": case["cap"]["N2"]}
-    roi = theory_90_roi(pack, PRIMARY_FRAC)
-    meta = {
-        "grid_shape_hw": [N, N],
-        "area_frac_of_main_lobe": PRIMARY_FRAC,
-        "reference_phase_rad": 0.0,
-        "reference_condition": "no_object",
-        "roi_pixel_count": int(roi.sum()),
-        "method": "theory_90_roi from N1+N2 envelope at phi=0 (production forward)",
-        "native_coordinates": "1024 theory grid, ROI applied to native I_plus before display crop",
-    }
-    return roi.astype(bool), meta
+def build_theory_roi(setup, dk):
+    """Rank the full native envelope as in Supplement S5.5."""
+    ref = ref_from_T(np.ones((N, N), dtype=np.float32))
+    case = run_forward_case(setup.overridden(relative_interferometric_phase=0.0),
+                            ref, dk, grid_n=N)
+    weights = np.asarray(case["cap"]["N1"] + case["cap"]["N2"], dtype=np.float64)
+    if not np.isfinite(weights).all() or weights.min() < 0 or weights.sum() <= 0:
+        raise ValueError("Invalid source envelope")
+    order = np.argsort(-weights.ravel(), kind="stable")
+    energy = weights.ravel()[order].cumsum()
+    count = int(energy.searchsorted(.90 * energy[-1])) + 1
+    mask = np.zeros(weights.size, dtype=bool)
+    mask[order[:count]] = True
+    return mask.reshape(weights.shape), {"grid_shape_hw":[N,N], "roi_pixel_count":count,
+        "method":"Highest N1+N2 first until 90% integrated energy, native grid, stable ties"}
 
 
 def sweep_case(

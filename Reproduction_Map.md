@@ -42,4 +42,4 @@ Table S6 uses short script names for some revision entries; the authoritative pa
 
 **Figure 5:** π/2 duplicate exclusion → 25 µm no-object **n = 8**, mean **~22,754 ADU** (`REV03_3_CORRECTED_FRAME_MANIFEST.csv`).
 
-**Figure 6(b):** Visual bright rings **3, 4, 6**; simulated **2, 4, 6**; ring-count MAE **0.333** (`Figure6b_Final_Results.csv`).
+**Figure 6(b)**  Historical visual and automated counts have different or undocumented counting fields. The count comparison is withdrawn. See [the audit](RESUBMISSION_AUDIT.md).

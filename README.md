@@ -1,5 +1,9 @@
 # Quantum Imaging with Undetected Photons — Final Upload Release `v3.4.2`
 
+## Review status
+
+See [resubmission checks](RESUBMISSION_AUDIT.md) before interpreting Figures 5 and 6. The published Figure 5 curve uses archived coefficients. To run the current forward sensitivity and the frame analysis use `python tools/check_figure5_relay.py` and `python tools/check_frame_drift.py`.
+
 ## Public replay on a fresh checkout
 
 Use Python 3.10 and Git. From the repository root in Windows CMD run
@@ -12,7 +16,7 @@ python -m venv .venv
 
 The runner exports the Git index to a new directory, checks the release hashes, then runs the public scripts there. The run path is recorded in `public_outputs/last_run.txt`. On Windows a long checkout path can place the run in the temporary directory. Save the results before disk cleanup. Each step has a log. See `results.json` for execution status and `csv_deltas.json` for changes to packaged revision tables. A completed step only confirms execution.
 
-**Known mismatch.** A nonzero exit is expected for the current model versus the validated Figure 3(e) reference. Examine `public_outputs/grid/comparison.json` and `comparison.png` inside the run folder. The reference replay checks the original CSV and simulation maps against pinned hashes. The independent computation uses the current model at all five grid sizes. C and D show a substantial absolute intensity discrepancy. The reference is never substituted for computed results.
+**Known mismatch.** A nonzero exit is expected for the current model versus the validated Figure 3(e) reference. Examine `public_outputs/grid/comparison.json` and `comparison.png` inside the run folder. The reference replay checks the original CSV and simulation maps against pinned hashes. The independent computation uses the current model at all five grid sizes. A and B reproduce the plotted relative errors. For single-crystal C and D the integrated intensities are twice the archived values to rounding precision, consistent with the physical double-pass intensity replacing the half-combiner convention in optics.py. A constant scale cancels from relative L2. The actual maximum changes in the plotted values are 1.52215e-6 (C) and 6.61748e-7 (D). Thus Figure 3(e) is slightly affected. The cause of the residual is unresolved. The reference is never substituted for computed results.
 
 - Figure 3(a-d) generates candidate panels. Figure 4 runs stages 1 and 2.2, checks all four response maps against archived simulation arrays, and uses the published magnification and ESF tables for rendering.
 - Figure 5(a) starts from published derived statistics. Figure 5(b) camera panels and experimental image processing require private recordings.

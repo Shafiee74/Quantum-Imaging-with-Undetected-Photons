@@ -275,13 +275,13 @@ def build_figure(z: np.lib.npyio.NpzFile, esf_rows: list[dict], mag_rows: dict, 
         fontsize=5.8,
         frameon=False,
         loc="lower center",
-        bbox_to_anchor=(0.5, 0.003),
+        bbox_to_anchor=(0.5, -0.255),
         ncol=2,
         columnspacing=0.85,
         handletextpad=0.35,
         borderaxespad=0.0,
     )
-    leg_c.set_clip_on(True)
+    leg_c.set_clip_on(False)
     ax_c.text(0.02, 0.97, r"$\Delta x_{\mathrm{obj}}=+64\,\mu\mathrm{m}$", transform=ax_c.transAxes, fontsize=6.3, va="top")
     ax_c.tick_params(labelsize=7)
 

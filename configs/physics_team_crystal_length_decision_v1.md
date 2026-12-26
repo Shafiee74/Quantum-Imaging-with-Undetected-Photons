@@ -1,5 +1,7 @@
 # Physics-team crystal-length decision (supersedes fixed 10 mm)
 
+**Laboratory status.** The active C_lab input is 2 mm. The prior 10 mm rule and the single-blur default are software conventions. No hardware length is certified by this document. Verify the installed part before making a laboratory phase-matching claim.
+
 **Decision ID:** `physics_team_crystal_length_decision_v1`  
 **Policy ID:** `physics_team_user_variable_v1`  
 **Machine-readable:** `configs/physics_team_crystal_length_decision_v1.json`

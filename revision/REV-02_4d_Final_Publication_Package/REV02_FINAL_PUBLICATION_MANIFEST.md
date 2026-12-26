@@ -26,7 +26,7 @@ Mirrored in: `revision/REV-02_4c_Publication_Closure/publication/` (replaces pri
 
 ## Remaining limitations
 
-- Visual ring counts **pending author** confirmation.
+- Manual counts are historical only. Counter identity, counting date and a common counting field are undocumented. No quantitative count agreement is claimed.
 - No multimode QIUP experimental closure from ASM alone.
 - Global phase uncalibrated.
 

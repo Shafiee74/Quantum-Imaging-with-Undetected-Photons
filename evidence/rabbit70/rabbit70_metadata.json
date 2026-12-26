@@ -1,0 +1,60 @@
+{
+  "additional_runtime_flip": false,
+  "appearance_tuning": false,
+  "asset_version": "C_lab_Rabbit70_v1",
+  "binary_values": [
+    0,
+    1
+  ],
+  "foreground_fraction": 0.09704780578613281,
+  "foreground_pixel_count": 101762,
+  "grid_origin": "centered_pixel_coordinates",
+  "grid_pitch_um": 13.0,
+  "grid_shape_hw": [
+    1024,
+    1024
+  ],
+  "interpolation": "nearest_neighbor_binary",
+  "nominal_physical_height_mm": 5.681,
+  "nominal_physical_width_mm": 4.732,
+  "orientation": "frozen_object_plane_flip_x_of_native_Y1_contour",
+  "physical_object_semantics": {
+    "coefficient": "intensity_reflectance_R",
+    "interaction_count": 1,
+    "terminal_mirror_convention": "reflective_object_replaces_end_mirror",
+    "value_0": "blocked_nonreflective_background",
+    "value_1": "reflective_rabbit_feature"
+  },
+  "reported_dimension_rounding_anisotropy_fraction": 0.0003207424117691056,
+  "scale_rule": "frozen_report_dimensions_from_70_percent_signal_containment",
+  "source_background_value": 0,
+  "source_cropped_shape_hw": [
+    257,
+    214
+  ],
+  "source_foreground_bbox_rc_exclusive": [
+    20,
+    277,
+    20,
+    234
+  ],
+  "source_foreground_value": 1,
+  "source_native_shape_hw": [
+    297,
+    254
+  ],
+  "source_path": "evidence\\taskY1_rabbit_ground_truth\\data\\frozen\\mask_rabbit.npy",
+  "source_scale_x_um_per_px": 22.11214953271028,
+  "source_scale_y_um_per_px": 22.105058365758754,
+  "source_sha256": "2302a5e97c352a92c812c8f83c84d4f7d21b9157e05c7fa712f88c4dc2590683",
+  "support_on_grid": {
+    "col_max": 693,
+    "col_min": 330,
+    "height_mm_on_grid": 5.694,
+    "height_px": 438,
+    "row_max": 730,
+    "row_min": 293,
+    "width_mm_on_grid": 4.732,
+    "width_px": 364
+  }
+}

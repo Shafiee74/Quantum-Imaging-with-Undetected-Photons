@@ -5,5 +5,5 @@ delta_L_mm_figure6b_override,,0.0
 phi_ref,,0.0
 detection_port,,I_plus
 pass_factor_lens_phase,,2.0
-bright_ring_MAE_manual_exp_vs_sim_auto,,0.3333333333333333
+ring_count_comparison,,WITHDRAWN_UNMATCHED_COUNTING_FIELDS
 simulation_source,,REV09_7C array_sim_H1_dL0_dz*.npy

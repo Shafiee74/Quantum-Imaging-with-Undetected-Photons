@@ -393,3 +393,21 @@
 "/tests/test_publication_separate_panels.py" -text
 "/tools/public_figure6a.py" -text
 "/tools/public_figure6b.py" -text
+
+"/DATA_AVAILABILITY.md" -text
+
+"/RESUBMISSION_AUDIT.md" -text
+
+"/configs/physics_team_crystal_length_decision_v1.md" -text
+
+"/reproducibility/figure6a/reference/EXPERIMENTAL_AUDIT_SCOPE.md" -text
+
+"/reproducibility/figure6a/reference/TABLE_S3_CAPTION_CORRECTION.md" -text
+
+"/tools/audit_axial_curvature.py" -text
+
+"/tools/check_figure5_relay.py" -text
+
+"/tools/check_frame_drift.py" -text
+"/evidence/rabbit70/mask_rabbit70.npy" -text
+"/evidence/rabbit70/rabbit70_metadata.json" -text

@@ -1,27 +1,3 @@
-# Supplementary Table S3 — corrected data-availability caption
+# Table S3. Experimental fringe frequencies
 
-**Use this wording in the Supplementary Information** (replaces any caption that
-claims full-precision fringe-center positions, individual spacings, or
-peak-selection audit records are publicly available on GitHub).
-
-## Corrected caption (recommended)
-
-> **Table S3.** Derived experimental fringe-frequency summary for the transverse
-> idler-lens displacements used in Figure 6(a). Reported quantities are the
-> accepted bright-fringe center counts and the corresponding image-derived
-> spatial frequencies (cycles/mm) obtained with the fixed laboratory analysis
-> settings documented in Section S5.6. These **derived** numerical records are
-> publicly available in the companion GitHub repository under
-> `reproducibility/figure6a/reference/Experimental_Frequency_Comparison.csv`.
-> The original experimental EMCCD TIFF recordings, and the associated
-> full-precision fringe-center positions, individual adjacent spacings, and
-> accepted/rejected peak-selection audit tables, are **not** publicly available.
-
-## What the public repository actually ships
-
-| Record | Public? | Path |
-|---|---|---|
-| Accepted-center counts + plotted frequencies | Yes | `reproducibility/figure6a/reference/Experimental_Frequency_Comparison.csv` |
-| Analysis-settings documentation | Yes | `reproducibility/figure6a/reference/EXPERIMENTAL_AUDIT_SCOPE.md` |
-| Full-precision crest positions / spacing audits | No | Requires restricted EMCCD TIFFs |
-| Original EMCCD TIFF stacks | No | Restricted (see `DATA_AVAILABILITY.md`) |
+The table reports accepted center counts and spatial frequencies in cycles/mm. The accepted-center and peak-selection records are public in `revision/REV-04_1_2_Transverse_Fringe_Scientific_Assessment/REV04_PEAK_SELECTION_MANIFEST.csv`. The folder `revision/REV-04_Historical_Evidence_9Nov/Figure6a_Experimental_Fringe_Center_Correction/` also includes individual centers and spacings. The original EMCCD frames remain restricted.

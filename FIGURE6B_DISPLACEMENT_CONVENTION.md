@@ -1,6 +1,6 @@
 # Figure 6(b) displacement convention (release package)
 
-## Active mechanical offsets
+## Nominal forward-model inputs pending stage calibration
 
 | Index | `delta_z_mm` | `delta_z_um` (forward model) |
 |------:|-------------:|-----------------------------:|
@@ -24,6 +24,8 @@ TIFF grouping keys: `0.0`, `4.8`, `7.16`, `11.62` mm (see `DELTA_MM` / `TIFF_KEY
 2. `revision/REV-02_4b_Targeted_Correction/rev02_4b_run_correction.py`
 3. Baseline validation figures: `tools/c_lab_figure6_lens_displacement_validation.py` (`AXIAL_DZ_MM`)
 
-## Superseded material
+## Acquisition check
 
-The legacy half-mechanical list `(2.400, 3.580, 5.812) mm` and the removed generator `tools/c_lab_figure6b_corrected_effective_defocus.py` are **not** part of this release. Original audit copies are retained privately under `QIUP article/REV09_Final_Audit/_private_scientific_audit_backup/`.
+The file labels 9.310, 10.490 and 12.722 minus 6.910 give 2.400, 3.580 and 5.812 mm. Those files reproduce the published radial data exactly. They do not have the nominal grouping keys above. At the third setting even twice the difference gives 11.624 rather than 11.620 mm. Verify the encoder, pitch and any mechanical conversion before interpreting the nominal inputs as travel. The optical double pass does not establish a mechanical conversion. Do not rename TIFFs or adjust the optical pass factor to force agreement.
+
+Use `python tools/public_figure6b.py` for public simulation checks. The private legacy workflows above assume regrouped files and can regenerate embedded camera panels. Never run them in a publication checkout.
