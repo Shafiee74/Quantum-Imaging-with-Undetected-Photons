@@ -26,7 +26,7 @@ from tools.c_lab_figure6_final_article_revision import (
     EXPERIMENTAL_LABEL as FIG6_EXPERIMENTAL_LABEL,
     SIMULATION_LABEL as FIG6_SIMULATION_LABEL,
 )
-from tools.c_lab_figure6b_corrected_effective_defocus import Z_EFF_MM, Z_STAGE_MM
+from tools.c_lab_figure6_lens_displacement_validation import AXIAL_DZ_MM, AXIAL_DZ_EFF_MM
 from verification.convergence.definitions import SEED
 from verification.convergence.object_sensitive import _seed_for
 
@@ -47,7 +47,7 @@ def test_figure5_double_pass_mirror_phase_law() -> None:
 
 
 def test_figure6_effective_displacement_mapping_is_label_only() -> None:
-    assert np.asarray(Z_EFF_MM) == pytest.approx(2.0 * np.asarray(Z_STAGE_MM))
+    assert AXIAL_DZ_EFF_MM == AXIAL_DZ_MM
 
 
 def test_figure6b_phase_uses_production_double_pass_once() -> None:
@@ -81,7 +81,7 @@ def test_figure6b_phase_uses_production_double_pass_once() -> None:
 
 def test_figure6_evidence_generators_do_not_pre_double_equivalent_distance() -> None:
     for relative in (
-        "tools/c_lab_figure6b_corrected_effective_defocus.py",
+        "tools/public_figure6b.py",
         "tools/c_lab_figure6b_theoretical_ring_evolution.py",
         "tools/c_lab_figure6b_final_quantitative.py",
     ):
@@ -91,7 +91,7 @@ def test_figure6_evidence_generators_do_not_pre_double_equivalent_distance() -> 
         ROOT / "tools/c_lab_figure6_lens_displacement_validation.py"
     ).read_text(encoding="utf-8")
     assert "equivalent_distance_pre_doubled\": False" in validation_source
-    assert "Δz_eff = 2 Δz_stage" in validation_source
+    assert "Δz_eff = 2 Δz_stage" not in validation_source
 
 
 def test_object_sensitive_seed_is_process_stable() -> None:

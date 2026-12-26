@@ -12,18 +12,15 @@ from tools.c_lab_figure6_final_article_revision import (
     build_figure6b_revised,
     load_approved_high_ring_display_panels,
 )
-from tools.c_lab_figure6b_corrected_effective_defocus import (
-    Z_EFF_MM,
-    Z_STAGE_MM,
-    theory_high_ring_release_display,
-)
+import pytest
+from tools.c_lab_figure6_lens_displacement_validation import AXIAL_DZ_MM
+from tools import public_figure6b
 from tools.export_publication_separate_panels import DEFAULT_OUTPUT, crop_specs
 import tools.export_publication_separate_panels as separate_panels
 
 
-def test_effective_displacement_is_exactly_twice_stage_travel() -> None:
-    assert tuple(Z_STAGE_MM) == (0.0, 2.4, 3.58, 5.812)
-    np.testing.assert_allclose(Z_EFF_MM, 2.0 * np.asarray(Z_STAGE_MM), rtol=0, atol=0)
+def test_mechanical_offsets():
+    assert AXIAL_DZ_MM == (0.0, 4.8, 7.16, 11.62)
 
 
 def test_configuration_c_phase_applies_double_pass_once() -> None:
@@ -43,17 +40,17 @@ def test_figure6b_artwork_omits_stage_label_and_heading() -> None:
     assert 'EXPERIMENTAL_LABEL' in source
 
 
-def test_high_ring_renderer_is_local_and_explicit() -> None:
-    source = inspect.getsource(theory_high_ring_release_display)
-    assert '2.0 * _EQUIVALENT_D' in source
-    assert 'optics.idler_lens_equivalent_propagation_um' in source
-    assert 'run_theory(setup, dk, bounds, dz_um=dz_um)' in source
+def test_public_axial_simulation_uses_mechanical_micrometers():
+    source = inspect.getsource(public_figure6b.main)
+    assert "dz_um=dz * 1000" in source
+    assert "group_tiffs" not in source
 
 
+@pytest.mark.skipif(not (Path(__file__).resolve().parents[1] / "evidence/c_lab_figure6b_corrected_effective_defocus/20261017T103355Z/FIGURE6B_EFFECTIVE_DEFOCUS_FINAL.pdf").is_file(), reason="Private historical artwork")
 def test_approved_high_ring_display_has_all_eight_panels() -> None:
     theory, experiment = load_approved_high_ring_display_panels()
-    assert set(theory) == set(Z_STAGE_MM)
-    assert set(experiment) == set(Z_STAGE_MM)
+    assert set(theory) == {0.0, 2.4, 3.58, 5.812}
+    assert set(experiment) == {0.0, 2.4, 3.58, 5.812}
     assert all(np.asarray(image).ndim == 3 for image in theory.values())
     assert all(np.asarray(image).ndim == 3 for image in experiment.values())
 
@@ -89,7 +86,8 @@ def test_exporter_does_not_read_superseded_correction_bundle() -> None:
 def test_exporter_uses_reviewer_selected_reference_releases() -> None:
     assert separate_panels.FIGURE3_REFERENCE.name == "20261022T153042Z"
     assert separate_panels.FIGURES456_REFERENCE.name == "20261021T063252Z"
-    assert separate_panels.FIGURE3_REFERENCE.is_dir()
+    if not separate_panels.FIGURE3_REFERENCE.is_dir():
+        pytest.skip("Private reviewer artwork absent")
     assert separate_panels.FIGURES456_REFERENCE.is_dir()
 
 

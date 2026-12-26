@@ -1,0 +1,1757 @@
+{
+  "definitions": {
+    "additional_level_factors": {},
+    "assessment_label": "Numerical grid-sensitivity assessment",
+    "detector_mapping": "exact block area-average; no interpolation. Numerical samples are local expected signal values, so the block mean is the pixel-area integral divided by physical pixel area and preserves the production per-pixel convention for a uniform field",
+    "domain_policy": "Keep the physical camera at 48x48 pixels, 16 um pitch, and 768 um field of view. Refine independent camera and object field pitches; area-average onto the same physical detector pixels.",
+    "grid_level_factors": {
+      "N144": 3.0,
+      "N192": 4.0,
+      "N240": 5.0,
+      "N48": 1.0,
+      "N96": 2.0
+    },
+    "metrics": [
+      "raw_fixed_detector_intensity",
+      "object_response_delta_intensity",
+      "physical_weighted_l2",
+      "visibility",
+      "detector_integrated_signal",
+      "fixed_domain_and_object_extent",
+      "separate_domain_truncation_check"
+    ],
+    "n_mid_default": 48,
+    "nbar": 0.01,
+    "normalization": "none; raw observables only",
+    "numerical_grid_ns": [
+      48,
+      96,
+      144,
+      192,
+      240
+    ],
+    "numerical_reference_n": 240,
+    "physical_detector": {
+      "fov_um": 768.0,
+      "n": 48,
+      "origin": "centered",
+      "pitch_um": 16.0,
+      "roi": "full fixed detector"
+    },
+    "profiles": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "reference_policy": {
+      "experimental_tolerance": {
+        "decision": "no convergence PASS/FAIL claim",
+        "kind": "not_available"
+      },
+      "parity": {
+        "kind": "regression_identity",
+        "source": "N_num=48 verification path versus direct production path",
+        "tolerance": {
+          "atol": 1e-09,
+          "rtol": 1e-07
+        }
+      },
+      "physical_weighted_l2": {
+        "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+        "kind": "finite_grid_reference",
+        "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+        "source": "raw fixed-detector object response at N_num=240"
+      },
+      "successive_grid_l2": {
+        "kind": "supplementary_diagnostic",
+        "source": "adjacent fixed-detector raw object-response maps"
+      }
+    },
+    "seed": 20261010,
+    "target": "amplitude_step (responsive) minus transparent baseline",
+    "u_id": "U14",
+    "undefined_endpoint_policy": "PSF width, edge width, and fringe frequency are omitted when they are not defined by the amplitude-step benchmark"
+  },
+  "domain_size_check": {
+    "base": {
+      "camera_domain_um": 768.0,
+      "detector_n": 48,
+      "detector_pitch_um": 16.0,
+      "factor": 4.0,
+      "is_numerical_reference": false,
+      "level_id": "N192",
+      "n": 192,
+      "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+      "numerical_camera_pitch_um": 4.0,
+      "numerical_object_pitch_um": 2.0,
+      "object_domain_um": 384.0,
+      "physical_sampling_window_um": 768.0,
+      "profile": "B",
+      "stock_object_pixel_um": 8.0
+    },
+    "comparison_roi": {
+      "fov_um": 768.0,
+      "n": 48,
+      "pitch_um": 16.0
+    },
+    "enlarged": {
+      "camera_domain_um": 960.0,
+      "detector_n": 48,
+      "detector_pitch_um": 16.0,
+      "factor": 5.0,
+      "is_numerical_reference": false,
+      "level_id": "domain_1p25_at_N192_pitch",
+      "n": 240,
+      "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+      "numerical_camera_pitch_um": 4.0,
+      "numerical_object_pitch_um": 2.0,
+      "object_domain_um": 480.0,
+      "physical_sampling_window_um": 960.0,
+      "profile": "B",
+      "stock_object_pixel_um": 8.0
+    },
+    "object_response_relative_L2": 0.002575274069226229,
+    "profile": "B",
+    "qualification": "domain truncation diagnostic; no experimental tolerance",
+    "raw_intensity_relative_L2": 0.002537341941602031
+  },
+  "execution_order": [
+    "B",
+    "A",
+    "C",
+    "D"
+  ],
+  "overall_interpretation": "finite_grid_sensitivity_not_asymptotic_convergence",
+  "profiles": {
+    "A": {
+      "gates": {
+        "N48_production_parity": {
+          "allclose_rtol_1e-7_atol_1e-9": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "detector_hardware_unchanged": true,
+        "responsive_object_nonzero_at_all_levels": true
+      },
+      "interpretation": {
+        "convergence_claim": false,
+        "label": "Numerical grid-sensitivity assessment",
+        "reason": "No experimental-uncertainty tolerance or independently proven asymptotic reference was supplied."
+      },
+      "levels": {
+        "N144": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 3.073315642847225e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 1.0302605737612478e-05,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 5.865488172265775e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N96"
+            }
+          },
+          "metrics": {
+            "grid_n": 144,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07223780427335037,
+            "intensity_sum_photons_per_exposure": 166.43590104579926,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 3.0,
+              "is_numerical_reference": false,
+              "level_id": "N144",
+              "n": 144,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 5.333333333333333,
+              "numerical_object_pitch_um": 5.333333333333333,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "A",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 1.3565969467163086,
+            "memory_peak_mib": 8.738801002502441,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 5.333333333333333,
+            "numerical_object_pitch_um": 5.333333333333333,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024703208905295333,
+            "object_sensitive_contrast": 0.1923878788266677,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.46802410000236705,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 5.333333333333333,
+              "object_plane_pixel_um": 5.333333333333333,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3927210007790427
+          }
+        },
+        "N192": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 1.136656984355182e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 3.8103892113944915e-06,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 1.978880360194341e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N144"
+            }
+          },
+          "metrics": {
+            "grid_n": 192,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07223780439623322,
+            "intensity_sum_photons_per_exposure": 166.43590132892132,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 4.0,
+              "is_numerical_reference": false,
+              "level_id": "N192",
+              "n": 192,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 4.0,
+              "numerical_object_pitch_um": 4.0,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "A",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 2.2160816192626953,
+            "memory_peak_mib": 15.380431175231934,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 4.0,
+            "numerical_object_pitch_um": 4.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024703077963855305,
+            "object_sensitive_contrast": 0.19238379382973508,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.4943499000000884,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 4.0,
+              "object_plane_pixel_um": 4.0,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3927210051858854
+          }
+        },
+        "N240": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 1.136651761473742e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N192"
+            }
+          },
+          "metrics": {
+            "grid_n": 240,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07223780360072851,
+            "intensity_sum_photons_per_exposure": 166.4358994960785,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 5.0,
+              "is_numerical_reference": true,
+              "level_id": "N240",
+              "n": 240,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 3.2,
+              "numerical_object_pitch_um": 3.2,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "A",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 3.3229446411132812,
+            "memory_peak_mib": 23.923593521118164,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 3.2,
+            "numerical_object_pitch_um": 3.2,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024702964454459606,
+            "object_sensitive_contrast": 0.19238075123410844,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.5260293999963324,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 3.2,
+              "object_plane_pixel_um": 3.2,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.39272101243813673
+          }
+        },
+        "N48": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.000433881144041148,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0001454489835576712,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": null,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": null
+            }
+          },
+          "metrics": {
+            "grid_n": 48,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07223781244829297,
+            "intensity_sum_photons_per_exposure": 166.435919880867,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 1.0,
+              "is_numerical_reference": false,
+              "level_id": "N48",
+              "n": 48,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 16.0,
+              "numerical_object_pitch_um": 16.0,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "A",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 0.37137603759765625,
+            "memory_peak_mib": 4.238130569458008,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 16.0,
+            "numerical_object_pitch_um": 16.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024706408052271693,
+            "object_sensitive_contrast": 0.19248124281902343,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": {
+              "allclose_rtol_1e-7_atol_1e-9": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "runtime_s": 0.4503127000061795,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 16.0,
+              "object_plane_pixel_um": 16.0,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3927208363119566
+          }
+        },
+        "N96": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 8.933585595055213e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 2.9947854664156697e-05,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.00034461528501069483,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N48"
+            }
+          },
+          "metrics": {
+            "grid_n": 96,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07223780530815323,
+            "intensity_sum_photons_per_exposure": 166.43590342998505,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 2.0,
+              "is_numerical_reference": false,
+              "level_id": "N96",
+              "n": 96,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 8.0,
+              "numerical_object_pitch_um": 8.0,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "A",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 0.739741325378418,
+            "memory_peak_mib": 5.291620254516602,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 8.0,
+            "numerical_object_pitch_um": 8.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024703630552194718,
+            "object_sensitive_contrast": 0.1924006195451517,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.4564606999992975,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 8.0,
+              "object_plane_pixel_um": 8.0,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3927209742232805
+          }
+        }
+      }
+    },
+    "B": {
+      "gates": {
+        "N48_production_parity": {
+          "allclose_rtol_1e-7_atol_1e-9": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "detector_hardware_unchanged": true,
+        "responsive_object_nonzero_at_all_levels": true
+      },
+      "interpretation": {
+        "convergence_claim": false,
+        "label": "Numerical grid-sensitivity assessment",
+        "reason": "No experimental-uncertainty tolerance or independently proven asymptotic reference was supplied."
+      },
+      "levels": {
+        "N144": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.00022836784363323574,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.00011270433117826092,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.0004833357591297659,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N96"
+            }
+          },
+          "metrics": {
+            "grid_n": 144,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.03689846287356269,
+            "intensity_sum_photons_per_exposure": 85.01405846068843,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 3.0,
+              "is_numerical_reference": false,
+              "level_id": "N144",
+              "n": 144,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 5.333333333333333,
+              "numerical_object_pitch_um": 2.6666666666666665,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "B",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 1.3608427047729492,
+            "memory_peak_mib": 8.899274826049805,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 5.333333333333333,
+            "numerical_object_pitch_um": 2.6666666666666665,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.014058589925691641,
+            "object_sensitive_contrast": -0.21001876710508197,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.49108049999631476,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 5.333333333333333,
+              "object_plane_pixel_um": 2.6666666666666665,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3926681993486099
+          }
+        },
+        "N192": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 7.082653711072763e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 3.50752363768197e-05,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.00015759716618054238,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N144"
+            }
+          },
+          "metrics": {
+            "grid_n": 192,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.03689636463390242,
+            "intensity_sum_photons_per_exposure": 85.00922411651118,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 4.0,
+              "is_numerical_reference": false,
+              "level_id": "N192",
+              "n": 192,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 4.0,
+              "numerical_object_pitch_um": 2.0,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "B",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 2.2213315963745117,
+            "memory_peak_mib": 15.665629386901855,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 4.0,
+            "numerical_object_pitch_um": 2.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.014057333298319,
+            "object_sensitive_contrast": -0.2099998287842734,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.5134617000003345,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 4.0,
+              "object_plane_pixel_um": 2.0,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.39266822218390884
+          }
+        },
+        "N240": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 7.082359667237203e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N192"
+            }
+          },
+          "metrics": {
+            "grid_n": 240,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.0368953933090476,
+            "intensity_sum_photons_per_exposure": 85.00698618404567,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 5.0,
+              "is_numerical_reference": true,
+              "level_id": "N240",
+              "n": 240,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 3.2,
+              "numerical_object_pitch_um": 1.6,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "B",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 3.331125259399414,
+            "memory_peak_mib": 24.367182731628418,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 3.2,
+            "numerical_object_pitch_um": 1.6,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.01405674969330746,
+            "object_sensitive_contrast": -0.2099909006685576,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.5543819000013173,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 3.2,
+              "object_plane_pixel_um": 1.6,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.39266823401820944
+          }
+        },
+        "N48": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.003481370949578835,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0016252353747987446,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": null,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": null
+            }
+          },
+          "metrics": {
+            "grid_n": 48,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.036936861982313635,
+            "intensity_sum_photons_per_exposure": 85.1025300072506,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 1.0,
+              "is_numerical_reference": false,
+              "level_id": "N48",
+              "n": 48,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 16.0,
+              "numerical_object_pitch_um": 8.0,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "B",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 5.216737747192383,
+            "memory_peak_mib": 9.082732200622559,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 16.0,
+            "numerical_object_pitch_um": 8.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.0140835672177704,
+            "object_sensitive_contrast": -0.21043895836668483,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": {
+              "allclose_rtol_1e-7_atol_1e-9": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "runtime_s": 1.1623593000040273,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 16.0,
+              "object_plane_pixel_um": 8.0,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3926676335722614
+          }
+        },
+        "N96": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0007117751766609778,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.00034247207784051975,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.0027645777453824084,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N48"
+            }
+          },
+          "metrics": {
+            "grid_n": 96,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.0369044597712976,
+            "intensity_sum_photons_per_exposure": 85.02787531306967,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 2.0,
+              "is_numerical_reference": false,
+              "level_id": "N96",
+              "n": 96,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 8.0,
+              "numerical_object_pitch_um": 4.0,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "B",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 0.7461013793945312,
+            "memory_peak_mib": 5.297224044799805,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 8.0,
+            "numerical_object_pitch_um": 4.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.014062400336978115,
+            "object_sensitive_contrast": -0.21008073301102645,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.4641641000052914,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 8.0,
+              "object_plane_pixel_um": 4.0,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3926681168158243
+          }
+        }
+      }
+    },
+    "C": {
+      "gates": {
+        "N48_production_parity": {
+          "allclose_rtol_1e-7_atol_1e-9": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "detector_hardware_unchanged": true,
+        "responsive_object_nonzero_at_all_levels": true
+      },
+      "interpretation": {
+        "convergence_claim": false,
+        "label": "Numerical grid-sensitivity assessment",
+        "reason": "No experimental-uncertainty tolerance or independently proven asymptotic reference was supplied."
+      },
+      "levels": {
+        "N144": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 3.085116736128837e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 1.0342845676419978e-05,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 5.884721534284256e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N96"
+            }
+          },
+          "metrics": {
+            "grid_n": 144,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07259798533697095,
+            "intensity_sum_photons_per_exposure": 167.26575821638107,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 3.0,
+              "is_numerical_reference": false,
+              "level_id": "N144",
+              "n": 144,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 5.333333333333333,
+              "numerical_object_pitch_um": 5.333333333333333,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "C",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 1.3484525680541992,
+            "memory_peak_mib": 9.047779083251953,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 5.333333333333333,
+            "numerical_object_pitch_um": 5.333333333333333,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.02482807468002497,
+            "object_sensitive_contrast": 0.19240049123782685,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.47548860000097193,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 5.333333333333333,
+              "object_plane_pixel_um": 5.333333333333333,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.392722292116574
+          }
+        },
+        "N192": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 1.139548875940839e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 3.820334584610595e-06,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 1.9880376755894704e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N144"
+            }
+          },
+          "metrics": {
+            "grid_n": 192,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07259798527229577,
+            "intensity_sum_photons_per_exposure": 167.26575806736946,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 4.0,
+              "is_numerical_reference": false,
+              "level_id": "N192",
+              "n": 192,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 4.0,
+              "numerical_object_pitch_um": 4.0,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "C",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 2.208571434020996,
+            "memory_peak_mib": 15.938015937805176,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 4.0,
+            "numerical_object_pitch_um": 4.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024827942463447494,
+            "object_sensitive_contrast": 0.19239639003386821,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.4974415999968187,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 4.0,
+              "object_plane_pixel_um": 4.0,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3927222988708675
+          }
+        },
+        "N240": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 1.1395436515999081e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N192"
+            }
+          },
+          "metrics": {
+            "grid_n": 240,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07259798514035841,
+            "intensity_sum_photons_per_exposure": 167.26575776338578,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 5.0,
+              "is_numerical_reference": true,
+              "level_id": "N240",
+              "n": 240,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 3.2,
+              "numerical_object_pitch_um": 3.2,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "C",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 3.3171472549438477,
+            "memory_peak_mib": 24.797507286071777,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 3.2,
+            "numerical_object_pitch_um": 3.2,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.02482782863802168,
+            "object_sensitive_contrast": 0.19239333730964944,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.533910799997102,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 3.2,
+              "object_plane_pixel_um": 3.2,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3927223047644714
+          }
+        },
+        "N48": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0004354254343213073,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0001459762613853116,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": null,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": null
+            }
+          },
+          "metrics": {
+            "grid_n": 48,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07259799330495298,
+            "intensity_sum_photons_per_exposure": 167.26577657461166,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 1.0,
+              "is_numerical_reference": false,
+              "level_id": "N48",
+              "n": 48,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 16.0,
+              "numerical_object_pitch_um": 16.0,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "C",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 0.36751461029052734,
+            "memory_peak_mib": 4.2359724044799805,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 16.0,
+            "numerical_object_pitch_um": 16.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024831301192413408,
+            "object_sensitive_contrast": 0.1924941950631917,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": {
+              "allclose_rtol_1e-7_atol_1e-9": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "runtime_s": 0.4442202999998699,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 16.0,
+              "object_plane_pixel_um": 16.0,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3927221273469486
+          }
+        },
+        "N96": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 8.964724756147382e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 3.00542159713408e-05,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.00034584855368032343,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N48"
+            }
+          },
+          "metrics": {
+            "grid_n": 96,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.07259798639764388,
+            "intensity_sum_photons_per_exposure": 167.2657606601715,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 2.0,
+              "is_numerical_reference": false,
+              "level_id": "N96",
+              "n": 96,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 8.0,
+              "numerical_object_pitch_um": 8.0,
+              "object_domain_um": 768.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "C",
+              "stock_object_pixel_um": 16.0
+            },
+            "memory_current_mib": 0.732396125793457,
+            "memory_peak_mib": 5.2862749099731445,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 8.0,
+            "numerical_object_pitch_um": 8.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.024828500031422653,
+            "object_sensitive_contrast": 0.19241327736274222,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.45925170000555227,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 8.0,
+              "object_plane_pixel_um": 8.0,
+              "sigma_camera_um": 77.34930234266113,
+              "sigma_object_um": 74.00704853773134,
+              "signed_magnification": -1.0451612903225806
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.39272226979468217
+          }
+        }
+      }
+    },
+    "D": {
+      "gates": {
+        "N48_production_parity": {
+          "allclose_rtol_1e-7_atol_1e-9": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "detector_hardware_unchanged": true,
+        "responsive_object_nonzero_at_all_levels": true
+      },
+      "interpretation": {
+        "convergence_claim": false,
+        "label": "Numerical grid-sensitivity assessment",
+        "reason": "No experimental-uncertainty tolerance or independently proven asymptotic reference was supplied."
+      },
+      "levels": {
+        "N144": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0002284128989202867,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.00011272053789138821,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.0004833676806084844,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N96"
+            }
+          },
+          "metrics": {
+            "grid_n": 144,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.03708242944965065,
+            "intensity_sum_photons_per_exposure": 85.4379174519951,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 3.0,
+              "is_numerical_reference": false,
+              "level_id": "N144",
+              "n": 144,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 5.333333333333333,
+              "numerical_object_pitch_um": 2.6666666666666665,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "D",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 1.3532218933105469,
+            "memory_peak_mib": 9.209102630615234,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 5.333333333333333,
+            "numerical_object_pitch_um": 2.6666666666666665,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.014129673815632257,
+            "object_sensitive_contrast": -0.21003341615551627,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.4826838999942993,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 5.333333333333333,
+              "object_plane_pixel_um": 2.6666666666666665,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.39266975060700965
+          }
+        },
+        "N192": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 7.08635225161755e-05,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 3.5087487745563025e-05,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.00015760500989775474,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N144"
+            }
+          },
+          "metrics": {
+            "grid_n": 192,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.037080320737535054,
+            "intensity_sum_photons_per_exposure": 85.43305897928076,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 4.0,
+              "is_numerical_reference": false,
+              "level_id": "N192",
+              "n": 192,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 4.0,
+              "numerical_object_pitch_um": 2.0,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "D",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 2.2132444381713867,
+            "memory_peak_mib": 16.223015785217285,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 4.0,
+            "numerical_object_pitch_um": 2.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.014128410871833325,
+            "object_sensitive_contrast": -0.21001447584880473,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.5165824000068824,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 4.0,
+              "object_plane_pixel_um": 2.0,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.39266977383364843
+          }
+        },
+        "N240": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 7.08605798668183e-05,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N192"
+            }
+          },
+          "metrics": {
+            "grid_n": 240,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.03707934458018927,
+            "intensity_sum_photons_per_exposure": 85.43080991275609,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 5.0,
+              "is_numerical_reference": true,
+              "level_id": "N240",
+              "n": 240,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 3.2,
+              "numerical_object_pitch_um": 1.6,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "D",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 3.3208303451538086,
+            "memory_peak_mib": 25.239968299865723,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 3.2,
+            "numerical_object_pitch_um": 1.6,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.01412782418128092,
+            "object_sensitive_contrast": -0.2100055421429052,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.56003729999793,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 3.2,
+              "object_plane_pixel_um": 1.6,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.3926697855840538
+          }
+        },
+        "N48": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0034820088289345312,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.0016254625064861677,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": null,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": null
+            }
+          },
+          "metrics": {
+            "grid_n": 48,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.03712101981646912,
+            "intensity_sum_photons_per_exposure": 85.52682965714484,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 1.0,
+              "is_numerical_reference": false,
+              "level_id": "N48",
+              "n": 48,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 16.0,
+              "numerical_object_pitch_um": 8.0,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "D",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 0.3685302734375,
+            "memory_peak_mib": 4.235507011413574,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 16.0,
+            "numerical_object_pitch_um": 8.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.014154779007064664,
+            "object_sensitive_contrast": -0.2104537153503396,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": {
+              "allclose_rtol_1e-7_atol_1e-9": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "runtime_s": 0.4480812999972841,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 16.0,
+              "object_plane_pixel_um": 8.0,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.392669190091383
+          }
+        },
+        "N96": {
+          "comparison": {
+            "finite_grid_reference": {
+              "object_response_relative_L2": 0.0007118524749576297,
+              "policy": {
+                "equation": "sqrt(sum((dI_N-dI_ref)^2*A_px))/sqrt(sum(dI_ref^2*A_px))",
+                "kind": "finite_grid_reference",
+                "qualification": "N_num=240 is the finest evaluated grid, not an independently proven asymptotic solution",
+                "source": "raw fixed-detector object response at N_num=240"
+              },
+              "raw_intensity_relative_L2": 0.00034250371184812317,
+              "reference_level": "N240"
+            },
+            "successive_grid": {
+              "object_response_relative_L2": 0.0027651372225212367,
+              "policy": {
+                "kind": "supplementary_diagnostic",
+                "source": "adjacent fixed-detector raw object-response maps"
+              },
+              "previous_level": "N48"
+            }
+          },
+          "metrics": {
+            "grid_n": 96,
+            "intensity_mean_photons_per_physical_pixel_exposure": 0.03708845628079871,
+            "intensity_sum_photons_per_exposure": 85.45180327096023,
+            "level": {
+              "camera_domain_um": 768.0,
+              "detector_n": 48,
+              "detector_pitch_um": 16.0,
+              "factor": 2.0,
+              "is_numerical_reference": false,
+              "level_id": "N96",
+              "n": 96,
+              "note": "physical detector ROI remains fixed; this field domain is sampled at explicit camera/object pitches and the centered ROI is mapped by exact area averaging onto the detector",
+              "numerical_camera_pitch_um": 8.0,
+              "numerical_object_pitch_um": 4.0,
+              "object_domain_um": 384.0,
+              "physical_sampling_window_um": 768.0,
+              "profile": "D",
+              "stock_object_pixel_um": 8.0
+            },
+            "memory_current_mib": 0.7381362915039062,
+            "memory_peak_mib": 5.290867805480957,
+            "model_settings": {
+              "camera_filter_fwhm_nm": 3.0,
+              "detector_noise": false,
+              "final_camera_collection_model": "uniform",
+              "nbar": 0.01,
+              "peak_normalization": false,
+              "seed": 20261010,
+              "target": "amplitude_step minus transparent"
+            },
+            "numerical_camera_pitch_um": 8.0,
+            "numerical_object_pitch_um": 4.0,
+            "object_response_rms_photons_per_physical_pixel_exposure": 0.014133503545607638,
+            "object_sensitive_contrast": -0.21009539074813396,
+            "physical_detector_fov_um": 768.0,
+            "physical_detector_pitch_um": 16.0,
+            "production_N48_parity": null,
+            "runtime_s": 0.46018159999948693,
+            "sampling_window_um": 768.0,
+            "spatial_mapping": {
+              "camera_pixel_um": 8.0,
+              "object_plane_pixel_um": 4.0,
+              "sigma_camera_um": 27.502145940518783,
+              "sigma_object_um": 13.751072970259392,
+              "signed_magnification": 2.0
+            },
+            "units": {
+              "coordinates": "um",
+              "intensity": "expected incident photons per physical pixel per exposure (pre-QE)",
+              "visibility": "dimensionless"
+            },
+            "visibility_mean": 0.392669668543809
+          }
+        }
+      }
+    }
+  },
+  "utc": "2026-10-20T08:38:20.672508+00:00"
+}

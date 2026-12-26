@@ -64,3 +64,7 @@ _fix_notebooks.py
 # Local manuscript redraws / lab raw (not part of GitHub release)
 article figures/
 
+
+/public_outputs/
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]

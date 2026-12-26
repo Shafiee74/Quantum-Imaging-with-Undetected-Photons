@@ -382,3 +382,14 @@
 "/verification/spatial/modes.py" -text
 "/verification/spatial/runner.py" -text
 "/verification/spatial/sweeps.py" -text
+"/evidence/figure4_final_layout_verified/figure4_stage2_2_four_architecture_edge/20261020T064303Z/figure4_stage2_2_arrays.npz" -text
+"/evidence/figure4_final_layout_verified/figure4_stage2_2_four_architecture_edge/20261020T064303Z/figure4_stage2_2_esf_profiles.csv" -text
+"/evidence/qiup_figure3_final_article_Mr Rajabi/qiup_figure3_final_article/CURRENT/data/figure3e_fixed_detector_grid_sensitivity_ABCD.csv" -text
+"/evidence/qiup_figure3_final_article_Mr Rajabi/qiup_figure3_final_article/CURRENT/data/figure3e_fixed_detector_maps.npz" -text
+"/evidence/qiup_figure3_final_article_Mr Rajabi/qiup_figure3_final_article/CURRENT/data/figure3e_fixed_detector_summary.json" -text
+"/replay_figure4.py" -text
+"/reproduce_public.py" -text
+"/tests/test_figure5_6_feedback.py" -text
+"/tests/test_publication_separate_panels.py" -text
+"/tools/public_figure6a.py" -text
+"/tools/public_figure6b.py" -text

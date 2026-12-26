@@ -1,5 +1,26 @@
 # Quantum Imaging with Undetected Photons — Final Upload Release `v3.4.2`
 
+## Public replay on a fresh checkout
+
+Use Python 3.10 and Git. From the repository root in Windows CMD run
+
+```cmd
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.frozen.txt
+.venv\Scripts\python.exe reproduce_public.py
+```
+
+The runner exports the Git index to a new directory, checks the release hashes, then runs the public scripts there. The run path is recorded in `public_outputs/last_run.txt`. On Windows a long checkout path can place the run in the temporary directory. Save the results before disk cleanup. Each step has a log. See `results.json` for execution status and `csv_deltas.json` for changes to packaged revision tables. A completed step only confirms execution.
+
+**Known mismatch.** A nonzero exit is expected for the current model versus the validated Figure 3(e) reference. Examine `public_outputs/grid/comparison.json` and `comparison.png` inside the run folder. The reference replay checks the original CSV and simulation maps against pinned hashes. The independent computation uses the current model at all five grid sizes. C and D show a substantial absolute intensity discrepancy. The reference is never substituted for computed results.
+
+- Figure 3(a-d) generates candidate panels. Figure 4 runs stages 1 and 2.2, checks all four response maps against archived simulation arrays, and uses the published magnification and ESF tables for rendering.
+- Figure 5(a) starts from published derived statistics. Figure 5(b) camera panels and experimental image processing require private recordings.
+- Figure 6(a) uses `python tools/public_figure6a.py --public` for the final frequency table and checks the simulated frequencies and center counts. The older historical comparison has a different target and remains approximate.
+- Figure 6(b) uses `python tools/public_figure6b.py` for the four simulated intensity crops. The experimental panels, TIFF-based contrast, and raw frame analysis are outside this run.
+- REV-06 and REV-07 run in the exported directory. Generated outputs do not overwrite the original release.
+
+
 > **Release identifier:** `GitHub_Final_Release_v3.4.2` (manuscript technologies-4751031).  
 > **Software release:** **3.4.2**
 
