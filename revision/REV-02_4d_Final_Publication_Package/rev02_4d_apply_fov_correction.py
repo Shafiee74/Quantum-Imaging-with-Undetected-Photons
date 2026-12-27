@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from camera.c_lab_display_zoom import export_zoom_config_from_setup, resolve_fixed_crop_window
-from setup_params import resolve_setup_selection
+from tools.figure6_setup import figure6_setup
 from tools.c_lab_figure6_lens_displacement_validation import EXP_ROOT, N, Z0_MM, group_tiffs, run_theory
 from tools.c_lab_figure6b_ring_extraction import PIXEL_MM
 from tools.c_lab_isolated_pilot import DeltaKCalibrationState, run_forward_case
@@ -94,7 +94,7 @@ def compute_common_half_px(records: list[dict]) -> int:
 
 
 def load_full_stacks(centers: dict) -> tuple[dict, dict, list[dict]]:
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     dk = DeltaKCalibrationState(mode="theory")
     ref = ref_from_T(np.ones((N, N), dtype=np.float32))
     I_ref = run_forward_case(setup.overridden(enable_lens_rings=True), ref, dk, grid_n=N)["I_plus"]

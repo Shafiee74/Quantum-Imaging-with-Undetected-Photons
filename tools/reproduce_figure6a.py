@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 import numpy as np
 
 from camera.c_lab_display_zoom import export_zoom_config_from_setup, resolve_fixed_crop_window
-from setup_params import resolve_setup_selection
+from tools.figure6_setup import figure6_setup
 from tools.c_lab_isolated_pilot import DeltaKCalibrationState, run_forward_case
 from tools.generate_c_lab_figure6a_manuscript import (
     analytical_frequency_cycles_per_mm,
@@ -34,7 +34,7 @@ EVAL_PAIRS = [30.0, 40.0, 60.0, 180.0]
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     dk = DeltaKCalibrationState(mode="theory")
     ref = ref_from_T(np.ones((N, N), dtype=np.float32))
     case0 = run_forward_case(setup.overridden(enable_lens_rings=True), ref, dk, grid_n=N)

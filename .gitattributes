@@ -438,3 +438,6 @@
 "/tools/generate_c_lab_figure5b_manuscript.py" -text
 "/tools/recover_c_lab_rabbit70_mask.py" -text
 "/tests/test_figure3c_manuscript_candidate.py" -text
+"/tests/test_paper_grid_and_relay.py" -text
+"/tools/figure3e_paper.py" -text
+"/tools/figure6_setup.py" -text

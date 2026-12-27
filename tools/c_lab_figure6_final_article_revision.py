@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.gridspec import GridSpec
 
-from setup_params import resolve_setup_selection
+from tools.figure6_setup import figure6_setup
 from tools.c_lab_figure6_final_article import (
     DPI_PNG,
     MM_WIDTH,
@@ -492,7 +492,7 @@ def run(output: Path | None = None) -> Path:
     apply_publication_graphics_style()
 
     theory, exp, _, _ = load_transverse()
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     hints_th = {dx: theory_kappa_cycles_per_mm(dx, setup) for dx in TRANS_DX_UM}
 
     th_raw, th_norm = extract_series(theory, dx_list=list(TRANS_DX_UM), k_hints=hints_th, normal_ref_dx=40.0)
@@ -718,7 +718,7 @@ def run_6a_only(output: Path | None = None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     setup_matplotlib_pub()
     apply_publication_graphics_style()
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     theory, exp, _, _ = load_transverse()
     hints_th = {dx: theory_kappa_cycles_per_mm(dx, setup) for dx in TRANS_DX_UM}
     th_raw, _ = extract_series(theory, dx_list=list(TRANS_DX_UM), k_hints=hints_th, normal_ref_dx=40.0)

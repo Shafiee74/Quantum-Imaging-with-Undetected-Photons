@@ -23,6 +23,7 @@ import numpy as np
 
 from camera.c_lab_display_zoom import export_zoom_config_from_setup, resolve_fixed_crop_window
 from optics import idler_lens_misalignment_phase_map
+from tools.figure6_setup import figure6_setup
 from setup_params import equivalent_wavelength_nm, resolve_setup_selection
 from tools.c_lab_figure6_lens_displacement_validation import N, PIXEL_UM, run_theory
 from tools.c_lab_figure6b_publication_helpers import Z_EFF_MM, Z_STAGE_MM, array_sha256
@@ -123,7 +124,7 @@ def run(output: Path | None = None) -> Path:
     out = output or EVIDENCE_ROOT / utc_stamp()
     out.mkdir(parents=True, exist_ok=True)
 
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     dk = DeltaKCalibrationState(mode="theory")
     ref = ref_from_T(np.ones((N, N), dtype=np.float32))
     I_ref = run_forward_case(setup.overridden(enable_lens_rings=True), ref, dk, grid_n=N)["I_plus"]

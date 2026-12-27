@@ -7,7 +7,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from camera.c_lab_display_zoom import export_zoom_config_from_setup, resolve_fixed_crop_window
-from setup_params import resolve_setup_selection
+from tools.figure6_setup import figure6_setup
 from tools.c_lab_figure6_lens_displacement_validation import AXIAL_DZ_MM, N, run_theory
 from tools.c_lab_isolated_pilot import DeltaKCalibrationState, run_forward_case
 from tools.z2.physics import ref_from_T
@@ -21,7 +21,7 @@ def main():
     publication = ROOT / "revision/REV-02_4d_Final_Publication_Package"
     output = ROOT / "public_outputs/axial"
     output.mkdir(parents=True, exist_ok=True)
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     print(
         "resolved",
         "profile C_lab",
@@ -32,7 +32,7 @@ def main():
         "port_yaml", setup.detector_output_port,
         "figure6b_port", "I_plus",
         "figure6b_delta_L_mm", 0.0,
-        "unity_relay_override", False,
+        "unity_relay_override", True,
         "pass_factor", 2,
         "mechanical_dz_mm", list(AXIAL_DZ_MM),
     )

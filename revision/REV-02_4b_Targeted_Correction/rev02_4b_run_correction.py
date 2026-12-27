@@ -27,6 +27,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from camera.c_lab_display_zoom import export_zoom_config_from_setup, resolve_fixed_crop_window
+from tools.figure6_setup import figure6_setup
 from setup_params import equivalent_wavelength_nm, idler_lens_equivalent_propagation_um, internal_camera_sampling_pixel_um, resolve_setup_selection
 from tools.c_lab_figure6_lens_displacement_validation import EXP_ROOT, N, Z0_MM, group_tiffs, mean_stack, run_theory
 from tools.c_lab_figure6b_ring_extraction import (
@@ -247,7 +248,7 @@ def spacing_stats(radii_mm: list[float]) -> dict[str, float]:
 def main() -> None:
     hash_before = {str(p.relative_to(ROOT)): sha256_file(p) for p in PROTECTED if p.is_file()}
 
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     write_analytical_md(setup)
     asm_rows = run_asm_table()
 

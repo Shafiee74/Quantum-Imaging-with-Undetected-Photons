@@ -129,7 +129,19 @@ def _validate_generic_setup(profile: str) -> None:
         raise RuntimeError(f"{profile}: final camera collection must remain uniform")
 
 
-def _simulate_level(profile: str, n_num: int) -> dict[str, Any]:
+def _grid_settings(setup, profile, historical):
+    """October 20 grid only. Never change current defaults or REV06 settings."""
+    if not historical or profile not in ("C", "D"):
+        return setup, 1.0
+    # The October single-crystal YAML used 84.3 C and a half-combiner
+    # readout. Convert both ports before any metrics, never fit a scale.
+    return setup.overridden(
+        T_pm0_NL1_C=84.3, T_pm0_NL2_C=84.3, T_pm_C=84.3,
+        T_crystal_NL1_C=84.3, T_crystal_NL2_C=84.3, T_crystal_C=84.3,
+    ), 0.5
+
+
+def _simulate_level(profile: str, n_num: int, *, historical=False) -> dict[str, Any]:
     _validate_generic_setup(profile)
     level = build_fixed_fov_levels(
         profile,
@@ -137,7 +149,8 @@ def _simulate_level(profile: str, n_num: int) -> dict[str, Any]:
         n_cam=N_DETECTOR,
         hardware_pixel_um=DETECTOR_PITCH_UM,
     )[0]
-    state = quiet_state(setup_for_fixed_fov(level), nbar=NBAR)
+    setup, scale = _grid_settings(setup_for_fixed_fov(level), profile, historical)
+    state = quiet_state(setup, nbar=NBAR)
     clear = build_target("transparent", n_num, pixel_um=level.object_pixel_um)
     step = build_target("amplitude_step", n_num, pixel_um=level.object_pixel_um)
     clear_result = simulate_forward(
@@ -147,15 +160,15 @@ def _simulate_level(profile: str, n_num: int) -> dict[str, Any]:
         step.to_simulation_reference(), state, seed=SEED + 1, detector_noise=False
     )
 
-    clear_detector = _detectorize(intensity_map_from_result(clear_result))
-    step_detector = _detectorize(intensity_map_from_result(step_result))
+    clear_detector = scale * _detectorize(intensity_map_from_result(clear_result))
+    step_detector = scale * _detectorize(intensity_map_from_result(step_result))
     response = step_detector - clear_detector
 
     # Form visibility after area-averaging the two physical output ports.  This
     # reproduces the detector observable; averaging a precomputed visibility
     # ratio would be a different operation.
-    plus_detector = _detectorize(step_result.frames_plus[0])
-    minus_detector = _detectorize(step_result.frames_minus[0])
+    plus_detector = scale * _detectorize(step_result.frames_plus[0])
+    minus_detector = scale * _detectorize(step_result.frames_minus[0])
     visibility = np.abs(plus_detector - minus_detector) / (
         plus_detector + minus_detector + 1.0e-15
     )
@@ -170,15 +183,15 @@ def _simulate_level(profile: str, n_num: int) -> dict[str, Any]:
     }
 
 
-def _production_parity(profile: str, fixed_n48: np.ndarray) -> dict[str, Any]:
+def _production_parity(profile: str, fixed_n48: np.ndarray, *, historical=False) -> dict[str, Any]:
     legacy_level = build_explicit_n_ladder(profile, (48,), n_mid=48)[0]
-    legacy_setup = setup_for_level(profile, legacy_level)
+    legacy_setup, scale = _grid_settings(setup_for_level(profile, legacy_level), profile, historical)
     target = build_target("amplitude_step", 48, pixel_um=legacy_level.pixel_um)
     state = quiet_state(legacy_setup, nbar=NBAR)
     result = simulate_forward(
         target.to_simulation_reference(), state, seed=SEED + 1, detector_noise=False
     )
-    legacy = intensity_map_from_result(result)
+    legacy = scale * intensity_map_from_result(result)
     diff = np.asarray(fixed_n48) - np.asarray(legacy)
     rel = _relative_l2(fixed_n48, legacy)
     passed = bool(np.allclose(fixed_n48, legacy, rtol=1.0e-7, atol=1.0e-9))
@@ -310,16 +323,18 @@ def _validated_reference_evidence(data_dir: Path) -> dict[str, Any]:
 
 
 def generate_fixed_detector_evidence(
-    data_dir: Path, *, replay_current_model: bool = False
+    data_dir: Path, *, replay_current_model: bool = False, historical: bool = False
 ) -> dict[str, Any]:
     """Write evidence; publication defaults to the validated raw-map reference."""
     data_dir.mkdir(parents=True, exist_ok=True)
-    if not replay_current_model:
+    if historical and replay_current_model:
+        raise ValueError("Select exactly one forward configuration")
+    if not (replay_current_model or historical):
         return _validated_reference_evidence(data_dir)
     computed: dict[str, dict[int, dict[str, Any]]] = {}
     for profile in EXECUTION_ORDER:
         computed[profile] = {
-            n: _simulate_level(profile, n) for n in N_NUM_LEVELS
+            n: _simulate_level(profile, n, historical=historical) for n in N_NUM_LEVELS
         }
 
     rows: list[dict[str, Any]] = []
@@ -329,7 +344,7 @@ def generate_fixed_detector_evidence(
         by_n = computed[profile]
         response_ref = by_n[N_REFERENCE]["response"]
         intensity_ref = by_n[N_REFERENCE]["intensity"]
-        parity = _production_parity(profile, by_n[48]["intensity"])
+        parity = _production_parity(profile, by_n[48]["intensity"], historical=historical)
         previous_response: np.ndarray | None = None
         level_summaries: dict[str, Any] = {}
         for n_num in N_NUM_LEVELS:
@@ -345,7 +360,9 @@ def generate_fixed_detector_evidence(
             )
             left = float(np.mean(intensity[:, : N_DETECTOR // 2]))
             right = float(np.mean(intensity[:, N_DETECTOR // 2 :]))
-            contrast = (right - left) / (right + left)
+            # The archived contrast column uses the same denominator guard
+            # as the visibility map. This does not enter the plotted L2.
+            contrast = (right - left) / (right + left + (1e-15 if historical else 0.0))
             row = {
                 "configuration": profile,
                 "N_num": n_num,
@@ -466,6 +483,7 @@ def generate_fixed_detector_evidence(
             "seed": SEED,
             "nbar": NBAR,
         },
+        "grid_convention": "October 20 C/D 84.3 C, half scale" if historical else "production",
         "execution_order": list(EXECUTION_ORDER),
         "overall_interpretation": "finite_grid_sensitivity_not_asymptotic_convergence",
         "profiles": profile_summaries,

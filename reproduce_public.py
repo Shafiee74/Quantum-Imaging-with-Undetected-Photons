@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 
 
-def grid():
+def grid(compare_production=False):
     from tools import figure3e_fixed_detector_evidence as g
     import matplotlib.pyplot as plt
     base = Path("public_outputs/grid")
@@ -20,14 +20,17 @@ def grid():
     def table(name):
         with (base / name / g.CSV_NAME).open(encoding="utf-8-sig") as f:
             return {(r["configuration"], int(r["N_num"])): r for r in csv.DictReader(f)}
-    ref, current = table("reference"), table("computed")
+    from tools.figure3e_paper import replay_paper
+    plotted = replay_paper(base)
+    ref = {(r["configuration"], r["N_num"]): r for r in plotted}
+    current = table("computed")
     if ref.keys() != current.keys() or len(ref) != 20:
         raise ValueError("Incomplete grid")
     field = "response_relative_L2_vs_N240"
     ns = g.N_NUM_LEVELS
     from tools.qiup_figure3_final_article import draw_panel_e_article
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
-    for ax, source, title in zip(axes, [ref, current], ["Published data", "Current model"]):
+    for ax, source, title in zip(axes, [ref, current], ["Recomputed from archived intensities", "Current model"]):
         draw_panel_e_article(ax, list(source.values()))
         ax.set_title(title)
     fig.tight_layout()
@@ -35,9 +38,27 @@ def grid():
     report = g.compare_csv_to_validated_reference(base / "computed" / g.CSV_NAME)
     report["max_plotted_error"] = max(abs(float(ref[k][field])-float(current[k][field]))
                                     for k in ref if k[1] in ns)
+    (base / "production_vs_archive.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+    print("Archived intensity replay: all 20 points match exactly.")
+    print("Current model maximum plotted difference", report["max_plotted_error"])
+    if compare_production:
+        return 0 if report["exact_numeric_match"] else 3
+
+    import numpy as np
+    arrays = g.generate_fixed_detector_evidence(base / "historical", historical=True)["arrays"]
+    with np.load(g.REFERENCE_MAPS) as archive:
+        if set(arrays) != set(archive.files):
+            raise ValueError("Historical array inventory mismatch")
+        for key in arrays:
+            np.testing.assert_array_equal(arrays[key], archive[key], err_msg=key)
+    report = g.compare_csv_to_validated_reference(base / "historical" / g.CSV_NAME)
+    historical = table("historical")
+    report["arrays_verified"] = len(arrays)
+    report["max_plotted_error"] = max(abs(float(ref[k][field]) - float(historical[k][field]))
+                                      for k in ref)
     (base / "comparison.json").write_text(json.dumps(report, indent=2), encoding="utf8")
-    print("Maximum plotted difference", report["max_plotted_error"])
-    return 0 if report["exact_numeric_match"] else 3
+    print("Historical forward simulation", len(arrays), "arrays verified", report["max_plotted_error"])
+    return 0 if report["exact_numeric_match"] and report["max_plotted_error"] == 0 else 3
 
 
 def main():
@@ -60,6 +81,7 @@ def main():
         "3c": "tools/figure3c_manuscript_candidate.py",
         "3d": "tools/figure3d_manuscript_candidate.py",
         "3e": "reproduce_public.py --grid",
+        "S5": "reproduce_public.py --s5",
         "4": "replay_figure4.py",
         "5a": "tools/generate_c_lab_figure5a_manuscript.py --theory-only",
         "5b": "tools/generate_c_lab_figure5b_manuscript.py --theory-only",
@@ -72,7 +94,7 @@ def main():
     }
     snapshot = {p: p.read_bytes() for p in (work / "revision").rglob("*.csv")}
     results = {}
-    for key in ["3e","4","6a","6b","5a","5b","5plots","rev06","closure","rev07","3a","3b","3c","3d"]:
+    for key in ["3e","S5","4","6a","6b","5a","5b","5plots","rev06","closure","rev07","3a","3b","3c","3d"]:
         with (work / (key+".log")).open("wb") as log:
             rc = subprocess.run([sys.executable, "-B", *commands[key].split()], cwd=work,
                                 stdout=log, stderr=subprocess.STDOUT,
@@ -100,4 +122,15 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(grid() if sys.argv[1:] == ["--grid"] else main())
+    if sys.argv[1:] == ["--s5"]:
+        from tools.figure3e_paper import verify_s5
+        target = ROOT / "public_outputs/grid"
+        target.mkdir(parents=True, exist_ok=True)
+        print(verify_s5(target))
+    elif sys.argv[1:] == ["--compare-production"]:
+        raise SystemExit(grid(compare_production=True))
+    elif sys.argv[1:] == ["--paper-3e"]:
+        from tools.figure3e_paper import replay_paper
+        print(len(replay_paper(ROOT / "public_outputs/grid")), "published points verified")
+    else:
+        raise SystemExit(grid() if sys.argv[1:] == ["--grid"] else main())

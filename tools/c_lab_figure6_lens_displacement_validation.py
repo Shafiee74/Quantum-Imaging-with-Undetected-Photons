@@ -26,6 +26,7 @@ import tifffile
 from matplotlib.gridspec import GridSpec
 
 from camera.c_lab_display_zoom import export_zoom_config_from_setup, resolve_fixed_crop_window
+from tools.figure6_setup import figure6_setup
 from setup_params import equivalent_wavelength_nm, idler_lens_equivalent_propagation_um, resolve_setup_selection
 from tools.c_lab_isolated_pilot import DeltaKCalibrationState, run_forward_case
 from tools.c_lab_rabbit_object_orientation_correction import DISPLAY_ROT90_K, N
@@ -241,7 +242,7 @@ def run(output: Path | None = None) -> Path:
     supp_t.mkdir(parents=True, exist_ok=True)
     supp_a.mkdir(parents=True, exist_ok=True)
 
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     dk = DeltaKCalibrationState(mode="theory")
     ref_clear = ref_from_T(np.ones((N, N), dtype=np.float32))
     I_ref = run_forward_case(
@@ -481,7 +482,7 @@ def run(output: Path | None = None) -> Path:
 
 ## Applicability vs Hochrainer et al. (2017)
 - Reference two-crystal / 4f idler lens formulas are **conceptual benchmarks** only.
-- C_lab uses **single-crystal double-pass Michelson**; production implements pass factor 2 and C_lab focal lengths (f_u = f_c = 150 mm, Mi = 2 display path unchanged).
+- C_lab uses **single-crystal double-pass Michelson**; production implements pass factor 2 and C_lab focal lengths (f_u = f_c = 150 mm, Mi = Ms = 1 for Figure 6).
 
 ## Experimental axis verification
 - **T drift** folders: transverse stage coordinate (absolute mm in filenames); reference **x₀ = 4.340 mm** → Δx in µm.

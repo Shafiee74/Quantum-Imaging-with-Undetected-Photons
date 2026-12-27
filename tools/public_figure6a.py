@@ -44,7 +44,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import optics
-from setup_params import resolve_setup_selection
+from tools.figure6_setup import figure6_setup
 from tools.c_lab_figure6_lens_displacement_validation import TRANS_DX_UM, X0_MM, group_tiffs
 from tools.c_lab_isolated_pilot import DeltaKCalibrationState
 from tools.c_lab_figure6a_center_spacing import signal_mask
@@ -361,7 +361,7 @@ def run_compute(*, include_exp_images: bool = False) -> dict[str, Any]:
     COMPUTED_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    setup = resolve_setup_selection("C_lab")
+    setup = figure6_setup()
     print(
         "resolved",
         "profile C_lab",
@@ -373,7 +373,7 @@ def run_compute(*, include_exp_images: bool = False) -> dict[str, Any]:
         "port_yaml", setup.detector_output_port,
         "figure6a_port", THEORY_OUTPUT_PORT,
         "operating_phase_rad", OPERATING_PHASE_RAD,
-        "unity_relay_override", False,
+        "unity_relay_override", True,
     )
     dk = DeltaKCalibrationState(mode="theory")
     theory = {float(dx): run_theory_iminus(setup, dk, dx_um=float(dx)) for dx in TRANS_DX_UM}

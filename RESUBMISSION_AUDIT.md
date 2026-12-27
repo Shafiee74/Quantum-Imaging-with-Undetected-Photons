@@ -12,7 +12,7 @@ python tools/generate_c_lab_figure5b_manuscript.py --theory-only
 python tools/c_lab_figure5_publication.py --metrics-only --figure5a --figure5b-simulation-row --s-contrast-a
 ```
 
-The first two commands compute new intensities for the registered C_lab_rabbit70 profile (2 mm, Mi = Ms = 1, zero path offset, I-minus). They check the 181 phase samples, four exact quadratures and four simulation crops against reproducibility/figure5. The third command redraws the publication plots from stored inputs. The measured images remain private. The independent Y1 C_lab profile retains Mi = 2 for Figure 6.
+The first two commands compute new intensities for the registered C_lab_rabbit70 profile (2 mm, Mi = Ms = 1, zero path offset, I-minus). They check the 181 phase samples, four exact quadratures and four simulation crops against reproducibility/figure5. The third command redraws the publication plots from stored inputs. The measured images remain private. Figure 6 uses a dedicated no-object override with Mi = Ms = 1 (Table 1 and Table S2). The independent Y1 C_lab default retains Mi = 2.
 
 Use the REV12.6 full contrast 0.4093499443 and four-position contrast 0.4087290382 for comparison with the updated package. The former half-scale reference (about 0.4083) differs. The comparison JSON reports historical_status separately. REV-03.4 scripts are historical and may overwrite the updated Fig 5a.pdf if run in place. Use a disposable checkout for those scripts.
 
@@ -43,7 +43,7 @@ Run `python tools/audit_axial_curvature.py PRIVATE_TIFF_DIRECTORY` locally. At r
 
 ## Crystal and remaining limits
 
-C_lab double-blur uses 2 mm. The 10 mm single-blur default does not establish installed length. At mismatch 1090.551 per metre, sinc squared of half the mismatch times length is 0.66136 versus 0.01833 (unnormalized sinc). Confirm with a part record. Figure 3e still has small C/D relative L2 discrepancies (about 1.52e-6 and 6.62e-7). Experimental images remain private. Public plots from summaries do not constitute raw-data replication.
+C_lab double-blur uses 2 mm. The 10 mm single-blur default does not establish installed length. At mismatch 1090.551 per metre, sinc squared of half the mismatch times length is 0.66136 versus 0.01833 (unnormalized sinc). Confirm with a part record. Figure 3e reproduces under the reconstructed historical C/D convention of 84.3 C and half-scale port intensities. Disclose the exception to the 83.7 C production profiles in the caption and S4.5. See README for the separate production comparison. Experimental images remain private. Public plots from summaries do not constitute raw-data replication.
 
 ### Follow-up checks
 
