@@ -336,8 +336,8 @@ def run(output: Path | None = None) -> Path:
 2. Δx = 0 in quantitative graph — **yes**
 3. Y-axis definition — **{plot_note}** (see CSV for absolute and induced columns)
 4. Baseline subtraction — vector Δf relative to Δx=0 per modality; used in main panel if orientation tracking OK ({use_induced})
-5. Figure 6(b) theory — doubled-equivalent-defocus I+ matching `{APPROVED_6B.name}`
-6. Figure 6(b) labels — Δz_eff only
+5. Figure 6(b) theory — mechanical Δz I+ matching `{APPROVED_6B.name}`
+6. Figure 6(b) labels — mechanical Δz = 0, 4.800, 7.160, 11.620 mm
 7. Figure 6(b) — eight image panels only
 8. TIFFs unchanged — mean stacks only
 9. Production physics — not modified

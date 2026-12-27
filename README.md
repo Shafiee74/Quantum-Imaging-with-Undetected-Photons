@@ -1,6 +1,22 @@
 # Quantum Imaging with Undetected Photons — Final Upload Release `v3.4.2`
 
-## Optional Rabbit70 reconstruction
+## REV12.6 Figure 5 reproduction
+
+Use the following commands at the repository root. Outputs go to `public_outputs/figure5`.
+
+```cmd
+python tools/generate_c_lab_figure5a_manuscript.py --theory-only
+python tools/generate_c_lab_figure5b_manuscript.py --theory-only
+python tools/c_lab_figure5_publication.py --metrics-only --figure5a --figure5b-simulation-row --s-contrast-a
+```
+
+The first two commands compute new intensities for the registered C_lab_rabbit70 profile (2 mm, Mi = Ms = 1, zero path offset, I-minus). They check the 181 phase samples, four exact quadratures and four simulation crops against reproducibility/figure5. The third command redraws the publication plots from stored inputs. The measured images remain private. The independent Y1 C_lab profile retains Mi = 2 for Figure 6.
+
+Use the REV12.6 full contrast 0.4093499443 and four-position contrast 0.4087290382 for comparison with the updated package. The former half-scale reference (about 0.4083) differs. The comparison JSON reports historical_status separately. REV-03.4 scripts are historical and may overwrite the updated Fig 5a.pdf if run in place. Use a disposable checkout for those scripts.
+
+The new float32 mask is pixel-identical to the frozen uint8 mask in evidence/rabbit70. Their file hashes differ. This establishes raster equality only.
+
+## Historical October diagnostic
 
 From the repository root run these commands individually.
 
@@ -23,7 +39,7 @@ The first row checks the archived October run. The second row drives the simulat
 
 ## Review status
 
-See [resubmission checks](RESUBMISSION_AUDIT.md) before interpreting Figures 5 and 6. The published Figure 5 curve uses archived coefficients. To run the current forward sensitivity and the frame analysis use `python tools/check_figure5_relay.py` and `python tools/check_frame_drift.py`.
+See [resubmission checks](RESUBMISSION_AUDIT.md) before interpreting Figures 5 and 6. The earlier REV-03.4 curve uses archived coefficients. To run the current forward sensitivity and the frame analysis use `python tools/check_figure5_relay.py` and `python tools/check_frame_drift.py`.
 
 ## Public replay on a fresh checkout
 
@@ -40,7 +56,7 @@ The runner exports the Git index to a new directory, checks the release hashes, 
 **Known mismatch.** A nonzero exit is expected for the current model versus the validated Figure 3(e) reference. Examine `public_outputs/grid/comparison.json` and `comparison.png` inside the run folder. The reference replay checks the original CSV and simulation maps against pinned hashes. The independent computation uses the current model at all five grid sizes. A and B reproduce the plotted relative errors. For single-crystal C and D the integrated intensities are twice the archived values to rounding precision, consistent with the physical double-pass intensity replacing the half-combiner convention in optics.py. A constant scale cancels from relative L2. The actual maximum changes in the plotted values are 1.52215e-6 (C) and 6.61748e-7 (D). Thus Figure 3(e) is slightly affected. The cause of the residual is unresolved. The reference is never substituted for computed results.
 
 - Figure 3(a-d) generates candidate panels. Figure 4 runs stages 1 and 2.2, checks all four response maps against archived simulation arrays, and uses the published magnification and ESF tables for rendering.
-- Figure 5(a) starts from published derived statistics. Figure 5(b) camera panels and experimental image processing require private recordings.
+- Figure 5(a) runs the Rabbit70 forward model and compares derived statistics. Figure 5(b) camera panels and experimental image processing require private recordings.
 - Figure 6(a) uses `python tools/public_figure6a.py --public` for the final frequency table and checks the simulated frequencies and center counts. The older historical comparison has a different target and remains approximate.
 - Figure 6(b) uses `python tools/public_figure6b.py` for the four simulated intensity crops. The experimental panels, TIFF-based contrast, and raw frame analysis are outside this run.
 - REV-06 and REV-07 run in the exported directory. Generated outputs do not overwrite the original release.
@@ -270,7 +286,7 @@ python revision/REV-06_3b_Final_Scientific_Closure/rev06_3b_run_closure.py
 python revision/REV-07_4_Final_Spatial_Transfer_Closure/rev07_4_execute.py
 ```
 
-3. REV-03.4 Figure 5(a) publication update from derived CSVs
+3. Historical only, run in a disposable checkout. REV-03.4 Figure 5(a) publication update from derived CSVs
 
 ```text
 python revision/REV-03_4_Figure5_Publication_Update/rev03_4_publication_update.py --replot-only

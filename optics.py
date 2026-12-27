@@ -2545,11 +2545,16 @@ def far_field_signal_marginal_from_spdc(
 
 
 def _physical_far_field_signal_marginal_enabled(setup: SetupParams) -> bool:
-    """Scope the new marginal to the audited laboratory C far-field profile."""
+    """Scope the physical marginal to audited C_lab far-field profiles."""
+    sid = str(getattr(setup, "setup_id", ""))
     return (
         normalize_imaging_mode(getattr(setup, "imaging_mode", None))
         == IMAGING_MODE_FAR
-        and str(getattr(setup, "setup_id", "")) == "config_c_lab_v1"
+        and sid
+        in {
+            "config_c_lab_v1",
+            "config_c_lab_joint_spdc_rabbit70_v1",
+        }
         and getattr(setup, "architecture_propagation_model", None)
         == ARCHITECTURE_PROPAGATION_COMPLEX_V1
     )

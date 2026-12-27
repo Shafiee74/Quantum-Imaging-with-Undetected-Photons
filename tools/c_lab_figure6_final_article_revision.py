@@ -643,11 +643,10 @@ used. Peak candidates, ambiguity flags, continuity selections, and spectra are
 provided in the accompanying evidence. The simulation–experiment mismatch at
 180 µm is retained and is not fitted away.
 
-**(b)** Axial-defocus images are labeled with both the mechanical stage travel
-$\Delta z_{\mathrm{stage}}$ and the derived effective displacement
-$\Delta z_{\mathrm{eff}}=2\Delta z_{\mathrm{stage}}$. The mechanical travel is
-supplied to the forward model once and its double-pass phase factor is applied
-once. Lower panels show maximum-normalized annular-mean radial profiles (each
+**(b)** Axial-defocus images are labeled with the mechanical stage travel
+$\Delta z$ = 0, 4.800, 7.160, and 11.620 mm. The mechanical travel is
+supplied to the forward model once as $\Delta z_{\mathrm{um}}=\Delta z_{\mathrm{mm}}\times 1000$
+and the double-pass phase factor is applied once. Lower panels show maximum-normalized annular-mean radial profiles (each
 frame or deterministic simulated image is divided by its own radial-profile
 maximum; no min–max or complementary transformation is used). Experimental
 bands are ±1 SEM across the TIFF frames at each setting; the deterministic
@@ -692,7 +691,7 @@ The prior method used **2D FFT vector subtraction** with an orientation branch f
 - **Quantity plotted:** displacement-induced fringe spatial frequency (cycles/mm)
 - **Simulation induced (cycles/mm):** {[r['k_induced_cycles_per_mm'] for r in th_rows]}
 - **Experimental induced (cycles/mm):** {[r['k_induced_cycles_per_mm'] for r in ex_rows]}
-- **Figure 6(b) phase convention:** mechanical Δz_stage enters once; production pass_factor=2 supplies the double pass; labels show Δz_eff=2Δz_stage.
+- **Figure 6(b) phase convention:** mechanical Δz enters once as `dz_um = delta_z_mm × 1000`; production pass_factor=2 supplies the double pass.
 - **Image sources:** simulation arrays from the production forward model; experimental arrays from measured TIFF stacks.
 - **PRODUCTION_PHYSICS_MODIFIED:** NO
 """,

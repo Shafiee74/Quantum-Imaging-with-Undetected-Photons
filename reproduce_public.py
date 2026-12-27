@@ -61,7 +61,9 @@ def main():
         "3d": "tools/figure3d_manuscript_candidate.py",
         "3e": "reproduce_public.py --grid",
         "4": "replay_figure4.py",
-        "5a": "revision/REV-03_4_Figure5_Publication_Update/rev03_4_publication_update.py",
+        "5a": "tools/generate_c_lab_figure5a_manuscript.py --theory-only",
+        "5b": "tools/generate_c_lab_figure5b_manuscript.py --theory-only",
+        "5plots": "tools/c_lab_figure5_publication.py --metrics-only --figure5a --figure5b-simulation-row --s-contrast-a",
         "6a": "tools/public_figure6a.py --public",
         "6b": "tools/public_figure6b.py",
         "rev06": "revision/REV-06_3b_Final_Scientific_Closure/rev06_3b_execute.py",
@@ -70,7 +72,7 @@ def main():
     }
     snapshot = {p: p.read_bytes() for p in (work / "revision").rglob("*.csv")}
     results = {}
-    for key in ["3e","4","6a","6b","5a","rev06","closure","rev07","3a","3b","3c","3d"]:
+    for key in ["3e","4","6a","6b","5a","5b","5plots","rev06","closure","rev07","3a","3b","3c","3d"]:
         with (work / (key+".log")).open("wb") as log:
             rc = subprocess.run([sys.executable, "-B", *commands[key].split()], cwd=work,
                                 stdout=log, stderr=subprocess.STDOUT,

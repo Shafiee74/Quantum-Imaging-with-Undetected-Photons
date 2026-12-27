@@ -1,0 +1,50 @@
+{
+  "object_id": "c_lab_rabbit70",
+  "profile": "C_lab_rabbit70",
+  "setup_id": "config_c_lab_joint_spdc_rabbit70_v1",
+  "physical_width_mm": 4.732,
+  "physical_height_mm": 5.681,
+  "pixel_um": 13.0,
+  "grid_n": 1024,
+  "raster_width_px": 364,
+  "raster_height_px": 438,
+  "raster_width_mm_from_pitch": 4.732,
+  "raster_height_mm_from_pitch": 5.694,
+  "center_note": "Object is stored on the 1024 x 1024, 13 um object-plane grid. Physical width/height 4.732 x 5.681 mm are the frozen author values. Raster height 438 px at 13 um equals 5.694 mm.",
+  "binary_convention_current_yaml": "Current Rabbit70 YAML remains transmissive, object_interaction_count=2. Numeric physical parameters were not changed.",
+  "binary_convention_october28_metrics": "October 28 metrics recorded 1=reflective rabbit, 0=blocked background, one reflection.",
+  "ones": 101762,
+  "zeros": 946814,
+  "bbox": {
+    "col_min": 330,
+    "col_max": 693,
+    "row_min": 293,
+    "row_max": 730,
+    "width_px": 364,
+    "height_px": 438
+  },
+  "y1_silhouette_source": {
+    "path": "evidence/taskY1_rabbit_ground_truth/data/frozen/mask_rabbit.npy",
+    "sha256": "2302a5e97c352a92c812c8f83c84d4f7d21b9157e05c7fa712f88c4dc2590683",
+    "role": "shape provenance only; Y1 caliper aperture 7.285 x 9.850 mm remains independent"
+  },
+  "scale_rule": "70 percent of the largest isotropic physical scale whose predicted camera projection fits the signal 10-percent-peak support, with independent idler containment.",
+  "signed_geometrical_magnification_ms1_mi1": -0.5225806451612903,
+  "frozen_original_file": {
+    "expected_path": "object_maps/data/c_lab_rabbit70/mask_rabbit70.npy",
+    "expected_sha256": "fe4f7dc50f0a9847a9f799f7e08b144e1d56bbcb3773659760194568675b8bc6",
+    "recovered": true,
+    "status": "VERIFIED_SHA256_AND_PIXELS",
+    "recovered_path": "evidence/rabbit70/mask_rabbit70.npy"
+  },
+  "recovered_geometry_matched_raster": {
+    "source_npz": "october28/baseline_original/baseline_original_arrays.npz",
+    "source_npz_sha256": "edeb178c0a2e0a9f07aec0bb5d8e8e73c5067b61137c6daacccd9edd7d40bcf7",
+    "source_key": "mask_rabbit70",
+    "array_dtype": "float32",
+    "array_sha256": "6d7e20153d4aa7c9ff8098a363a3be2e06b23e3d7cc3f3fb0e16fea9c114762e",
+    "staged_file": "object_maps/data/c_lab_rabbit70/mask_rabbit70.npy",
+    "staged_file_sha256": "e4156572e1d2aee40fd9b9189dcf9e7f62237087c2274fe5da5c5ee299f55931",
+    "note": "The float32 raster matches the frozen uint8 mask pixel for pixel. File hashes differ by serialization."
+  }
+}

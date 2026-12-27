@@ -1,0 +1,9 @@
+condition,phase_folder,mirror_um,mean_adu,sem_adu,n_note
+no_object,0,0,21287.57118902726,405.0741665988394,accepted primary mean
+no_object,pi2,25,22753.597678843944,654.6787814000805,duplicate-frame exclusion
+no_object,pi,50,40286.46576985637,1144.3788025900265,accepted primary mean
+no_object,3pi2,75,27095.236915236354,2468.4219086776507,accepted primary mean
+rabbit,0,0,28591.678344669064,245.0867413258733,accepted primary mean
+rabbit,pi2,25,31552.029062598784,500.8823203945135,accepted primary mean
+rabbit,pi,50,41327.75524709384,340.61914021881563,accepted primary mean
+rabbit,3pi2,75,36166.148250026694,432.17488764343517,accepted primary mean

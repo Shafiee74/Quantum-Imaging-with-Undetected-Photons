@@ -129,7 +129,7 @@ def run(output: Path | None = None) -> Path:
     I_ref = run_forward_case(setup.overridden(enable_lens_rings=True), ref, dk, grid_n=N)["I_plus"]
     _, bounds = resolve_fixed_crop_window(np.asarray(I_ref, dtype=np.float64), export_zoom_config_from_setup(setup))
 
-    z_eff_grid = np.linspace(0.0, 11.624, N_SAMPLES)
+    z_eff_grid = np.linspace(0.0, 11.620, N_SAMPLES)
     center_ref: Any = None
     ring_rows: list[dict] = []
     phase_rows: list[dict] = []
@@ -137,7 +137,7 @@ def run(output: Path | None = None) -> Path:
     ref_ring_summary: list[dict[str, Any]] = []
 
     for z_eff in z_eff_grid:
-        z_stage = float(z_eff) / 2.0
+        z_stage = float(z_eff)
         dz_um = z_stage * 1000.0
         img = run_theory(setup, dk, bounds, dz_um=dz_um)
         if center_ref is None:
@@ -337,7 +337,7 @@ def run(output: Path | None = None) -> Path:
             yy = center_ref.cy + (ext.radius_mm / PIXEL_MM) * math.sin(ang)
             xx = center_ref.cx + (ext.radius_mm / PIXEL_MM) * math.cos(ang)
             ax.plot(xx, yy, "o", mfc="none", mec="lime", ms=6)
-        ax.set_title(f"Δz_eff={z_eff:.3f} mm")
+        ax.set_title(f"Δz={z_eff:.3f} mm")
         ax.set_xticks([])
         ax.set_yticks([])
     fig.suptitle("Ring tracking on simulation crop", fontsize=10)
@@ -374,7 +374,7 @@ def run(output: Path | None = None) -> Path:
 ## Model
 - Mechanical `δ = Δz_stage` is supplied once and `idler_lens_equivalent_propagation_um` evaluates `d(δ)` once.
 - Phase (P11): `φ = pass_factor × π d ρ_um² / (f_c² λ_eq)` on the idler seed; production `pass_factor = 2` supplies the single-crystal Michelson round trip.
-- Display mapping: `Δz_eff = 2 Δz_stage`; the equivalent propagation distance is not pre-doubled.
+- Labels use mechanical `Δz`; `dz_um = delta_z_mm × 1000` is supplied once and `pass_factor = 2` is applied only in the phase map.
 - **a** from `Φ ≈ 2π a ρ_mm²`: `a = pass_factor × d_um × 10⁶ / (2 f_c_um² λ_eq_um)`.
 
 ## Hochrainer reference
@@ -404,7 +404,7 @@ Median a_model / a_hochrainer ≈ {ratio:.4f} (expected ≈ pass_factor = 2 when
         f"""# Simulation-only Hochrainer-style plots
 
 - Output: `{out}`
-- Samples: {N_SAMPLES} from Δz_eff=0 to 11.624 mm
+- Samples: {N_SAMPLES} from mechanical Δz=0 to 11.620 mm
 - Reference positions: {REF_Z_EFF}
 - PRODUCTION_PHYSICS_MODIFIED: NO
 """,

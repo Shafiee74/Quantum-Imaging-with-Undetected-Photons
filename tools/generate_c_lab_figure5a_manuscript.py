@@ -1,265 +1,211 @@
 #!/usr/bin/env python3
-"""Regenerate manuscript Figure 5(a) (fresh TIFFs, manuscript convention)."""
+"""Public Figure 5(a) Rabbit70 forward-model reproduction.
+
+Uses C_lab_rabbit70, delta_L_mm=0, manuscript I_minus, and the corrected
+architecture-specific double-pass detector. The corrected architecture-specific double-pass intensity is reported without
+rescaling. No parameter fit is applied.
+"""
 from __future__ import annotations
 
 import argparse
 import csv
-import math
+import json
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.c_lab_manuscript_convention import (
-    DEFAULT_MANUSCRIPT_SETTINGS,
-    DELTA_L_MM,
-    FOLDER_DZ_UM,
-    ROI_PIXEL_COUNT,
-    ROI_RADIUS_PX,
-    THEORY_OUTPUT_PORT,
-    THEORY_ROI_PIXELS,
-    CLabManuscriptSettings,
-    compute_experimental_statistics,
-    discover_phase_folders,
-    draw_figure5a_manuscript,
-    load_experiment_from_figure5a_csv,
-    load_opd0_iminus_theory,
-    wrapped_phase_rad,
+from object_maps.c_lab_rabbit70_object_map import load_rabbit70_transmission_grid
+from setup_params import resolve_setup_selection
+from tools.c_lab_figure5_rabbit70_moments import (
+    load_or_capture,
+    reconstruct_iminus,
+    theory_roi_cumulative_90,
+    verify_reconstruction,
 )
+from tools.c_lab_figure5_rabbit70_public import PROFILE, write_runtime_record
+from tools.c_lab_isolated_pilot import DeltaKCalibrationState
+from tools.c_lab_manuscript_convention import DELTA_L_MM, THEORY_OUTPUT_PORT, THEORY_ROI_PIXELS
 from tools.publication_graphics_style import apply_publication_graphics_style
+from tools.z2.physics import ref_from_T
 
-ART = ROOT / "article figures"
+ART = ROOT / "public_outputs" / "figure5"
+N = 1024
+FOUR_PHASES = (0.0, 0.5 * np.pi, np.pi, 1.5 * np.pi)
+HISTORICAL = {
+    "no_object_min": 0.0,
+    "no_object_max": 0.16441541053121836,
+    "rabbit_min": 0.04849064474942273,
+    "rabbit_max": 0.11543519021409672,
+    "rabbit_contrast": 0.40838,
+    "roi_pixels": 234498,
+    "four_phase": {
+        0.0: {"no_object": 0.0, "rabbit": 0.04849064474942273},
+        0.5 * np.pi: {"no_object": 0.08220770526560918, "rabbit": 0.08196291748495443},
+        np.pi: {"no_object": 0.16441541053121836, "rabbit": 0.11543519021409672},
+        1.5 * np.pi: {"no_object": 0.08220770526560918, "rabbit": 0.08196291748495443},
+    },
+}
 
 
-def sampled_v(means: list[float]) -> float:
-    y = means
-    return (max(y) - min(y)) / (max(y) + min(y))
+def contrast(y: np.ndarray) -> float:
+    return float((np.max(y) - np.min(y)) / (np.max(y) + np.min(y)))
+
+
+def run_theory_curve(n_phase: int) -> dict:
+    setup = resolve_setup_selection(PROFILE)
+    dk = DeltaKCalibrationState(mode="theory")
+    ref_clear = ref_from_T(np.ones((N, N), dtype=np.float32))
+    ref_rb = ref_from_T(load_rabbit70_transmission_grid(setup).astype(np.float32))
+    cache_clear = load_or_capture("no_object", setup, ref_clear, dk, grid_n=N, delta_l_mm=DELTA_L_MM)
+    cache_rb = load_or_capture("rabbit70", setup, ref_rb, dk, grid_n=N, delta_l_mm=DELTA_L_MM)
+    recon_check = verify_reconstruction(cache_clear, setup, ref_clear, dk, grid_n=N, phi=float(np.pi))
+    if not recon_check["allclose"]:
+        raise RuntimeError(f"Moment reconstruction failed: {recon_check}")
+    roi = theory_roi_cumulative_90(cache_clear["N1"], cache_clear["N2"])
+    phases = np.linspace(0.0, 2.0 * np.pi, int(n_phase), endpoint=False)
+    rows = []
+    y_clear = []
+    y_rb = []
+    for phi in phases:
+        clear = reconstruct_iminus(cache_clear, float(phi))
+        rabbit = reconstruct_iminus(cache_rb, float(phi))
+        m_clear = float(clear[roi].mean())
+        m_rb = float(rabbit[roi].mean())
+        y_clear.append(m_clear)
+        y_rb.append(m_rb)
+        rows.append(
+            {
+                "phi_rad": float(phi),
+                "I_minus_no_object": m_clear,
+                "I_minus_rabbit70": m_rb,
+                "theory_roi_pixels": int(roi.sum()),
+                "output_port": THEORY_OUTPUT_PORT,
+                "delta_L_mm": DELTA_L_MM,
+                "profile": PROFILE,
+                "source": "forward_model_moment_reconstruction",
+            }
+        )
+    y_clear_a = np.asarray(y_clear, dtype=np.float64)
+    y_rb_a = np.asarray(y_rb, dtype=np.float64)
+    four = []
+    for phi in FOUR_PHASES:
+        four.append(
+            {
+                "phi_rad": float(phi),
+                "forward_no_object": float(reconstruct_iminus(cache_clear, float(phi))[roi].mean()),
+                "forward_rabbit70": float(reconstruct_iminus(cache_rb, float(phi))[roi].mean()),
+                "historical_no_object": HISTORICAL["four_phase"][phi]["no_object"],
+                "historical_rabbit70": HISTORICAL["four_phase"][phi]["rabbit"],
+            }
+        )
+    # Include the exact phase extrema even when pi is off the scan grid.
+    clear_extrema = np.array([r["forward_no_object"] for r in four])
+    rabbit_extrema = np.array([r["forward_rabbit70"] for r in four])
+    summary = {
+        "source": "forward_model",
+        "historical_reference": "Figure5a_Final_Data.csv theory samples",
+        "theory_roi_pixels": int(roi.sum()),
+        "historical_roi_pixels": THEORY_ROI_PIXELS,
+        "roi_match": int(roi.sum()) == THEORY_ROI_PIXELS,
+        "no_object_min": float(np.min(clear_extrema)),
+        "no_object_max": float(np.max(clear_extrema)),
+        "rabbit_min": float(np.min(rabbit_extrema)),
+        "rabbit_max": float(np.max(rabbit_extrema)),
+        "no_object_contrast": contrast(clear_extrema),
+        "rabbit_contrast": contrast(rabbit_extrema),
+        "four_nominal_phases": four,
+        "reconstruction_check": recon_check,
+        "historical": HISTORICAL,
+        "discrepancy": {
+            "no_object_max": float(np.max(clear_extrema)) - HISTORICAL["no_object_max"],
+            "rabbit_min": float(np.min(rabbit_extrema)) - HISTORICAL["rabbit_min"],
+            "rabbit_max": float(np.max(rabbit_extrema)) - HISTORICAL["rabbit_max"],
+            "rabbit_contrast": contrast(rabbit_extrema) - HISTORICAL["rabbit_contrast"],
+            "roi_pixels": int(roi.sum()) - THEORY_ROI_PIXELS,
+        },
+    }
+    summary["historical_status"] = (
+        "PASS"
+        if summary["roi_match"]
+        and abs(summary["discrepancy"]["no_object_max"]) < 1e-6
+        and abs(summary["discrepancy"]["rabbit_min"]) < 1e-6
+        and abs(summary["discrepancy"]["rabbit_max"]) < 1e-6
+        and abs(summary["discrepancy"]["rabbit_contrast"]) < 1e-4
+        else "FAIL"
+    )
+    # The 181-point endpoint-free grid misses pi. Check the exact
+    # quadratures separately from the sampled extrema and old half-scale data.
+    data = ROOT / "reproducibility" / "figure5"
+    reference = json.loads((data / "Figure5a_Rabbit70_FourPhase.json").read_text(
+        encoding="utf-8"))["four_nominal_phases"]
+    columns = ("phi_rad", "forward_no_object", "forward_rabbit70")
+    def matrix(records, fields):
+        return np.array([[float(r[key]) for key in fields] for r in records])
+    delta = matrix(four, columns) - matrix(reference, columns)
+    summary["four_phase_max_error"] = float(np.max(np.abs(delta)))
+    ok = summary["roi_match"] and summary["four_phase_max_error"] <= 1e-8
+    if n_phase == 181:
+        with (data / "Figure5a_Rabbit70_Theory.csv").open(encoding="utf-8-sig") as src:
+            columns = ("phi_rad", "I_minus_no_object", "I_minus_rabbit70")
+            errors = matrix(rows, columns) - matrix(csv.DictReader(src), columns)
+        summary["curve_max_error"] = float(np.max(np.abs(errors)))
+        ok = ok and summary["curve_max_error"] <= 1e-8
+    summary["status"] = "PASS" if ok else "FAIL"
+    ART.mkdir(parents=True, exist_ok=True)
+    csv_path = ART / "Figure5a_Rabbit70_Theory.csv"
+    with csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+    (ART / "Figure5a_Rabbit70_Comparison.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    apply_publication_graphics_style()
+    fig, ax = plt.subplots(figsize=(8.2, 4.6))
+    ax.plot(phases, y_clear_a, label="no object")
+    ax.plot(phases, y_rb_a, label="Rabbit70")
+    ax.set_xlabel("phase (rad)")
+    ax.set_ylabel("I_minus ROI mean")
+    ax.legend()
+    fig.savefig(ART / "Figure5a_Rabbit70_Theory.png", dpi=200)
+    plt.close(fig)
+    write_runtime_record(
+        "generate_c_lab_figure5a_manuscript",
+        {
+            "theory_roi_pixels": int(roi.sum()),
+            "intensity_normalization": "none",
+            "reconstruction_check": recon_check,
+        },
+    )
+    print(json.dumps({"status": summary["status"], "discrepancy": summary["discrepancy"]}, indent=2))
+    return summary
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--figures-only",
-        action="store_true",
-        help="Redraw PNG/PDF from verified article figures CSV (no TIFF reread).",
-    )
+    parser.add_argument("--record-config-only", action="store_true")
+    parser.add_argument("--theory-only", action="store_true")
+    parser.add_argument("--n-phase", type=int, default=181)
     args = parser.parse_args()
-
-    ART.mkdir(parents=True, exist_ok=True)
-    data_csv = ART / "Figure5a_Final_Data.csv"
-    settings = CLabManuscriptSettings(
-        exp_root=DEFAULT_MANUSCRIPT_SETTINGS.exp_root,
-        theory_csv=data_csv,
-    )
-    if args.figures_only:
-        if not data_csv.is_file():
-            raise FileNotFoundError(data_csv)
-        phi_th, y_clear, y_rb = load_opd0_iminus_theory(settings)
-        exp, folders = load_experiment_from_figure5a_csv(data_csv)
-        audit: list = []
-    else:
-        if not settings.exp_root.is_dir():
-            raise FileNotFoundError(settings.exp_root)
-        phi_th, y_clear, y_rb = load_opd0_iminus_theory(settings)
-        exp, pos, audit = compute_experimental_statistics(settings)
-        folders = discover_phase_folders(settings)
-
-    apply_publication_graphics_style()
-    fig, ax = plt.subplots(figsize=(8.2, 4.6))
-    draw_figure5a_manuscript(ax, phi_th=phi_th, y_clear=y_clear, y_rb=y_rb, exp=exp, folders=folders)
-    fig.subplots_adjust(left=0.11, right=0.88, top=0.88, bottom=0.14)
-    fig.savefig(ART / "Figure5a_Final.png", dpi=600)
-    pdf_staged = ART / "_Figure5a_Final_staged.pdf"
-    fig.savefig(pdf_staged)
-    plt.close(fig)
-    final_pdf = ART / "Figure5a_Final.pdf"
-    fallback = ART / "Figure5a_Final_regenerated.pdf"
-    try:
-        if final_pdf.exists():
-            final_pdf.unlink()
-        pdf_staged.replace(final_pdf)
-    except OSError:
-        if fallback.exists():
-            fallback.unlink()
-        pdf_staged.replace(fallback)
-        print("Note: Figure5a_Final.pdf locked; wrote Figure5a_Final_regenerated.pdf")
-
-    if args.figures_only:
-        print(f"Figure 5(a) graphics -> {ART}")
+    if args.record_config_only:
+        write_runtime_record("generate_c_lab_figure5a_manuscript")
         return
-
-    rows: list[dict] = []
-    meta = (
-        f"Joint-SPDC {THEORY_OUTPUT_PORT} delta_L_mm={DELTA_L_MM}; "
-        f"theory_roi={THEORY_ROI_PIXELS}; exp={settings.exp_root.relative_to(ROOT)}; "
-        f"exp_roi_r={ROI_RADIUS_PX}px n={ROI_PIXEL_COUNT}; fresh_tiff_run={datetime.now(timezone.utc).isoformat()}"
+    if args.theory_only:
+        result = run_theory_curve(args.n_phase)
+        if result["status"] != "PASS":
+            raise SystemExit("Mismatch against REV12.6 reference")
+        return
+    raise SystemExit(
+        "Public Figure 5(a) reproduction uses --theory-only or --record-config-only. "
+        "Raw experimental EMCCD/TIFF data are not included."
     )
-    rows.append(
-        {
-            "row": "meta",
-            "series": "",
-            "folder": "",
-            "condition": "",
-            "dz_um": "",
-            "phi_z_rad": "",
-            "mean": "",
-            "sd": "",
-            "sem": "",
-            "n_unique": "",
-            "theory_I_minus_au": "",
-            "note": meta,
-        }
-    )
-    for i in range(len(phi_th)):
-        for series, cond, y in (
-            ("I_minus_no_object", "theory", y_clear[i]),
-            ("I_minus_rabbit70", "theory", y_rb[i]),
-        ):
-            rows.append(
-                {
-                    "row": "theory_sample",
-                    "series": series,
-                    "folder": "",
-                    "condition": cond,
-                    "dz_um": "",
-                    "phi_z_rad": phi_th[i],
-                    "mean": "",
-                    "sd": "",
-                    "sem": "",
-                    "n_unique": "",
-                    "theory_I_minus_au": y,
-                    "note": "",
-                }
-            )
-    for cond in ("no_object", "rabbit"):
-        order = exp[cond]["folder_order"]
-        for j, folder in enumerate(order):
-            dz = FOLDER_DZ_UM[folder]
-            rows.append(
-                {
-                    "row": "experiment_point",
-                    "series": "manuscript_exp",
-                    "folder": folder,
-                    "condition": cond,
-                    "dz_um": dz,
-                    "phi_z_rad": wrapped_phase_rad(dz),
-                    "mean": exp[cond]["roi_mean_adu"][j],
-                    "sd": exp[cond]["roi_mean_sd_adu"][j],
-                    "sem": exp[cond]["roi_mean_sem_adu"][j],
-                    "n_unique": int(
-                        sum(
-                            1
-                            for a in audit
-                            if a["condition"] == cond
-                            and a["phase_folder"] == folder
-                            and a["included_in_statistics"]
-                        )
-                    ),
-                    "theory_I_minus_au": "",
-                    "note": f"n_frames_unique_sha={int(sum(1 for a in audit if a['condition']==cond and a['phase_folder']==folder and a['included_in_statistics']))}",
-                }
-            )
-
-    fields = list(rows[0].keys())
-    with (ART / "Figure5a_Final_Data.csv").open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fields)
-        w.writeheader()
-        w.writerows(rows)
-
-    audit_fields = [
-        "condition",
-        "phase_folder",
-        "delta_z_um",
-        "phi_z_rad",
-        "source_path",
-        "sha256",
-        "roi_mean_adu_per_pixel",
-        "duplicate_in_folder",
-        "included_in_statistics",
-    ]
-    with (ART / "Figure5a_Experimental_Frame_Audit.csv").open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=audit_fields)
-        w.writeheader()
-        w.writerows({k: a[k] for k in audit_fields} for a in audit)
-
-    v_no = sampled_v(list(exp["no_object"]["roi_mean_adu"]))
-    v_rb = sampled_v(list(exp["rabbit"]["roi_mean_adu"]))
-    ts = datetime.now(timezone.utc).isoformat()
-    report = f"""# Figure 5(a) — manuscript final (updated TIFFs)
-
-Generated: {ts}  
-Output folder: `article figures/`
-
-## Verification
-
-| Check | Result |
-|-------|--------|
-| Experimental TIFF root | `{settings.exp_root.relative_to(ROOT)}` |
-| Intensities recomputed from TIFFs this run | **YES** |
-| Prior experimental CSV / cache reused | **NO** |
-| Theory | Joint-SPDC **{THEORY_OUTPUT_PORT}**, **δL_mm={DELTA_L_MM}**, theory ROI **{THEORY_ROI_PIXELS}** px |
-| Experimental extraction | Fixed circle center **(227, 209)**, radius **{ROI_RADIUS_PX}** px (**{ROI_PIXEL_COUNT}** px) — documented here only |
-| Phase offsets / intensity fitting | **None** |
-| Phase folders | `{folders}` (dark/ref excluded) |
-
-## Frame counts (unique SHA-256 per folder, after duplicate exclusion)
-
-| Folder | Δz (µm) | φ_z | n (no-object) | n (rabbit) | No-object mean ± SEM | Rabbit mean ± SEM |
-|--------|--------:|----:|--------------:|-----------:|---------------------:|------------------:|
-"""
-    for folder in folders:
-        dz = FOLDER_DZ_UM[folder]
-        j = exp["no_object"]["folder_order"].index(folder)
-        nn = int(
-            sum(
-                1
-                for a in audit
-                if a["condition"] == "no_object"
-                and a["phase_folder"] == folder
-                and a["included_in_statistics"]
-            )
-        )
-        nr = int(
-            sum(
-                1
-                for a in audit
-                if a["condition"] == "rabbit"
-                and a["phase_folder"] == folder
-                and a["included_in_statistics"]
-            )
-        )
-        report += (
-            f"| `{folder}` | {dz:.0f} | {wrapped_phase_rad(dz):.6f} | {nn} | {nr} | "
-            f"{exp['no_object']['roi_mean_adu'][j]:.2f} ± {exp['no_object']['roi_mean_sem_adu'][j]:.2f} | "
-            f"{exp['rabbit']['roi_mean_adu'][j]:.2f} ± {exp['rabbit']['roi_mean_sem_adu'][j]:.2f} |\n"
-        )
-
-    report += f"""
-## Sampled experimental visibility (4 folder means)
-
-- no-object: **{v_no:.6f}**
-- rabbit: **{v_rb:.6f}**
-
-Theory visibility (OPD0 **I_minus** sampled curve): no-object ≈ **1.000**, rabbit ≈ **0.408**.
-
-## Shared code path
-
-Active convention module: `tools/c_lab_manuscript_convention.py`  
-Figure 5(b) assembly and mirror-drift experiment hooks: `tools/c_lab_figure5_final_theory_experiment_intensity.py`, `tools/c_lab_figure5_axis_variants.py`, `tools/c_lab_figure5_final_article.py`.
-
-Figure face labels omit experimental aperture radius (manuscript presentation rule).
-"""
-    (ART / "Figure5a_Final_Report.md").write_text(report, encoding="utf-8")
-    print(f"Wrote {ART}")
-    print(f"folders={folders} audit_files={len(audit)} V_no={v_no:.4f} V_rb={v_rb:.4f}")
 
 
 if __name__ == "__main__":

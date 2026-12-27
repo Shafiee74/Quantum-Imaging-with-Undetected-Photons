@@ -999,6 +999,10 @@ REGISTERED_SETUP_PROFILES: dict[str, str] = {
     "two_crystal_near_field": "configs/setup_two_crystal_near_field.yaml",
     # Task 16 laboratory overlay — does not replace stock Configuration C.
     "config_c_lab_v1": "configs/setup_config_c_lab_v1.yaml",
+    # Opt-in Joint-SPDC Rabbit70 pathway; independent Y1 C_lab profile unchanged.
+    "config_c_lab_joint_spdc_rabbit70_v1": (
+        "configs/setup_config_c_lab_joint_spdc_rabbit70_v1.yaml"
+    ),
 }
 # Explicit short-name compatibility mapping; no inference from crystal count.
 SETUP_PROFILE_NAME_ALIASES: dict[str, str] = {
@@ -1007,6 +1011,7 @@ SETUP_PROFILE_NAME_ALIASES: dict[str, str] = {
     "C": "single_crystal_far_field",
     "D": "single_crystal_near_field",
     "C_lab": "config_c_lab_v1",
+    "C_lab_rabbit70": "config_c_lab_joint_spdc_rabbit70_v1",
 }
 
 # Canonical generic manuscript configurations (A–D); excludes C_lab.
@@ -6108,6 +6113,26 @@ def validate_setup_params(setup: "SetupParams") -> "SetupParams":
         setup.rabbit_object_flip_x = bool(getattr(setup, "rabbit_object_flip_x", False))
         setup.rabbit_object_flip_y = bool(getattr(setup, "rabbit_object_flip_y", False))
         setup.rabbit_object_rotate_180 = bool(getattr(setup, "rabbit_object_rotate_180", False))
+    elif str(getattr(setup, "setup_id", "")) == "config_c_lab_joint_spdc_rabbit70_v1":
+        model = getattr(setup, "c_lab_spatial_object_model", None) or "joint_spdc_rabbit70_v1"
+        setup.c_lab_spatial_object_model = str(model)
+        w = getattr(setup, "y1_rabbit_aperture_width_mm", None)
+        h = getattr(setup, "y1_rabbit_aperture_height_mm", None)
+        if w is not None and h is not None:
+            setup.y1_rabbit_aperture_width_mm = float(w)
+            setup.y1_rabbit_aperture_height_mm = float(h)
+        setup.rabbit_object_flip_x = bool(getattr(setup, "rabbit_object_flip_x", False))
+        setup.rabbit_object_flip_y = bool(getattr(setup, "rabbit_object_flip_y", False))
+        setup.rabbit_object_rotate_180 = bool(getattr(setup, "rabbit_object_rotate_180", False))
+        if abs(float(setup.far_field_idler_relay_magnification) - 1.0) > 1e-9:
+            raise ValueError(
+                "config_c_lab_joint_spdc_rabbit70_v1 baseline requires Mi=1 "
+                "(do not use Mi=2 as a hidden resize)"
+            )
+        if abs(float(setup.far_field_signal_relay_magnification) - 1.0) > 1e-9:
+            raise ValueError(
+                "config_c_lab_joint_spdc_rabbit70_v1 baseline requires Ms=1"
+            )
     # V-P0-03: gain mode owns the default nbar used when LatentState has no override.
     # Only applies under spdc_source_mode=fixed_nbar (V-P1-01 shortcut).
     setup.spdc_default_mean_photons_per_mode = spdc_gain_mode_nbar(
@@ -6986,6 +7011,9 @@ class SetupParams:
     rabbit_object_flip_x: bool = False
     rabbit_object_flip_y: bool = False
     rabbit_object_rotate_180: bool = False
+    # Opt-in spatial object pathway selector (legacy default: None / Y1 caliper).
+    c_lab_spatial_object_model: str | None = None
+    rabbit70_mask_npz: str | None = None
     # External idler round-trip loss is an intensity loss fraction. It stays
     # separate from the object coefficient and relay mode matching.
     idler_round_trip_loss: float | None = None

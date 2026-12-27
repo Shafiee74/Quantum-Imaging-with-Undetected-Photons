@@ -1,0 +1,46 @@
+{
+  "profile": "C_lab_rabbit70",
+  "crystal_length_mm": 2.0,
+  "Ms": 1.0,
+  "Mi": 1.0,
+  "signed_magnification": -0.5225806451612903,
+  "delta_L_mm": 0.0,
+  "output_port": "I_minus",
+  "theory_roi_pixels": 234498,
+  "four_nominal_phases": [
+    {
+      "phi_rad": 0.0,
+      "forward_no_object": 0.0,
+      "forward_rabbit70": 0.09682329843516786,
+      "historical_no_object": 0.0,
+      "historical_rabbit70": 0.04849064474942273
+    },
+    {
+      "phi_rad": 1.5707963267948966,
+      "forward_no_object": 0.16441541053121836,
+      "forward_rabbit70": 0.1639266728141879,
+      "historical_no_object": 0.08220770526560918,
+      "historical_rabbit70": 0.08196291748495443
+    },
+    {
+      "phi_rad": 3.141592653589793,
+      "forward_no_object": 0.3288308210624367,
+      "forward_rabbit70": 0.2310300472034482,
+      "historical_no_object": 0.16441541053121836,
+      "historical_rabbit70": 0.11543519021409672
+    },
+    {
+      "phi_rad": 4.71238898038469,
+      "forward_no_object": 0.16441541053121836,
+      "forward_rabbit70": 0.1639266728141879,
+      "historical_no_object": 0.08220770526560918,
+      "historical_rabbit70": 0.08196291748495443
+    }
+  ],
+  "extrema_from_phi_0_and_pi": {
+    "no_object_min": 0.0,
+    "no_object_max": 0.3288308210624367,
+    "rabbit_min": 0.09682329843516786,
+    "rabbit_max": 0.2310300472034482
+  }
+}

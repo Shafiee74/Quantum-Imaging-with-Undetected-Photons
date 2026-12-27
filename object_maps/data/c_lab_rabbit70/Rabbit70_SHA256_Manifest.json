@@ -1,0 +1,32 @@
+{
+  "frozen_original_expected_path": "object_maps/data/c_lab_rabbit70/mask_rabbit70.npy",
+  "frozen_original_expected_sha256": "fe4f7dc50f0a9847a9f799f7e08b144e1d56bbcb3773659760194568675b8bc6",
+  "frozen_original_recovered": true,
+  "recovered_array_sha256_float32": "6d7e20153d4aa7c9ff8098a363a3be2e06b23e3d7cc3f3fb0e16fea9c114762e",
+  "october28_baseline_original_arrays_npz_sha256": "edeb178c0a2e0a9f07aec0bb5d8e8e73c5067b61137c6daacccd9edd7d40bcf7",
+  "y1_frozen_mask_sha256": "2302a5e97c352a92c812c8f83c84d4f7d21b9157e05c7fa712f88c4dc2590683",
+  "files": {
+    "object_maps/data/c_lab_rabbit70/mask_rabbit70.npy": "e4156572e1d2aee40fd9b9189dcf9e7f62237087c2274fe5da5c5ee299f55931",
+    "object_maps/data/c_lab_rabbit70/Rabbit70_Physical_Definition.json": "e2dd940804949e154657f7ff2c6cee3331c107243cf91150a520039431805d1a",
+    "object_maps/data/c_lab_rabbit70/BUILD_PROCEDURE.md": "c7b32aa55137bf65a560ee556c6234e6503e74fba5ba31b0f8a140269f283480",
+    "object_maps/c_lab_rabbit70_object_map.py": "6fd7d840cad192ed3c03a7c98708902c7db04973da7dcc30280c858efd4c9f37",
+    "configs/setup_config_c_lab_joint_spdc_rabbit70_v1.yaml": "d396ff826fa954b18db98f1434951a6c3d15a91def29ba941af4ce03d41a17ae",
+    "setup_params.py": "8319b89351d33d5cb5cfc1de141bdde91dcb8adfcd61a4c978ff8e2f1ebbbd29",
+    "tools/recover_c_lab_rabbit70_mask.py": "2f5e810f2c4ad92e9c637db59e1107e5a20b002c8b44c96e235eeafed5353af9",
+    "tools/c_lab_figure5_rabbit70_public.py": "97525ed6e218c7f8f0c6447d97b6730198ae46e6602ac51767f9c3562191d9ef",
+    "tools/generate_c_lab_figure5a_manuscript.py": "7062de1f216e04be09424ddddc78aba80f47dc34caf8544e505f895fb744f6e0",
+    "tools/generate_c_lab_figure5b_manuscript.py": "f519b28d431e35afd2a478333c0814a6c2e4da761ba210a68006eeb8a1d13bae",
+    "tools/c_lab_manuscript_convention.py": "4e2229f45b50cbeb11c8b4a1645c7455dbb87bfda0c160f3b77e003dbdcdddf0",
+    "tests/test_rabbit70_figure5_public_minimal.py": "7e235cd420021759fb82289319fd11314e584a0e15e3c3e3958f67d988108a2f",
+    "README.md": "279907292982d9410993c7d2b2da38d2e6d89ffb65acbec71084af39ab51e047",
+    "Reproduction_Map.md": "b0848491e405412818a286d7a16c394ef48e2fbc8c92566f83cff4119d300a2c",
+    "tools/c_lab_figure5_rabbit70_moments.py": "a9351180ec496803c4c5c5230c5a1bc60281cba4b41774152313a74fc4d00c98",
+    "optics.py": "b8e0a004c567633c6d6cbca71ebe76312108003705e7ebbd7b1b833342c4fb86",
+    "tools/c_lab_figure5_publication.py": "1705f1af310f3418e781d0229abd6f062eeed91accaf2889e6a8f8b73e7b29aa",
+    "reproducibility/figure5/Figure5a_Rabbit70_FourPhase.json": "3d9868ece9ae89dd46c3203dbf6d80bf9c8076de5badf9d0d0d91c346e00e3ed",
+    "reproducibility/figure5/Figure5b_corrected_simulation_panels.npz": "7cbdc0ad96833bd9f9ad45f29a1bf4023aa855ba5aab173ff744e86ab7c6d195",
+    "reproducibility/figure5/Figure5_experimental_ROI_summary.csv": "2a1358952f197a78f190cd815f3e4ab2ca2beec68b12a35c0907cec41dc283d1",
+    "evidence/rabbit70/mask_rabbit70.npy": "fe4f7dc50f0a9847a9f799f7e08b144e1d56bbcb3773659760194568675b8bc6"
+  },
+  "frozen_original_recovered_path": "evidence/rabbit70/mask_rabbit70.npy"
+}

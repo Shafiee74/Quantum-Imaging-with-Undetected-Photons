@@ -1,6 +1,7 @@
-# NEW profile: Joint-SPDC Rabbit70 (2026-10-27). Mi=Ms=1.
+# Independent Joint-SPDC Rabbit70 profile (2026-10-27). Mi=Ms=1.
 # Synthetic rabbit = 70% of max isotropic fit in signal 10%-peak support.
 # Does NOT replace configs/setup_config_c_lab_v1.yaml.
+# Independent Y1 production profile remains configs/setup_config_c_lab_v1.yaml.
 
 # Laboratory-specific Configuration C profile (Task 16).
 # Does NOT replace stock Configuration C (single_crystal_far_field / alias "C").
@@ -24,10 +25,10 @@ meta:
     wavelengths are 532/810/1550 nm. The pump waist is 1000 um under the
     explicit assumption that the reported 2 mm spot is the 1/e^2 intensity
     diameter. The nominal laser rating is 250 mW and the pump power at the
-    crystal is approximately 70 mW.     Production freeze (2026-10-15): L=2 mm,
-    Ms=1, effective idler relay Mi=2.0, EMCCD 1024×1024 @ 13 µm pitch,
-    transmissive binary-mask rabbit (frozen Y1 source). Experimental TIFF
-    tree is READ-ONLY.
+    crystal is approximately 70 mW. Rabbit70 freeze: L=2 mm, Ms=1, Mi=1,
+    EMCCD 1024×1024 @ 13 µm pitch, synthetic Rabbit70 object 4.732 × 5.681 mm.
+    The independent Y1 C_lab profile keeps Mi=2 and the 7.285 × 9.850 mm
+    caliper aperture. Experimental TIFF tree is READ-ONLY.
 
 architecture:
   spdc_architecture: single_crystal_double_pass
@@ -114,13 +115,16 @@ object:
   object_map_pixel_um: 13.0
   # Opt-in Joint-SPDC Rabbit70 pathway (legacy C_lab YAML unchanged).
   c_lab_spatial_object_model: joint_spdc_rabbit70_v1
-  rabbit70_mask_npz: C_lab_JointSPDC_Rabbit70_v1_27Oct/Rabbit_Physical_Mask.npz
-  # Authoritative Y1 rabbit caliper aperture (2026-10-15 final freeze).
+  rabbit70_mask_npz: object_maps/data/c_lab_rabbit70/mask_rabbit70.npy
+  # Rabbit70 physical aperture on this profile. Schema field names remain
+  # y1_rabbit_aperture_* because SetupParams uses those keys.
   # Width = shorter dimension along native mask +x (columns); height = longer +y (rows).
+  # These values are the Rabbit70 synthetic size, not the independent Y1 caliper
+  # aperture 7.285 × 9.850 mm stored in configs/setup_config_c_lab_v1.yaml.
   y1_rabbit_aperture_width_mm: 4.732000
   y1_rabbit_aperture_height_mm: 5.681000
-  # Mirror object +x in the Y1 plane so camera silhouette matches laboratory TIFF
-  # (signed far-field mapping inverts left-right vs native mask photograph).
+  # Mirror object +x in the Rabbit70 object plane so the camera silhouette
+  # follows the signed far-field mapping. Y1 orientation remains independent.
   rabbit_object_flip_x: true
   rabbit_object_flip_y: false
   rabbit_object_rotate_180: false
@@ -134,7 +138,8 @@ geometry:
   F1_mm: 150.0
   # Signal-path + camera/front imaging (aliased as f_c in optics); already 150 mm.
   F2_mm: 150.0
-  # Effective idler far-field relay magnification (final laboratory freeze Mi=2.0).
+  # Rabbit70 baseline idler far-field relay magnification. Independent C_lab Y1
+  # profile keeps Mi=2.0.
   far_field_idler_relay_magnification: 1.0
   far_field_signal_relay_magnification: 1.0
   image_rotation_deg: 0.0

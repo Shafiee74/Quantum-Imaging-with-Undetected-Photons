@@ -829,8 +829,8 @@ def write_validation_md(
         "## Figure 6(b) policy",
         "",
         "- Primary panels show **unfiltered** Simulation and Experimental images.",
-        "- Labels show **Δz_eff only** (0, 4.800, 7.160, 11.624 mm).",
-        "- Relation: Δz_eff = 2 × Δz_stage (double-pass); stage travel is supplied once to the forward model.",
+        "- Labels show mechanical **Δz** (0, 4.800, 7.160, 11.620 mm).",
+        "- Forward model: `dz_um = delta_z_mm × 1000` once; `pass_factor = 2` is applied only in the phase map.",
         "- Filtered comparisons are evidence diagnostics only and are clearly labeled.",
         "- Quantitative ring overlays appear on the publication figure only for medium-confidence optical rings (none forced).",
         "",
@@ -848,10 +848,9 @@ def write_caption(path: Path) -> None:
 **Figure 6(b). Axial lens defocus for Configuration C.**
 Top and second image rows are **Simulation** and **Experimental** axial-defocus
 images, respectively. Column labels report the effective double-pass displacement
-$\\Delta z_{\\mathrm{eff}}$ only (0, 4.800, 7.160, and 11.624 mm), where
-$\\Delta z_{\\mathrm{eff}}=2\\Delta z_{\\mathrm{stage}}$. The mechanical stage travel
-$\\Delta z_{\\mathrm{stage}}$ is supplied once to the forward model; the production
-double-pass phase factor is applied once and is not pre-doubled in the input.
+mechanical $\\Delta z$ (0, 4.800, 7.160, and 11.620 mm). The mechanical stage
+travel is supplied once to the forward model as $\\Delta z_{\\mathrm{um}}=\\Delta z_{\\mathrm{mm}}\\times 1000$;
+the production double-pass phase factor is applied once and is not pre-doubled in the input.
 Lower panels show maximum-normalized annular-mean radial profiles. Experimental
 bands are ±1 SEM across TIFF frames at each setting; the deterministic simulation
 has no sampling-error band. Simulation and experiment use separate common grayscale

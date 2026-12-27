@@ -2,7 +2,23 @@
 
 Run from the repository root with the project dependencies. Diagnostic outputs are separate from publication references. No optical defaults or reference intensities were changed.
 
-## Figure 5
+## REV12.6 Figure 5 reproduction
+
+Use the following commands at the repository root. Outputs go to `public_outputs/figure5`.
+
+```cmd
+python tools/generate_c_lab_figure5a_manuscript.py --theory-only
+python tools/generate_c_lab_figure5b_manuscript.py --theory-only
+python tools/c_lab_figure5_publication.py --metrics-only --figure5a --figure5b-simulation-row --s-contrast-a
+```
+
+The first two commands compute new intensities for the registered C_lab_rabbit70 profile (2 mm, Mi = Ms = 1, zero path offset, I-minus). They check the 181 phase samples, four exact quadratures and four simulation crops against reproducibility/figure5. The third command redraws the publication plots from stored inputs. The measured images remain private. The independent Y1 C_lab profile retains Mi = 2 for Figure 6.
+
+Use the REV12.6 full contrast 0.4093499443 and four-position contrast 0.4087290382 for comparison with the updated package. The former half-scale reference (about 0.4083) differs. The comparison JSON reports historical_status separately. REV-03.4 scripts are historical and may overwrite the updated Fig 5a.pdf if run in place. Use a disposable checkout for those scripts.
+
+The new float32 mask is pixel-identical to the frozen uint8 mask in evidence/rabbit70. Their file hashes differ. This establishes raster equality only.
+
+## Figure 5 before REV12.6
 
 The 4 November and release copies of the 5a and 5b manuscript generators and C_lab configuration agree after newline normalization. The 5a path reads cached I_minus_rabbit70. The 5b path selects C_lab and the original Y1 object. The public publication update plots archived harmonic coefficients. These paths do not establish that both panels used one object and relay. Neither the frozen Rabbit_Physical_Mask.npz nor the original Figure5a/5b_Final_Data.csv was located. There is no evidence dating their absence to a specific cleanup.
 

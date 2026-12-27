@@ -1,0 +1,72 @@
+{
+  "historical_arrays_available": false,
+  "historical_reference": "H:\\Quantum AI\\Digital Twin\\code\\DT version 3.4.2 4 Nov\\article figures\\Figure5b_Final_Data.csv",
+  "corrected_panel_shapes": {
+    "no_object_high": [
+      419,
+      455
+    ],
+    "rabbit_high": [
+      419,
+      455
+    ],
+    "no_object_low": [
+      419,
+      455
+    ],
+    "rabbit_low": [
+      419,
+      455
+    ]
+  },
+  "display_crop": {
+    "row0": 302,
+    "row1": 721,
+    "col0": 284,
+    "col1": 739
+  },
+  "display_rot90_k": 2,
+  "roi_pixels": 234498,
+  "roi_mean_comparison": [
+    {
+      "condition": "no_object",
+      "state": "high-signal",
+      "historical_roi_mean_au": 0.1644154105270563,
+      "corrected_roi_mean_au": 0.3288308210624367,
+      "corrected_half_roi_mean_au": 0.16441541053121836,
+      "half_minus_historical": 4.162059585866018e-12,
+      "relative_half_error": 2.5314291236593708e-11
+    },
+    {
+      "condition": "rabbit",
+      "state": "high-signal",
+      "historical_roi_mean_au": 0.10581258336677248,
+      "corrected_roi_mean_au": 0.2310300472034482,
+      "corrected_half_roi_mean_au": 0.1155150236017241,
+      "half_minus_historical": 0.00970244023495162,
+      "relative_half_error": 0.09169457852966856
+    },
+    {
+      "condition": "no_object",
+      "state": "low-signal",
+      "historical_roi_mean_au": 0.0,
+      "corrected_roi_mean_au": 0.0,
+      "corrected_half_roi_mean_au": 0.0,
+      "half_minus_historical": 0.0,
+      "relative_half_error": 0.0
+    },
+    {
+      "condition": "rabbit",
+      "state": "low-signal",
+      "historical_roi_mean_au": 0.05801897509934613,
+      "corrected_roi_mean_au": 0.09682329843516786,
+      "corrected_half_roi_mean_au": 0.04841164921758393,
+      "half_minus_historical": -0.009607325881762198,
+      "relative_half_error": 0.16558937598107404
+    }
+  ],
+  "half_scale_roi_match": false,
+  "spatial_equivalence_demonstrated": false,
+  "reason": "Original publication simulation arrays are not available. Historical rabbit ROI means are not equal to one-half of the corrected Rabbit70 means, so a common factor-of-two display convention cannot establish spatial equivalence.",
+  "figure5b_action": "redrawn"
+}

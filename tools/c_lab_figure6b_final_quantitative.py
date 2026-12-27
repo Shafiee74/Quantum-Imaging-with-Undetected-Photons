@@ -185,7 +185,7 @@ def run(output: Path | None = None) -> Path:
             for ext in analyses[("simulation", z_eff)].bright:
                 if ext.radius_mm <= rl_th:
                     ax.axvline(ext.radius_mm, color="C0", alpha=0.25, linestyle="--")
-        ax.set_title(rf"$\Delta z_{{\mathrm{{eff}}}}$ = {z_eff:.3f} mm")
+        ax.set_title(rf"$\Delta z$ = {z_eff:.3f} mm")
         ax.set_xlabel("ρ (mm)")
         ax.set_ylabel("Normalized intensity")
         ax.legend(fontsize=7)
@@ -205,7 +205,7 @@ def run(output: Path | None = None) -> Path:
             ax.axvline(ext.radius_mm, color="C0", linestyle="--", alpha=0.5)
         for ext in ana_ex.bright[:4]:
             ax.axvline(ext.radius_mm, color="C3", linestyle=":", alpha=0.5)
-        ax.set_title(rf"$\Delta z_{{\mathrm{{eff}}}}$ = {z_eff:.3f} mm")
+        ax.set_title(rf"$\Delta z$ = {z_eff:.3f} mm")
         ax.set_xlabel("ρ (mm)")
         ax.set_ylabel("Annular mean")
     fig.tight_layout()
@@ -219,12 +219,12 @@ def run(output: Path | None = None) -> Path:
     for j, (z_stage, z_eff) in enumerate(zip(Z_STAGE_MM, Z_EFF_MM)):
         ax = fig.add_subplot(gs[0, j])
         ax.imshow(theory[z_stage], cmap="gray", origin="upper", vmin=0, vmax=t_v)
-        ax.set_title(rf"Simulation — $\Delta z_{{\mathrm{{eff}}}}$ = {z_eff:.3f} mm", fontsize=8)
+        ax.set_title(rf"Simulation — $\Delta z$ = {z_eff:.3f} mm", fontsize=8)
         ax.set_xticks([])
         ax.set_yticks([])
         ax = fig.add_subplot(gs[1, j])
         ax.imshow(exp_imgs[z_stage], cmap="gray", origin="upper", vmin=0, vmax=e_v)
-        ax.set_title(rf"Experimental — $\Delta z_{{\mathrm{{eff}}}}$ = {z_eff:.3f} mm", fontsize=8)
+        ax.set_title(rf"Experimental — $\Delta z$ = {z_eff:.3f} mm", fontsize=8)
         ax.set_xticks([])
         ax.set_yticks([])
 
@@ -232,12 +232,12 @@ def run(output: Path | None = None) -> Path:
     styles = {
         (4.8, "simulation"): ("o-", "Simulation 4.800 mm", "C0"),
         (7.16, "simulation"): ("s-", "Simulation 7.160 mm", "C1"),
-        (11.624, "simulation"): ("^-", "Simulation 11.624 mm", "C2"),
+        (11.62, "simulation"): ("^-", "Simulation 11.620 mm", "C2"),
         (4.8, "experimental"): ("o--", "Experimental 4.800 mm", "C3"),
         (7.16, "experimental"): ("s--", "Experimental 7.160 mm", "C4"),
-        (11.624, "experimental"): ("^--", "Experimental 11.624 mm", "C5"),
+        (11.62, "experimental"): ("^--", "Experimental 11.620 mm", "C5"),
     }
-    for z_eff in (4.8, 7.16, 11.624):
+    for z_eff in (4.8, 7.16, 11.62):
         for src in ("simulation", "experimental"):
             pts = sorted(
                 [r for r in table if r["source"] == src and float(r["dz_eff_mm"]) == z_eff],
@@ -280,7 +280,7 @@ def run(output: Path | None = None) -> Path:
     (out / "FIGURE6B_CAPTION.md").write_text(
         """# Figure 6(b) caption
 
-**Figure 6(b).** Axial idler-lens defocus: simulation and experimental results (no object). Top row: simulated signal `I_+` at effective defocus Δz_eff = 0, 4.800, 7.160, and 11.624 mm. The forward model receives the mechanical stage displacement Δz_stage = 0, 2.400, 3.580, and 5.812 mm once; its production Michelson `pass_factor = 2` supplies the double-pass phase. Second row: mean experimental frames at the corresponding Δz_eff labels. Lower panel: squared bright-ring radius ρ² versus fringe order from annular radial profiles (13 µm/px); separate intensity centroids at Δz_eff = 0 for simulation and experiment. Experimental ring orders are sparse where fringes are noncircular.
+**Figure 6(b).** Axial idler-lens defocus: simulation and experimental results (no object). Top row: simulated signal `I_+` at mechanical displacement Δz = 0, 4.800, 7.160, and 11.620 mm. The forward model receives `dz_um = delta_z_mm × 1000` once; production Michelson `pass_factor = 2` supplies the double-pass phase. Second row: mean experimental frames at the corresponding Δz labels. Lower panel: squared bright-ring radius ρ² versus fringe order from annular radial profiles (13 µm/px); separate intensity centroids at Δz = 0 for simulation and experiment. Experimental ring orders are sparse where fringes are noncircular.
 """,
         encoding="utf-8",
     )

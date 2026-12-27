@@ -12,19 +12,19 @@
     "simulate"
   ],
   "files": {
-    "setup_params.py": "a5c28ebbd9320997d42d906b5dbec7a4648c4caf163ed3d030fbd8c20b194805",
+    "setup_params.py": "5dd61cc701594a1bb9b94b6a3458a212e256c0b2da750c501bfd75bc336d1d5a",
     "latents.py": "7ca5714c66aeb2f310fbb1c41968ef1eccd99085e56674109750d88f9027a1c5",
-    "optics.py": "af3aaefc64527a317c5813dbbc19e9c5368f2b078fd2903b62f903e54d09fedc",
+    "optics.py": "b8e0a004c567633c6d6cbca71ebe76312108003705e7ebbd7b1b833342c4fb86",
     "detector.py": "c2f0acf9fafd77095082bd3870bc6ba37b8b4607c89ec911b1ae664fa2214b5d",
     "provenance.py": "94beee197ac4ae220bc8499ae90cbd49e8668e665a56eeec23580dcde7a9ec86",
     "simulate.py": "e7c5a8c5482dbc8f2df55700b8999b972759cf1c44ca8fd62482c70e67064e64",
     "build_single_file.py": "24fcf84f30ba9bfee01f99ce33ada1a52191aa1a68e2221d1e98150efb29b9a9",
-    "qiup_digital_twin_full.py": "d4c7400a735a954a80f15adfcb7042631fa9c919e51c6e11e233a7dd32b25e96"
+    "qiup_digital_twin_full.py": "483d4a845a5ed427f4568f6aceee35e234d1f5dc882db7423d9857793aa7a0a2"
   },
   "module_files": {
-    "setup_params.py": "a5c28ebbd9320997d42d906b5dbec7a4648c4caf163ed3d030fbd8c20b194805",
+    "setup_params.py": "5dd61cc701594a1bb9b94b6a3458a212e256c0b2da750c501bfd75bc336d1d5a",
     "latents.py": "7ca5714c66aeb2f310fbb1c41968ef1eccd99085e56674109750d88f9027a1c5",
-    "optics.py": "af3aaefc64527a317c5813dbbc19e9c5368f2b078fd2903b62f903e54d09fedc",
+    "optics.py": "b8e0a004c567633c6d6cbca71ebe76312108003705e7ebbd7b1b833342c4fb86",
     "detector.py": "c2f0acf9fafd77095082bd3870bc6ba37b8b4607c89ec911b1ae664fa2214b5d",
     "provenance.py": "94beee197ac4ae220bc8499ae90cbd49e8668e665a56eeec23580dcde7a9ec86",
     "simulate.py": "e7c5a8c5482dbc8f2df55700b8999b972759cf1c44ca8fd62482c70e67064e64"
@@ -32,7 +32,7 @@
   "build_script": "build_single_file.py",
   "build_script_sha256": "24fcf84f30ba9bfee01f99ce33ada1a52191aa1a68e2221d1e98150efb29b9a9",
   "generated_file": "qiup_digital_twin_full.py",
-  "generated_file_sha256": "d4c7400a735a954a80f15adfcb7042631fa9c919e51c6e11e233a7dd32b25e96",
-  "generated_line_count": 19032,
+  "generated_file_sha256": "483d4a845a5ed427f4568f6aceee35e234d1f5dc882db7423d9857793aa7a0a2",
+  "generated_line_count": 19065,
   "note": "Hand-editing qiup_digital_twin_full.py is prohibited. Edit modular sources, then run: python build_single_file.py. Hashes are calculated/stored via provenance.compute_single_file_build_hashes."
 }

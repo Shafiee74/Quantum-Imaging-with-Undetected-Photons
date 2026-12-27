@@ -1,0 +1,105 @@
+{
+  "extrema": {
+    "no_object_min": 0.0,
+    "no_object_max": 0.3288308210624367,
+    "rabbit_min": 0.09682329843516786,
+    "rabbit_max": 0.2310300472034482
+  },
+  "harmonic": {
+    "no_object_A": 0.16441541053121836,
+    "no_object_D": 0.16441541053121836,
+    "rabbit_A": 0.16392667281930803,
+    "rabbit_D": 0.06710337438414016
+  },
+  "contrast": {
+    "no_object_full": 1.0,
+    "rabbit_full": 0.4093499442772587,
+    "no_object_four": 1.0,
+    "rabbit_four": 0.408729038169262,
+    "experimental_no_object": 0.30855366188700134,
+    "experimental_rabbit": 0.18215360520204774,
+    "difference_no_object": 0.6914463381129987,
+    "difference_rabbit": 0.22657543296721425,
+    "ratio_no_object": 3.240927344321133,
+    "ratio_rabbit": 2.2438701540707533,
+    "full_minus_four_no_object": 0.0,
+    "full_minus_four_rabbit": 0.0006209061079966993,
+    "offset_min_no_object": 0.6998773286612744,
+    "offset_min_rabbit": 0.29222094637266044,
+    "bootstrap_gap_no_object": 0.6662699999999999,
+    "bootstrap_gap_rabbit": 0.215969038169262
+  },
+  "sensitivity": {
+    "q_eq_no_object": 0.30910194499329047,
+    "q_eq_rabbit": 0.4459181663713059,
+    "sigma_phi_no_object": 1.5323734123402062,
+    "sigma_phi_rabbit": 1.2709207900334567,
+    "dz_rms_nm_no_object": 189.01072250831774,
+    "dz_rms_nm_rabbit": 156.76182765936315,
+    "B_eq_no_object": 21287.571189027265,
+    "B_eq_rabbit": 19379.618842147935,
+    "B_over_alpha_no_object": 0.3674978083739142,
+    "B_over_alpha_rabbit": 0.20368937241444915,
+    "b_no_object": 2.235178607568149,
+    "b_rabbit": 1.242563939786483,
+    "power_overlap_no_object": 0.09554401239863516,
+    "power_overlap_rabbit": 0.19884301109994762
+  },
+  "harmonic_vs_stored_curve": {
+    "no_object_max_abs": 2.740423998837116e-10,
+    "rabbit_max_abs": 1.49673884397572e-10
+  },
+  "wrapped_phases_rad": [
+    0.0,
+    1.6214671760463375,
+    3.242934352092675,
+    4.864401528138956
+  ],
+  "four_position_theory": {
+    "no_object": [
+      0.0,
+      0.17274291441889908,
+      0.3279872587616125,
+      0.13951835032698623
+    ],
+    "rabbit": [
+      0.09682329843516788,
+      0.1673254029581372,
+      0.23068576149017067,
+      0.1537653579732654
+    ]
+  },
+  "publication_rounding": {
+    "no_object_max": 0.32883,
+    "rabbit_min": 0.09682,
+    "rabbit_max": 0.23103,
+    "rabbit_full_contrast": 0.40935,
+    "rabbit_four_contrast": 0.40873,
+    "difference_no_object": 0.6914,
+    "difference_rabbit": 0.2266,
+    "ratio_no_object": 3.24,
+    "ratio_rabbit": 2.24,
+    "A_no_object": 0.164415,
+    "D_no_object": 0.164415,
+    "A_rabbit": 0.163927,
+    "D_rabbit": 0.067103,
+    "offset_min_no_object": 0.7,
+    "offset_min_rabbit": 0.29,
+    "bootstrap_gap_no_object": 0.6663,
+    "bootstrap_gap_rabbit": 0.216,
+    "B_eq_no_object": 21288,
+    "B_eq_rabbit": 19380,
+    "B_over_alpha_no_object": 0.3675,
+    "B_over_alpha_rabbit": 0.20369,
+    "b_no_object": 2.235,
+    "b_rabbit": 1.243,
+    "q_eq_no_object": 0.3091,
+    "q_eq_rabbit": 0.4459,
+    "sigma_phi_no_object": 1.53,
+    "sigma_phi_rabbit": 1.27,
+    "dz_rms_nm_no_object": 189,
+    "dz_rms_nm_rabbit": 157,
+    "power_overlap_no_object": 0.096,
+    "power_overlap_rabbit": 0.199
+  }
+}

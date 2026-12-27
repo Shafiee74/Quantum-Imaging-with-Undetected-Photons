@@ -40,12 +40,11 @@ def test_exports_raster_dpi(evidence_dir: Path) -> None:
         assert (evidence_dir / f"FIGURE3c_FINAL_CANDIDATE.{ext}").is_file()
     from PIL import Image
 
-    from verification.figure3a_gain.mdpi_figure3_panel_style import FIG3_DPI_EXPORT
-
-    im = Image.open(png)
-    dpi = im.info.get("dpi") or (0, 0)
-    assert float(dpi[0]) == pytest.approx(float(FIG3_DPI_EXPORT), abs=0.05)
-    assert float(dpi[1]) == pytest.approx(float(FIG3_DPI_EXPORT), abs=0.05)
+    # Panel 3c specifies 800 dpi for both rasters independently of 3a.
+    for raster in (png, png.with_suffix(".tif")):
+        with Image.open(raster) as im:
+            dpi = im.info.get("dpi") or (0, 0)
+            assert tuple(map(float, dpi)) == pytest.approx((800., 800.), abs=0.05)
 
 
 def test_canonical_setup_and_temperatures(evidence_dir: Path) -> None:

@@ -362,6 +362,19 @@ def run_compute(*, include_exp_images: bool = False) -> dict[str, Any]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     setup = resolve_setup_selection("C_lab")
+    print(
+        "resolved",
+        "profile C_lab",
+        "L_mm", float(setup.crystal_length_mm),
+        "Ms", float(setup.far_field_signal_relay_magnification),
+        "Mi", float(setup.far_field_idler_relay_magnification),
+        "delta_L_mm_yaml", float(setup.delta_L_mm),
+        "figure6a_delta_L_mm", float(DELTA_L_MM),
+        "port_yaml", setup.detector_output_port,
+        "figure6a_port", THEORY_OUTPUT_PORT,
+        "operating_phase_rad", OPERATING_PHASE_RAD,
+        "unity_relay_override", False,
+    )
     dk = DeltaKCalibrationState(mode="theory")
     theory = {float(dx): run_theory_iminus(setup, dk, dx_um=float(dx)) for dx in TRANS_DX_UM}
     sim_rows = compute_simulation_rows(theory, setup)
